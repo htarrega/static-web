@@ -274,6 +274,12 @@ bottom sheet there, with 56px buttons.
 4. Publish: `wrangler deploy` in `ai-and-narrative/`. Pushing to GitHub does
    **not** publish the workshop; it only stores the encrypted backup.
 
+**Tests.** Run `node --test` in `ai-and-narrative/` before every
+`wrangler deploy`. `worker.test.mjs` drives `worker.js` end to end with a
+fake env (cookies, login, magic links, lockout, open redirect, admin gating,
+public `tokens.css`, headers, beacon). It needs no dependencies (Node 22,
+`node:test` only).
+
 ### Passwords: `./access.mjs`
 
 Run in `ai-and-narrative/`, in a real terminal (it prompts for passwords
