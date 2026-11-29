@@ -99,11 +99,13 @@ Every request on the route goes through the Worker before any asset
 | `?k=<magic>`, invalid | Screen with error, 401 |
 | Locked-out IP (login or magic link) | Screen with "too many attempts", 429, even with the right password |
 | `/logout` | Clear cookie, 303 to `/ai-and-narrative/` |
+| `GET /tokens.css`, any visitor | `site/tokens.css` without a session (the only public file) |
 | Valid cookie | File from `site/` (`/` → `index.html`), 404 if missing |
 | `ACCESS` secret empty or invalid | 500 |
 
-The password screen is bilingual with inline CSS, since `shared.css` is
-behind the gate.
+The password screen is bilingual. It links `tokens.css`, the one public
+file (colours, fonts, shadows; no workshop content), and keeps its own
+layout rules inline, since `shared.css` is behind the gate.
 
 **Password model.** Several named passwords can be valid at once (e.g. one
 per group, or old and new overlapping during a change). All live in **one
@@ -167,7 +169,8 @@ Counting only failures keeps KV writes well under the free daily limit.
 ai-and-narrative/
   site/                    everything served (git-crypt)
     index.html             bilingual landing: 4 session tiles + ES/EN switch
-    shared.css             artifact styles; website additions marked at the end
+    tokens.css             design tokens (`:root` vars); the only public file
+    shared.css             artifact styles (`@import`s tokens.css); website additions marked at the end
     shared.js              shared logic for session pages
     es/N.html  en/N.html   one page per session and language
   worker.js                access gate + password screen
@@ -184,6 +187,10 @@ ai-and-narrative/
   nobody types them.
 - **Shared CSS and JS** pulled out of the artifact so fixes happen once; safe
   because the Worker gates every file (StatiCrypt only encrypted HTML).
+- **One copy of the design tokens**, `tokens.css`, used by `shared.css`
+  (`@import`), the password screen and `admin.html` (`<link>`, absolute
+  `/ai-and-narrative/tokens.css`). Page-specific values (`--fs`) stay in
+  their own file.
 - **Section ids are the same in both languages** (Spanish: `#contexto`,
   `#reglas`…), so the language switch lands on the same section.
 - `shared.js` builds tiles, headers and pager **from the HTML** (DOM order,
@@ -346,10 +353,12 @@ command above, or `wrangler d1 delete ai-and-narrative-stats` to drop the whole
 database when the workshop ends (then remove the binding and redeploy; the
 gate keeps working without it).
 
-**Maintenance**: when publishing a session, add it to the `SESSIONS` var in
-`wrangler.jsonc` (`{"id":N,"published":"YYYY-MM-DD"}`) and redeploy; "last
-session" and per-session figures depend on it. Locally, apply the schema with
-`--local` instead of `--remote`.
+**Maintenance**: nothing to declare when publishing a session. The panel
+derives the list from the data: a session's publication day is the first day a
+non-owner `view` event exists for its page (owner visits are never recorded, so
+previewing as owner doesn't publish it). Caveat: a session counts as published
+from its first attendee visit, so one nobody has opened yet doesn't appear in
+the panel. Locally, apply the schema with `--local` instead of `--remote`.
 
 **Limits**: the number of students is unknown, so the panel shows absolute
 counts (devices), never percentages of attendance.

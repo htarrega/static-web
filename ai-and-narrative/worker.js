@@ -234,6 +234,12 @@ async function handle(req, env, ctx) {
 
   const sub = path.slice(PREFIX.length); // always starts with "/"
 
+  // The only public asset: the design tokens (colours, fonts, shadows; no workshop content), so the
+  // password screen and the other pages share one copy. Everything else under site/ stays behind the gate.
+  if (sub === '/tokens.css' && req.method === 'GET') {
+    return env.ASSETS.fetch(new Request(url.origin + '/tokens.css', { method: 'GET' }));
+  }
+
   if (sub === '/login' && req.method === 'POST') {
     const form = await req.formData();
     const next = safeNext(String(form.get('next') || ''));
@@ -309,20 +315,10 @@ async function handle(req, env, ctx) {
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 
-function sessionsConfig(env) {
-  try {
-    const l = JSON.parse(env.SESSIONS || '[]');
-    return (Array.isArray(l) ? l : [])
-      .filter(s => s && Number.isInteger(s.id) && /^\d{4}-\d{2}-\d{2}$/.test(s.published))
-      .map(s => ({ id: s.id, published: s.published }))
-      .sort((a, b) => a.id - b.id);
-  } catch { return []; }
-}
-
 async function adminData(env, url, list) {
   const range = ['7', '30', 'all'].includes(url.searchParams.get('range')) ? url.searchParams.get('range') : '7';
   const today = madridDay();
-  const sessions = sessionsConfig(env);
+  let sessions = [];
   const passwords = list.map(e => ({
     name: e.name,
     sessionDays: Number(e.sessionDays) || 120,
@@ -337,10 +333,10 @@ async function adminData(env, url, list) {
       requestsToday: 0, requestsYesterday: 0, requestLimit: 100000,
     },
     daily: [],
-    sessionReads: sessions.map(s => ({ id: s.id, devices: 0, es: 0, en: 0 })),
+    sessionReads: [],
     access: { byPassword: [], failures: 0, lockouts: [] },
     deviceTypes: { mobile: 0, tablet: 0, desktop: 0 },
-    reading: sessions.map(s => ({ id: s.id, readers: 0, views: [] })),
+    reading: [],
     passwords,
   };
   if (!env.DB) { out.dbMissing = true; return json(out); }
@@ -348,6 +344,13 @@ async function adminData(env, url, list) {
   const q = async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
   const one = async (sql, ...args) => Object.values((await q(sql, ...args))[0] || { v: 0 })[0] || 0;
   try {
+    // A session is published on the first day a non-owner views it (owner visits are never recorded).
+    sessions = (await q(`SELECT page, MIN(day) AS published FROM events WHERE kind = 'view' AND page GLOB '[0-9]*' GROUP BY page`))
+      .map(r => ({ id: parseInt(r.page, 10), published: r.published }))
+      .sort((a, b) => a.id - b.id);
+    out.sessions = sessions;
+    out.sessionReads = sessions.map(s => ({ id: s.id, devices: 0, es: 0, en: 0 }));
+    out.reading = sessions.map(s => ({ id: s.id, readers: 0, views: [] }));
     const first = await one('SELECT MIN(day) FROM events');
     const start = range === 'all' ? (first || today) : addDays(today, -(Number(range) - 1));
     out.rangeStart = start;
@@ -436,8 +439,8 @@ const LOGIN_STATES = {
   locked: { status: 429, es: 'Demasiados intentos fallidos. Espera una hora y vuelve a probar.', en: 'Too many failed attempts. Wait an hour and try again.' },
 };
 
-/* Bilingual password screen. Self-contained: shared.css sits behind the gate,
-   so the neo-brutalist tokens are repeated here. */
+/* Bilingual password screen. shared.css sits behind the gate, so the page
+   links only the public tokens.css and keeps its own rules inline. */
 function loginPage(next, state) { // state: null | 'bad' | 'locked'
   const s = LOGIN_STATES[state];
   const html = `<!DOCTYPE html>
@@ -455,10 +458,8 @@ function loginPage(next, state) { // state: null | 'bad' | 'locked'
 if(l!=='es'&&l!=='en')l='es';
 document.documentElement.lang=l;})();
 </script>
+<link rel="stylesheet" href="${PREFIX}/tokens.css">
 <style>
-:root{--bg:#F5F0E6;--paper:#fff;--ink:#000;--muted:#2b2b2b;--yellow:#FFEB3B;--red:#FF5252;--blue:#2196F3;--green:#4CAF50;
---bw:3px;--sh-sm:3px 3px 0 var(--ink);--sh:5px 5px 0 var(--ink);--sh-lg:8px 8px 0 var(--ink);
---display:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;--mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
 *{box-sizing:border-box}
 html{font-size:20px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;min-height:100vh}
