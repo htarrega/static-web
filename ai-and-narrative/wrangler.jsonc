@@ -22,7 +22,7 @@
     // Comma-separated password names: their visits are not recorded and they may open the stats panel.
     "OWNER_NAMES": "hugo",
     // Update when publishing a session (id + publication day, Europe/Madrid).
-    "SESSIONS": "[{\"id\":1,\"published\":\"2026-11-21\"},{\"id\":2,\"published\":\"2026-11-25\"}]"
+    "SESSIONS": "[{\"id\":1,\"published\":\"2026-11-21\"},{\"id\":2,\"published\":\"2026-11-25\"},{\"id\":3,\"published\":\"2026-11-29\"}]"
   },
   "assets": {
     "directory": "./site",
