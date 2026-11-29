@@ -13,16 +13,13 @@
   "kv_namespaces": [
     { "binding": "RL", "id": "330d2773cb7b4254a6477803a270f7f6" }
   ],
-  // Stats storage. Hugo creates it once with `wrangler d1 create ai-and-narrative-stats`
-  // and pastes the printed database_id here (see DESIGN.md, "Stats panel").
+  // Stats storage (see DESIGN.md, "Stats panel").
   "d1_databases": [
     { "binding": "DB", "database_name": "ai-and-narrative-stats", "database_id": "cf54a771-23a5-4ea9-b5fb-ed3c848116bf" }
   ],
   "vars": {
     // Comma-separated password names: their visits are not recorded and they may open the stats panel.
-    "OWNER_NAMES": "hugo",
-    // Update when publishing a session (id + publication day, Europe/Madrid).
-    "SESSIONS": "[{\"id\":1,\"published\":\"2026-11-21\"},{\"id\":2,\"published\":\"2026-11-25\"}]"
+    "OWNER_NAMES": "hugo"
   },
   "assets": {
     "directory": "./site",

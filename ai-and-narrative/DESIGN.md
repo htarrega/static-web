@@ -102,8 +102,10 @@ Every request on the route goes through the Worker before any asset
 | Valid cookie | File from `site/` (`/` → `index.html`), 404 if missing |
 | `ACCESS` secret empty or invalid | 500 |
 
-The password screen is bilingual with inline CSS, since `shared.css` is
-behind the gate.
+The password screen is bilingual. Since everything under `site/` is behind
+the gate, the Worker reads `tokens.css` through the ASSETS binding and
+inlines it into the screen, with the screen's own layout rules. No file is
+public, and the screen needs no second request.
 
 **Password model.** Several named passwords can be valid at once (e.g. one
 per group, or old and new overlapping during a change). All live in **one
@@ -167,7 +169,8 @@ Counting only failures keeps KV writes well under the free daily limit.
 ai-and-narrative/
   site/                    everything served (git-crypt)
     index.html             bilingual landing: 4 session tiles + ES/EN switch
-    shared.css             artifact styles; website additions marked at the end
+    tokens.css             design tokens (`:root` vars), shared by every page
+    shared.css             artifact styles (`@import`s tokens.css); website additions marked at the end
     shared.js              shared logic for session pages
     es/N.html  en/N.html   one page per session and language
   worker.js                access gate + password screen
@@ -184,6 +187,11 @@ ai-and-narrative/
   nobody types them.
 - **Shared CSS and JS** pulled out of the artifact so fixes happen once; safe
   because the Worker gates every file (StatiCrypt only encrypted HTML).
+- **One copy of the design tokens**, `tokens.css`, used by `shared.css`
+  (`@import`), `admin.html` (`<link>`, absolute
+  `/ai-and-narrative/tokens.css`, as it is served at `/admin/`) and the
+  password screen (inlined by the Worker). Page-specific values (`--fs`) stay in
+  their own file.
 - **Section ids are the same in both languages** (Spanish: `#contexto`,
   `#reglas`…), so the language switch lands on the same section.
 - `shared.js` builds tiles, headers and pager **from the HTML** (DOM order,
@@ -267,6 +275,12 @@ bottom sheet there, with 56px buttons.
 4. Publish: `wrangler deploy` in `ai-and-narrative/`. Pushing to GitHub does
    **not** publish the workshop; it only stores the encrypted backup.
 
+**Tests.** Run `node --test` in `ai-and-narrative/` before every
+`wrangler deploy`. `worker.test.mjs` drives `worker.js` end to end with a
+fake env (cookies, login, magic links, lockout, open redirect, admin gating,
+nothing public, headers, beacon, panel sessions). It needs no dependencies (Node 22,
+`node:test` only).
+
 ### Passwords: `./access.mjs`
 
 Run in `ai-and-narrative/`, in a real terminal (it prompts for passwords
@@ -346,10 +360,14 @@ command above, or `wrangler d1 delete ai-and-narrative-stats` to drop the whole
 database when the workshop ends (then remove the binding and redeploy; the
 gate keeps working without it).
 
-**Maintenance**: when publishing a session, add it to the `SESSIONS` var in
-`wrangler.jsonc` (`{"id":N,"published":"YYYY-MM-DD"}`) and redeploy; "last
-session" and per-session figures depend on it. Locally, apply the schema with
-`--local` instead of `--remote`.
+**Maintenance**: nothing to declare when publishing a session. Publishing
+means giving its landing tile a link (`data-href="N.html"`, see §5); the panel
+reads `index.html` and lists exactly those sessions. A page opened by URL
+before its tile is linked doesn't count. Each session's publication day is its
+first attendee `view` in D1 (owner visits are never recorded), or "not opened
+yet" until then. Sessions 1 and 2 went live before D1 existed, so their days
+are fixed in `PRE_D1_PUBLISHED` in `worker.js`; that constant never needs
+editing. Locally, apply the schema with `--local` instead of `--remote`.
 
 **Limits**: the number of students is unknown, so the panel shows absolute
 counts (devices), never percentages of attendance.
