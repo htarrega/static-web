@@ -158,7 +158,7 @@ function safeNext(next) {
    otherwise log in on success or count the failure. */
 async function attempt(env, ctx, req, next, method, check) {
   const fails = await failures(env, req);
-  if (fails >= MAX_FAILS) return loginPage(next, 'locked');
+  if (fails >= MAX_FAILS) return loginPage(env, req, next, 'locked');
   const e = await check();
   if (e) {
     const c = await issueCookie(e);
@@ -169,7 +169,7 @@ async function attempt(env, ctx, req, next, method, check) {
     return redirect(next, c.header);
   }
   await recordFailure(env, ctx, req, fails);
-  return loginPage(next, 'bad');
+  return loginPage(env, req, next, 'bad');
 }
 
 /* ---- Stats (D1). Everything here fails open: the gate never depends on it. ---- */
@@ -234,12 +234,6 @@ async function handle(req, env, ctx) {
 
   const sub = path.slice(PREFIX.length); // always starts with "/"
 
-  // The only public asset: the design tokens (colours, fonts, shadows; no workshop content), so the
-  // password screen and the other pages share one copy. Everything else under site/ stays behind the gate.
-  if (sub === '/tokens.css' && req.method === 'GET') {
-    return env.ASSETS.fetch(new Request(url.origin + '/tokens.css', { method: 'GET' }));
-  }
-
   if (sub === '/login' && req.method === 'POST') {
     const form = await req.formData();
     const next = safeNext(String(form.get('next') || ''));
@@ -259,7 +253,7 @@ async function handle(req, env, ctx) {
   const who = await validCookie(list, cookieVal);
   if (!who) {
     if (sub === '/_r') return new Response('Unauthorized', { status: 401 });
-    return loginPage(safeNext(path + url.search), null);
+    return loginPage(env, req, safeNext(path + url.search), null);
   }
   const isOwner = ownerNames(env).has(who.name);
   const device = await deviceId(cookieVal);
@@ -315,10 +309,25 @@ async function handle(req, env, ctx) {
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
 
+/* Days sessions went live before D1 existed (2026-11-25); later ones come from D1. Never needs editing. */
+const PRE_D1_PUBLISHED = { 1: '2026-11-21', 2: '2026-11-25' };
+
+/* Published sessions = the landing tiles that link to a page (data-href="N.html");
+   "coming soon" tiles have none. The landing is the one place a session is published. */
+async function landingSessionIds(env, url) {
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/index.html', url), { method: 'GET' }));
+    if (!r.ok) return [];
+    const ids = [...(await r.text()).matchAll(/data-href="(\d{1,2})\.html"/g)].map(m => Number(m[1]));
+    return [...new Set(ids)].sort((a, b) => a - b);
+  } catch { return []; }
+}
+
 async function adminData(env, url, list) {
   const range = ['7', '30', 'all'].includes(url.searchParams.get('range')) ? url.searchParams.get('range') : '7';
   const today = madridDay();
-  let sessions = [];
+  // published: pre-D1 history, else the first attendee view (filled below), else null (nobody has opened it yet).
+  const sessions = (await landingSessionIds(env, url)).map(id => ({ id, published: PRE_D1_PUBLISHED[id] || null }));
   const passwords = list.map(e => ({
     name: e.name,
     sessionDays: Number(e.sessionDays) || 120,
@@ -333,10 +342,10 @@ async function adminData(env, url, list) {
       requestsToday: 0, requestsYesterday: 0, requestLimit: 100000,
     },
     daily: [],
-    sessionReads: [],
+    sessionReads: sessions.map(s => ({ id: s.id, devices: 0, es: 0, en: 0 })),
     access: { byPassword: [], failures: 0, lockouts: [] },
     deviceTypes: { mobile: 0, tablet: 0, desktop: 0 },
-    reading: [],
+    reading: sessions.map(s => ({ id: s.id, readers: 0, views: [] })),
     passwords,
   };
   if (!env.DB) { out.dbMissing = true; return json(out); }
@@ -344,13 +353,9 @@ async function adminData(env, url, list) {
   const q = async (sql, ...args) => (await env.DB.prepare(sql).bind(...args).all()).results || [];
   const one = async (sql, ...args) => Object.values((await q(sql, ...args))[0] || { v: 0 })[0] || 0;
   try {
-    // A session is published on the first day a non-owner views it (owner visits are never recorded).
-    sessions = (await q(`SELECT page, MIN(day) AS published FROM events WHERE kind = 'view' AND page GLOB '[0-9]*' GROUP BY page`))
-      .map(r => ({ id: parseInt(r.page, 10), published: r.published }))
-      .sort((a, b) => a.id - b.id);
-    out.sessions = sessions;
-    out.sessionReads = sessions.map(s => ({ id: s.id, devices: 0, es: 0, en: 0 }));
-    out.reading = sessions.map(s => ({ id: s.id, readers: 0, views: [] }));
+    // First attendee view per page (owner visits are never recorded).
+    const firstView = new Map((await q(`SELECT page, MIN(day) AS d FROM events WHERE kind = 'view' GROUP BY page`)).map(r => [r.page, r.d]));
+    for (const s of sessions) s.published = s.published || firstView.get(String(s.id)) || null;
     const first = await one('SELECT MIN(day) FROM events');
     const start = range === 'all' ? (first || today) : addDays(today, -(Number(range) - 1));
     out.rangeStart = start;
@@ -380,7 +385,7 @@ async function adminData(env, url, list) {
       }
     }
 
-    const published = sessions.filter(s => s.published <= today);
+    const published = sessions.filter(s => s.published && s.published <= today);
     const last = published[published.length - 1];
     if (last) {
       const prev = published[published.length - 2] || null;
@@ -439,10 +444,21 @@ const LOGIN_STATES = {
   locked: { status: 429, es: 'Demasiados intentos fallidos. Espera una hora y vuelve a probar.', en: 'Too many failed attempts. Wait an hour and try again.' },
 };
 
+/* site/tokens.css read server-side and inlined into the password screen, so the
+   screen needs no extra request and nothing under site/ is ever public. Empty
+   on failure: the screen then renders unstyled but still works. */
+async function tokensCss(env, req) {
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL('/tokens.css', req.url), { method: 'GET' }));
+    return r.ok ? (await r.text()).replace(/<\//g, '<\\/') : '';
+  } catch { return ''; }
+}
+
 /* Bilingual password screen. shared.css sits behind the gate, so the page
-   links only the public tokens.css and keeps its own rules inline. */
-function loginPage(next, state) { // state: null | 'bad' | 'locked'
+   inlines tokens.css (see tokensCss) and keeps its own rules inline. */
+async function loginPage(env, req, next, state) { // state: null | 'bad' | 'locked'
   const s = LOGIN_STATES[state];
+  const tokens = await tokensCss(env, req);
   const html = `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -458,8 +474,8 @@ function loginPage(next, state) { // state: null | 'bad' | 'locked'
 if(l!=='es'&&l!=='en')l='es';
 document.documentElement.lang=l;})();
 </script>
-<link rel="stylesheet" href="${PREFIX}/tokens.css">
 <style>
+${tokens}
 *{box-sizing:border-box}
 html{font-size:20px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;min-height:100vh}

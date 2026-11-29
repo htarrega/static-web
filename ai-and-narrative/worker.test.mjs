@@ -58,6 +58,8 @@ const form = obj => ({
 });
 const login = (env, password, next = P + '/', ip) => call(env, P + '/login', { ...form({ password, next }), ip });
 const setCookieValue = res => /ain_session=([^;]*)/.exec(res.headers.get('Set-Cookie'))?.[1];
+// The login page inlines site/tokens.css, so that fetch is expected even without a session.
+const content = calls => calls.filter(p => p !== '/tokens.css');
 const isLoginPage = async res => res.status === 200 && (await res.clone().text()).includes('name="password"');
 
 // 1
@@ -68,7 +70,9 @@ test('no cookie: login page, assets not fetched', async () => {
   const html = await res.text();
   assert.match(html, /<form[^>]*action="\/ai-and-narrative\/login"/);
   assert.match(html, /name="password"/);
-  assert.deepEqual(assetCalls, []);
+  assert.match(html, /<style>\nASSET \/tokens\.css/); // tokens inlined, no public stylesheet URL
+  assert.ok(!html.includes('tokens.css"'));
+  assert.deepEqual(content(assetCalls), []);
 });
 
 // 2
@@ -89,7 +93,7 @@ test('cookie rejected: tampered signature', async () => {
   const c = cookieFor(ENTRIES()[0]);
   const bad = c.slice(0, -1) + (c.endsWith('0') ? '1' : '0');
   assert.ok(await isLoginPage(await call(env, P + '/', { cookie: bad })));
-  assert.deepEqual(assetCalls, []);
+  assert.deepEqual(content(assetCalls), []);
 });
 test('cookie rejected: tampered exp (signature for another exp)', async () => {
   const { env } = makeEnv();
@@ -204,9 +208,9 @@ test('open-redirect guard: foreign next values fall back to the workshop root', 
 });
 test('the next field is HTML-escaped in the login page', async () => {
   const { env } = makeEnv();
-  const res = await call(env, P + '/x%22%3E%3Cscript%3E');
-  const html = await res.text();
-  assert.ok(!html.includes('"><script>'));
+  // ' and & survive URL parsing raw in a path, so this fails if esc() is removed.
+  const html = await (await call(env, P + "/a'b&c")).text();
+  assert.ok(html.includes('value="/ai-and-narrative/a&#39;b&amp;c"'));
 });
 
 // 7
@@ -250,7 +254,7 @@ test('admin without any cookie never reveals the panel', async () => {
   const { env, assetCalls } = makeEnv();
   assert.ok(await isLoginPage(await call(env, P + '/admin/')));
   assert.equal((await call(env, P + '/admin/data')).status, 200); // login page, not data
-  assert.deepEqual(assetCalls, []);
+  assert.deepEqual(content(assetCalls), []);
 });
 test('owner: /admin/ serves admin.html and /admin/data returns JSON (dbMissing without DB)', async () => {
   const { env, assetCalls } = makeEnv();
@@ -270,16 +274,13 @@ test('owner: /admin/ serves admin.html and /admin/data returns JSON (dbMissing w
 });
 
 // 9
-test('tokens.css is public; other assets are gated', async () => {
+test('nothing under site/ is public, tokens.css included', async () => {
   const { env, assetCalls } = makeEnv();
-  const t = await call(env, P + '/tokens.css');
-  assert.equal(await t.text(), 'ASSET /tokens.css');
-  assert.deepEqual(assetCalls, ['/tokens.css']);
-  assert.ok(await isLoginPage(await call(env, P + '/shared.css')));
-  assert.ok(await isLoginPage(await call(env, P + '/es/1.html')));
-  assert.equal((await call(env, P + '/tokens.css', { method: 'POST', body: 'x' })).status, 200); // POST is not the public GET: login page
-  assert.deepEqual(assetCalls, ['/tokens.css']);
-  assert.deepEqual(assetCalls, ['/tokens.css']);
+  for (const p of ['/tokens.css', '/shared.css', '/es/1.html']) {
+    assert.ok(await isLoginPage(await call(env, P + p)), p);
+    assert.ok(await isLoginPage(await call(env, P + p, { method: 'HEAD' })), 'HEAD ' + p);
+  }
+  assert.deepEqual(content(assetCalls), []);
 });
 
 // 10
@@ -318,14 +319,14 @@ test('paths outside the prefix are 404', async () => {
   const { env, assetCalls } = makeEnv();
   assert.equal((await call(env, '/')).status, 404);
   assert.equal((await call(env, '/ai-and-narrativeX/')).status, 404);
-  assert.deepEqual(assetCalls, []);
+  assert.deepEqual(content(assetCalls), []);
 });
 test('empty, missing or invalid ACCESS gives 500 (never open)', async () => {
   for (const access of ['', '[]', 'not json', '{"a":1}', '[{"name":"BAD NAME","salt":"s","hash":"h"}]', '[{"name":"x"}]']) {
     const { env, assetCalls } = makeEnv({ access });
     const res = await call(env, P + '/');
     assert.equal(res.status, 500, JSON.stringify(access));
-    assert.deepEqual(assetCalls, []);
+    assert.deepEqual(content(assetCalls), []);
   }
   const { env } = makeEnv();
   delete env.ACCESS;
@@ -376,4 +377,28 @@ test('stats: a failing DB or KV never breaks the gate (fail open)', async () => 
   env.RL = { get: boom, put: boom };
   assert.equal((await login(env, PW)).status, 303);
   assert.equal((await login(env, 'nope')).status, 401);
+});
+
+test('stats: published sessions come from the landing tiles, dates from D1 or pre-D1 history', async () => {
+  const landing = '<a class="tile" data-href="1.html"></a><a data-href="2.html"></a><a data-href="3.html"></a><a class="tile soon"></a>';
+  const firstViews = [{ page: '2', d: '2026-11-26' }, { page: '3', d: '2026-11-29' }, { page: '5', d: '2026-11-29' }];
+  const db = { prepare: sql => ({ bind: () => ({
+    run: async () => {},
+    all: async () => ({ results: sql.includes('MIN(day) AS d') ? firstViews : [] }),
+  }) }) };
+  const owner = cookieFor(ENTRIES()[1]);
+  const withLanding = env => { env.ASSETS = { fetch: req => new Response(new URL(req.url).pathname === '/index.html' ? landing : '') }; return env; };
+
+  const j = await (await call(withLanding(makeEnv({ db }).env), P + '/admin/data', { cookie: owner })).json();
+  assert.equal(j.dbMissing, undefined);
+  // 4 is "coming soon" (no data-href); 5 was opened early by URL but isn't on the landing; 2 keeps its pre-D1 day.
+  assert.deepEqual(j.sessions, [{ id: 1, published: '2026-11-21' }, { id: 2, published: '2026-11-25' }, { id: 3, published: '2026-11-29' }]);
+  assert.deepEqual(j.sessionReads.map(r => r.id), [1, 2, 3]);
+  assert.deepEqual(j.reading.map(r => r.id), [1, 2, 3]);
+  assert.equal(j.kpi.lastSession.id, 3);
+  assert.equal(j.kpi.lastSession.prevId, 2);
+
+  const nodb = await (await call(withLanding(makeEnv().env), P + '/admin/data', { cookie: owner })).json();
+  assert.equal(nodb.dbMissing, true);
+  assert.deepEqual(nodb.sessions, [{ id: 1, published: '2026-11-21' }, { id: 2, published: '2026-11-25' }, { id: 3, published: null }]);
 });
