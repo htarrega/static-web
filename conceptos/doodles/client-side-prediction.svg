@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>Timeline: the player's character moves on screen immediately when the button is pressed, while the server's confirmation arrives later.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<text x="10" y="38" stroke="none" fill="currentColor" font-family="monospace" font-size="11">client</text>
+<text x="10" y="128" stroke="none" fill="currentColor" font-family="monospace" font-size="11">server</text>
+<path d="M60 34 H230 M60 124 H230"/>
+<circle class="f2" cx="72" cy="34" r="6"/>
+<text x="50" y="16" stroke="none" fill="currentColor" font-family="monospace" font-size="11">press</text>
+<path d="M72 40 L140 118" stroke-dasharray="4 7"/>
+<path d="M146 124 L196 40" stroke-dasharray="4 7" class="s3"/>
+<path d="M188 44 l8 -4 l0 10" class="s3"/>
+<circle class="f4" cx="196" cy="34" r="6"/>
+<text x="170" y="16" stroke="none" fill="currentColor" font-family="monospace" font-size="11">confirmed</text>
+<path d="M84 26 H148" class="s3"/><path d="M142 21 l6 5 l-6 5" class="s3"/>
+<text x="92" y="16" stroke="none" fill="currentColor" font-family="monospace" font-size="11">moves now</text>
+</svg>

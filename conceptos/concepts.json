@@ -957,6 +957,420 @@
       "short": "Hiding loading behind something to do or see: corridors, lifts, fades.",
       "definition": "Games disguise streaming of the next area as part of play: a slow lift ride, a narrow gap the character squeezes through, a long corridor, a fade to black. The player sees a moment of the world instead of a loading screen. When the disk is slow these moments get longer, which is how players spot them.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "Progressive disclosure",
+      "category": "interface",
+      "short": "Show only what is needed now; reveal advanced options when asked.",
+      "definition": "Hiding complexity until the user needs it: a basic settings page with an \"Advanced\" button, a game that unlocks new menus as mechanics are introduced. Beginners are not overwhelmed and experts can still reach everything. The risk is hiding something people need often.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "information-scent",
+      "term": "Information scent",
+      "category": "interface",
+      "short": "Cues that tell people whether a path will lead to what they want.",
+      "definition": "Like animals following a smell, users follow labels, icons and previews that seem to point toward their goal. A menu item called \"Controls\" has strong scent for someone wanting to remap a button; one called \"Misc\" has almost none. Weak scent makes people wander and give up.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "visual-hierarchy",
+      "term": "Visual hierarchy",
+      "category": "interface",
+      "short": "Arranging elements so the most important one is seen first.",
+      "definition": "Using size, contrast, colour, position and spacing to guide the eye in a deliberate order. On a game-over screen, \"Retry\" should be bigger and brighter than \"Quit to desktop\". If everything is emphasised, nothing is.",
+      "doodle": "visual-hierarchy.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "gestalt-principles",
+      "term": "Gestalt principles",
+      "category": "interface",
+      "aliases": [
+        "proximity",
+        "similarity",
+        "closure",
+        "common region"
+      ],
+      "short": "How the eye groups things: by closeness, similarity, enclosure and more.",
+      "definition": "Rules from early 20th-century psychology about how people perceive groups. Items close together look related (proximity), items that look alike seem to belong together (similarity), and items in a shared box form a unit (common region). Layouts that respect these need fewer labels and dividers.",
+      "doodle": "gestalt-principles.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fitts-law",
+      "term": "Fitts's law",
+      "category": "interface",
+      "aliases": [
+        "Fitts law"
+      ],
+      "short": "Big, close targets are faster to hit than small, distant ones.",
+      "definition": "The time to point at a target grows with its distance and shrinks with its size. That is why important buttons should be large and near where the cursor or thumb already is, and why screen edges and corners are easy to hit with a mouse: you cannot overshoot them.",
+      "doodle": "fitts-law.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hicks-law",
+      "term": "Hick's law",
+      "category": "interface",
+      "aliases": [
+        "Hick-Hyman law"
+      ],
+      "short": "More choices take longer to decide between.",
+      "definition": "Decision time grows with the number of options, roughly logarithmically. A pause menu with four entries is quicker to use than one with fifteen. Grouping options and hiding rare ones keeps choices fast.",
+      "doodle": "hicks-law.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "recognition-over-recall",
+      "term": "Recognition over recall",
+      "category": "interface",
+      "aliases": [
+        "recognition rather than recall"
+      ],
+      "short": "Let people pick from what they see instead of remembering it.",
+      "definition": "Recognising something is much easier than recalling it from memory. Showing recent files, button prompts on screen and icons with labels all rely on recognition; making players memorise a combo list relies on recall. It is one of Jakob Nielsen's classic usability heuristics.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "consistency",
+      "term": "Consistency",
+      "category": "interface",
+      "aliases": [
+        "standards",
+        "conventions",
+        "design consistency"
+      ],
+      "short": "The same thing should look and work the same way everywhere.",
+      "definition": "Internal consistency means the same button always confirms and the same colour always means danger within your product. External consistency means following platform conventions people already know, like the X button closing a window. Breaking either forces people to relearn.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "mental-model",
+      "term": "Mental model",
+      "category": "interface",
+      "short": "What a person believes about how a system works.",
+      "definition": "Users build an internal picture of how something behaves and act on it, whether it is right or not. Problems appear when that model differs from how the system really works, for example expecting a save point to save the whole world when it only saves your inventory. Good design matches or deliberately teaches the model.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "wayfinding",
+      "term": "Wayfinding",
+      "category": "interface",
+      "aliases": [
+        "navigation"
+      ],
+      "short": "How people work out where they are and how to get where they want.",
+      "definition": "A term from architecture and urban design for the cues that let people navigate: landmarks, signs, distinctive districts, paths. In games it includes level layout, lighting, colour coding and the UI aids built on top. A level with good wayfinding needs few arrows.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "minimap",
+      "term": "Minimap",
+      "category": "interface",
+      "aliases": [
+        "compass",
+        "compass bar",
+        "radar"
+      ],
+      "short": "A small map or compass strip on screen showing your surroundings.",
+      "definition": "A corner map or a compass bar along the top that shows direction, nearby objectives and threats. It is convenient but strong: players may end up staring at the minimap instead of the world. Some games deliberately use a plain compass to keep eyes on the scenery.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "waypoint",
+      "term": "Waypoint",
+      "category": "interface",
+      "aliases": [
+        "marker",
+        "objective marker",
+        "map pin"
+      ],
+      "short": "A marker showing where to go next, on the map or in the world.",
+      "definition": "An icon placed on the map, compass or directly in the 3D view that points to a destination, often with the distance. Waypoints reduce frustration but can turn exploration into following dots. Many games let players place their own or turn them off.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "contextual-prompt",
+      "term": "Contextual prompt",
+      "category": "interface",
+      "aliases": [
+        "context-sensitive prompt",
+        "interaction prompt",
+        "button prompt"
+      ],
+      "short": "A hint that appears only when an action is available, like \"Press E to open\".",
+      "definition": "A small on-screen prompt shown near the relevant object at the moment the player can act on it. It teaches controls exactly when they matter and keeps the screen clear the rest of the time. Prompts should show the right glyph for the player's current device.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "focus-state",
+      "term": "Focus state",
+      "category": "interface",
+      "aliases": [
+        "controller navigation",
+        "focus ring",
+        "gamepad navigation",
+        "keyboard navigation"
+      ],
+      "short": "A clear highlight showing which element a controller or keyboard will act on.",
+      "definition": "Without a mouse, users move between elements with a stick, D-pad or Tab key, so the interface must always show what is selected. Focus should move predictably (up goes up), never get lost or trapped, and be visible on every background. Menus designed only for the mouse often fail this badly.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "legibility",
+      "term": "Legibility",
+      "category": "interface",
+      "aliases": [
+        "readable text at distance",
+        "10-foot UI",
+        "readability"
+      ],
+      "short": "Text and icons that can be read easily, even from a sofa.",
+      "definition": "How easily characters can be told apart, affected by size, font, contrast and background. Console games are played from across a room on a TV, so text that looks fine on a monitor becomes unreadable; this is known as designing a \"10-foot UI\". Small text is one of the most common accessibility complaints.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "safe-area",
+      "term": "Safe area",
+      "category": "interface",
+      "aliases": [
+        "overscan",
+        "title safe",
+        "action safe"
+      ],
+      "short": "The inner part of the screen where UI is guaranteed to be visible.",
+      "definition": "Some TVs crop the edges of the image (overscan), and phones have notches and rounded corners. The safe area is the margin-adjusted region where important UI should live so it is never cut off. Consoles require games to respect it, and many offer a calibration screen.",
+      "doodle": "safe-area.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "accessibility",
+      "term": "Accessibility",
+      "category": "interface",
+      "aliases": [
+        "a11y",
+        "remapping",
+        "subtitles",
+        "colour-blind modes",
+        "motion comfort"
+      ],
+      "short": "Making a game or app usable by people with different abilities.",
+      "definition": "Options and design choices that remove barriers: remappable controls, subtitles with speaker names, colour-blind friendly palettes, toggles instead of holds, reduced camera shake and motion blur for people prone to motion sickness. Many accessibility features end up used by far more players than expected.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "localization",
+      "term": "Localization",
+      "category": "interface",
+      "aliases": [
+        "l10n",
+        "internationalization",
+        "i18n",
+        "translation"
+      ],
+      "short": "Adapting a product to other languages and cultures.",
+      "definition": "More than translation: adapting text, dates, numbers, fonts, voice and sometimes content for each market. Internationalization (i18n) is the preparatory engineering work, such as keeping strings out of code and leaving room for German words that are 30% longer. Retrofitting it late is expensive.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "client-side-prediction",
+      "term": "Client-side prediction",
+      "category": "multiplayer",
+      "aliases": [
+        "prediction"
+      ],
+      "short": "Your game moves you immediately instead of waiting for the server.",
+      "definition": "In an online game, a round trip to the server can take 100 ms or more. With prediction, your own client applies your input right away, guessing what the server will decide, so your character responds instantly. The server's answer arrives later and is used to check the guess.",
+      "doodle": "client-side-prediction.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "server-reconciliation",
+      "term": "Server reconciliation",
+      "category": "multiplayer",
+      "aliases": [
+        "reconciliation"
+      ],
+      "short": "Fixing a wrong prediction by replaying your recent inputs on the server's state.",
+      "definition": "When the authoritative state arrives from the server, the client rewinds to it and re-applies every input the server has not processed yet. If the prediction was right, nothing visible changes; if not, the character is corrected, ideally smoothly. Prediction and reconciliation always go together.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "rubber-banding-network",
+      "term": "Rubber-banding (network)",
+      "category": "multiplayer",
+      "aliases": [
+        "warping",
+        "snapping back"
+      ],
+      "short": "Your character gets yanked back to where the server says you are.",
+      "definition": "A visible symptom of lag or packet loss: you move forward, then snap back to an earlier spot, as if on an elastic band. It happens when the client's prediction drifts too far from the server's state and reconciliation forces it back. Occasional small corrections are normal; constant rubber-banding means a bad connection.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "entity-interpolation",
+      "term": "Entity interpolation",
+      "category": "multiplayer",
+      "aliases": [
+        "interpolation",
+        "snapshot interpolation"
+      ],
+      "short": "Showing other players slightly in the past, smoothly between known positions.",
+      "definition": "Updates about other players arrive only a few times per second. Instead of jumping them from update to update, the client renders them a little behind real time and slides them smoothly between the two latest known positions. Movement looks fluid at the cost of seeing others about 100 ms late.",
+      "doodle": "entity-interpolation.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dead-reckoning",
+      "term": "Dead reckoning",
+      "category": "multiplayer",
+      "aliases": [
+        "extrapolation"
+      ],
+      "short": "Guessing where something is now from its last known speed and direction.",
+      "definition": "When no fresh update has arrived, the client extrapolates: a car last seen moving north at 20 m/s is drawn further north. It avoids the delay of interpolation but guesses wrong whenever things turn or stop, and then has to correct. The name comes from ship navigation without landmarks.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "lag-compensation",
+      "term": "Lag compensation",
+      "category": "multiplayer",
+      "aliases": [
+        "rewind",
+        "server-side rewind",
+        "backward reconciliation",
+        "favour the shooter"
+      ],
+      "short": "The server rewinds time to check a shot against what the shooter saw.",
+      "definition": "Because each player sees others slightly in the past, a shot that looked perfect on screen would miss on the server. With lag compensation, the server keeps a short history of positions and rewinds targets to where they were when the shot was fired. The side effect is occasionally being hit after you thought you reached cover.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "rollback-netcode",
+      "term": "Rollback netcode",
+      "category": "multiplayer",
+      "aliases": [
+        "rollback",
+        "GGPO"
+      ],
+      "short": "Predict the other player's input, and rewind and replay if the guess was wrong.",
+      "definition": "Used mostly in fighting games. Each game runs locally with no input delay, assuming the remote player keeps doing what they did last. When their real input arrives and differs, the game rolls back to that frame, re-simulates the frames since with the correct input and shows the result. It requires a deterministic simulation that can re-run several frames in one.",
+      "doodle": "rollback-netcode.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "authoritative-server",
+      "term": "Authoritative server",
+      "category": "multiplayer",
+      "aliases": [
+        "server authority",
+        "dedicated server"
+      ],
+      "short": "The server has the final word on what happens; clients only send inputs.",
+      "definition": "Clients send what the player wants to do, and the server simulates the game and decides the true state. A client cannot simply declare \"I have 999 health\". It is the basis of cheat resistance and of most competitive online games, at the cost of running servers.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "tick-rate",
+      "term": "Tick rate",
+      "category": "multiplayer",
+      "aliases": [
+        "server tick",
+        "update rate",
+        "simulation rate"
+      ],
+      "short": "How many times per second the server updates the game.",
+      "definition": "A server running at 64 ticks per second processes inputs and advances the world every 15.6 ms. Higher tick rates mean more precise hit registration and fresher updates, but cost more CPU and bandwidth. It is independent of the frame rate each player renders at.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "delta-encoding",
+      "term": "Delta encoding",
+      "category": "multiplayer",
+      "aliases": [
+        "delta compression",
+        "snapshot compression"
+      ],
+      "short": "Sending only what changed since the last update the client received.",
+      "definition": "Instead of sending the full world state every tick, the server compares it to the last state the client confirmed and sends only the differences. Combined with quantization (fewer bits for positions and angles), it can cut bandwidth by an order of magnitude.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "interest-management",
+      "term": "Interest management",
+      "category": "multiplayer",
+      "aliases": [
+        "relevancy",
+        "area of interest",
+        "network culling"
+      ],
+      "short": "Each player only receives updates about things that matter to them.",
+      "definition": "In a large world, a player does not need to know about a fight two kilometres away. The server decides what is relevant to each client, by distance, visibility or team, and sends only that. It saves bandwidth and also limits what cheaters can see.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "jitter-buffer",
+      "term": "Jitter buffer",
+      "category": "multiplayer",
+      "aliases": [
+        "playout buffer",
+        "de-jitter buffer"
+      ],
+      "short": "A short queue that smooths out packets arriving at uneven intervals.",
+      "definition": "Packets sent every 50 ms may arrive after 40, 70 and 45 ms. A jitter buffer holds a few of them and releases them at a steady pace, trading a small fixed delay for smoothness. Voice chat and video calls rely on it, as does interpolation in games.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "clock-synchronization",
+      "term": "Clock synchronization",
+      "category": "multiplayer",
+      "aliases": [
+        "clock sync",
+        "time sync",
+        "NTP"
+      ],
+      "short": "Getting client and server to agree on what time it is.",
+      "definition": "Each machine's clock is slightly different and drifts. Netcode estimates the offset between client and server, usually by timing round trips, so both can talk about \"tick 1200\" and mean the same moment. Without it, prediction, interpolation and lag compensation all go wrong.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "input-to-photon-latency",
+      "term": "Input-to-photon latency",
+      "category": "multiplayer",
+      "aliases": [
+        "input lag",
+        "end-to-end latency",
+        "motion-to-photon latency",
+        "click-to-photon"
+      ],
+      "short": "Total time from pressing a button to seeing the result on screen.",
+      "definition": "The full chain: controller polling, game simulation, rendering, frame queuing, display processing and the panel itself. Network delay is only part of it in online games, and a TV in non-game mode can add more than the network. Measuring it end to end, often with a high-speed camera, is the only honest way.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bandwidth-budget",
+      "term": "Bandwidth budget",
+      "category": "multiplayer",
+      "aliases": [
+        "network budget"
+      ],
+      "short": "A cap on how much data per second the game may send to each player.",
+      "definition": "Teams set a target, for example 64 kbit/s per client, and fit every update inside it. When too much is happening, lower-priority updates are delayed or sent less often. A budget keeps the game playable on poor connections and keeps server costs predictable.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "cheat-resistance",
+      "term": "Cheat resistance",
+      "category": "multiplayer",
+      "aliases": [
+        "anti-cheat",
+        "never trust the client"
+      ],
+      "short": "Designing so that a modified client cannot easily gain an advantage.",
+      "definition": "The core rule is never trust the client: validate inputs on the server, do not send information the player should not have (enemy positions behind walls), and keep important logic server-side. Anti-cheat software helps, but architecture decides how much damage a cheater can do.",
+      "added": "2026-12-05"
     }
   ]
 }

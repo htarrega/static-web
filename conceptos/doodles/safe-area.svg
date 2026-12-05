@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A TV screen with a dashed inner rectangle; the health bar and minimap sit inside it while the cropped edge is shaded.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<rect class="f1" x="16" y="12" width="208" height="124" rx="10"/>
+<rect class="f0" x="36" y="26" width="168" height="96" rx="4" stroke-dasharray="4 7"/>
+<rect x="44" y="34" width="50" height="10" rx="3"/>
+<rect class="f2" x="45" y="35" width="32" height="8" rx="2" stroke="none"/>
+<circle cx="184" cy="102" r="12"/>
+<path d="M100 136 V148 M140 136 V148 M90 148 H150"/>
+<text x="92" y="80" stroke="none" fill="currentColor" font-family="monospace" font-size="11">safe area</text>
+</svg>

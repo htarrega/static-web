@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>Three panels of dots: dots grouped by being close together, by sharing a colour, and by sharing an enclosing box.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<g stroke="none" fill="currentColor">
+<circle cx="12" cy="40" r="6"/><circle cx="28" cy="40" r="6"/><circle cx="12" cy="58" r="6"/><circle cx="28" cy="58" r="6"/>
+<circle cx="66" cy="40" r="6"/><circle cx="66" cy="58" r="6"/>
+</g>
+<g><circle cx="98" cy="40" r="6"/><circle cx="116" cy="40" r="6"/><circle cx="134" cy="40" r="6"/>
+<circle class="f2" cx="98" cy="58" r="6"/><circle class="f2" cx="116" cy="58" r="6"/><circle class="f2" cx="134" cy="58" r="6"/></g>
+<rect class="f1" x="166" y="28" width="38" height="42" rx="6"/>
+<g stroke="none" fill="currentColor">
+<circle cx="176" cy="40" r="6"/><circle cx="194" cy="40" r="6"/><circle cx="176" cy="58" r="6"/><circle cx="194" cy="58" r="6"/>
+<circle cx="220" cy="40" r="6"/><circle cx="220" cy="58" r="6"/>
+</g>
+<text x="8" y="96" stroke="none" fill="currentColor" font-family="monospace" font-size="11">proximity</text>
+<text x="88" y="96" stroke="none" fill="currentColor" font-family="monospace" font-size="11">similarity</text>
+<text x="164" y="96" stroke="none" fill="currentColor" font-family="monospace" font-size="11">enclosure</text>
+</svg>
