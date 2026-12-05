@@ -109,10 +109,15 @@
 
     // concept of the day: same for everyone on a given day, cycling through all of them
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    // shown in full, right under the title: the first thing you read
     var c = byId[order[day % order.length]], t = slot(f, 'today');
     if (c) {
-      $('.today-in', t).href = '#/c/' + c.id;
-      $('.today-term', t).textContent = c.term;
+      var tb = slot(f, 'today-badge'), tc = cats[c.category];
+      tb.href = '#/category/' + tc.id; tb.textContent = tc.name; tb.classList.add('c-' + tc.slot);
+      slot(f, 'today-term').textContent = c.term;
+      slot(f, 'today-def').textContent = c.definition;
+      slot(f, 'today-go').href = '#/c/' + c.id;
+      if (c.doodle) showDoodle(slot(f, 'today-doodle'), c);
     } else t.remove(); // no concepts yet
 
     // Categories as compact pills: a random HOME_CATS of them, drawn once per page load (so a reload

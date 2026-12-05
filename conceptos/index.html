@@ -61,6 +61,17 @@
     <p class="lead">Words are like shiny little rocks, and you want to have them all. I'll help you get to know them, so you can ask your trusted AI for exactly what you want.</p>
   </div>
 
+  <section class="today" data-slot="today" aria-labelledby="today-h">
+    <b class="t">Concept of the day</b>
+    <article class="today-in">
+      <a class="badge" data-slot="today-badge"></a>
+      <h2 class="today-term" id="today-h" data-slot="today-term"></h2>
+      <p class="today-def" data-slot="today-def"></p>
+      <figure class="doodle" data-slot="today-doodle" hidden></figure>
+      <a class="today-go" data-slot="today-go" href="#">Open it →</a>
+    </article>
+  </section>
+
   <form class="finder" data-slot="search" role="search">
     <label class="search press">
       <span class="sr">Search for a concept</span>
@@ -70,14 +81,6 @@
     <button class="press btn action big" type="submit">Search</button>
     <ul class="suggest-list" data-slot="matches" hidden></ul>
   </form>
-
-  <section class="today" data-slot="today">
-    <b class="t">Concept of the day</b>
-    <a class="today-in" href="#">
-      <span class="today-term"></span>
-      <span class="today-go">Read it →</span>
-    </a>
-  </section>
 
   <h2 class="sec">Browse by category</h2>
   <div class="pills" data-slot="cats"></div>
