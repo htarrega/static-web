@@ -2016,6 +2016,185 @@
       "short": "A device slowing itself down because it is getting too hot.",
       "definition": "Phones, handhelds and laptops reduce CPU and GPU clock speeds when they heat up, so a game that runs at 60 fps for the first five minutes may drop to 40 after twenty. Mobile developers test over long sessions and often cap the frame rate to leave thermal headroom.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "pbr",
+      "term": "PBR",
+      "category": "light",
+      "aliases": [
+        "physically based rendering",
+        "physically based shading",
+        "PBS"
+      ],
+      "short": "Shading materials by approximating how real light behaves on real surfaces.",
+      "definition": "Materials are described with physical properties such as base colour, roughness and metalness, and the renderer uses equations based on real optics to light them. Because the rules are consistent, the same material looks right in a dark cave and in bright sunlight. It replaced the older approach of hand-tuning shiny highlights per scene.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "linear-colour-space",
+      "term": "Linear colour space",
+      "category": "light",
+      "aliases": [
+        "linear color space",
+        "linear workflow",
+        "gamma correction",
+        "sRGB"
+      ],
+      "short": "Doing lighting maths on true light intensities, not on display-encoded values.",
+      "definition": "Image files and screens store colours with a gamma curve (sRGB) that spends more precision on dark tones. Adding or averaging those encoded values gives wrong results, like overly dark blends and harsh falloff. A linear workflow converts colours to linear light before lighting and back to sRGB only for display.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hdr-rendering",
+      "term": "HDR rendering",
+      "category": "light",
+      "aliases": [
+        "high dynamic range rendering",
+        "tone mapping",
+        "HDR"
+      ],
+      "short": "Computing light with a huge brightness range, then mapping it to the screen.",
+      "definition": "Real scenes span enormous brightness differences: the sun is millions of times brighter than a shadow. HDR rendering keeps those real values in high-precision buffers, then a tone mapping step compresses them into what the display can show, much as a camera exposes a photo. It enables believable bloom, eye adaptation and HDR displays.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "global-illumination",
+      "term": "Global illumination",
+      "category": "light",
+      "aliases": [
+        "GI",
+        "indirect lighting",
+        "bounce lighting"
+      ],
+      "short": "Light that bounces off surfaces and lights other surfaces, not just direct light.",
+      "definition": "Direct lighting only accounts for light travelling straight from a lamp to a surface. Global illumination adds the light that bounces: a red wall tinting a white floor pink, sunlight through a window brightening the whole room. It used to be precomputed into lightmaps; modern games increasingly compute it in real time with techniques like ray tracing or Lumen.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "separation-of-concerns",
+      "term": "Separation of concerns",
+      "category": "software-architecture",
+      "aliases": [
+        "SoC"
+      ],
+      "short": "Each part of the code handles one job and knows little about the others.",
+      "definition": "Splitting a program so that, for example, game rules, rendering, input and saving live in different places. A change to how health bars look should not touch combat maths. It is the idea underneath most other architecture principles.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "coupling-and-cohesion",
+      "term": "Coupling and cohesion",
+      "category": "software-architecture",
+      "aliases": [
+        "coupling",
+        "cohesion",
+        "loose coupling",
+        "high cohesion"
+      ],
+      "short": "Keep related code together and unrelated code independent.",
+      "definition": "Cohesion is how strongly the contents of a module belong together; coupling is how much modules depend on each other's details. The goal is high cohesion and low coupling: an inventory module that owns everything about items and talks to others through a small interface. Tightly coupled code turns every change into a chain of changes.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "Single source of truth",
+      "category": "software-architecture",
+      "aliases": [
+        "SSOT",
+        "source of truth"
+      ],
+      "short": "Every piece of data lives in exactly one place; everything else reads from it.",
+      "definition": "If the player's gold is stored both in the save data and in a UI variable, sooner or later they disagree. Keeping one authoritative copy, with other views derived from it, removes a whole class of synchronisation bugs. It applies to data, configuration and documentation alike.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dependency-inversion",
+      "term": "Dependency inversion",
+      "category": "software-architecture",
+      "aliases": [
+        "dependency injection",
+        "DIP",
+        "inversion of control"
+      ],
+      "short": "High-level code depends on interfaces, not on specific implementations.",
+      "definition": "Instead of the game logic calling a specific audio library directly, it talks to an \"audio\" interface, and the concrete implementation is plugged in from outside. That makes it easy to swap the implementation, run on another platform or use a fake one in tests. Dependency injection is the usual technique: pass dependencies in rather than creating them inside.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "entity-component-system",
+      "term": "Entity component system",
+      "category": "software-architecture",
+      "aliases": [
+        "ECS",
+        "composition over inheritance"
+      ],
+      "short": "Things are IDs, data lives in components, and systems process them in bulk.",
+      "definition": "An entity is just an ID; components are plain data attached to it (Position, Health, Sprite); systems run over every entity that has the components they need, such as a movement system updating all Position and Velocity pairs. It favours composition over deep inheritance trees and lays data out in a cache-friendly way. Unity DOTS, Bevy and many custom engines use it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "observer-pattern",
+      "term": "Observer pattern",
+      "category": "software-architecture",
+      "aliases": [
+        "event-driven architecture",
+        "events",
+        "publish-subscribe",
+        "pub/sub",
+        "signals"
+      ],
+      "short": "Objects announce events, and whoever is interested listens, without direct links.",
+      "definition": "When an enemy dies, it emits an \"enemy died\" event; the score, the sound system and the quest tracker each react without the enemy knowing they exist. This keeps systems decoupled and makes it easy to add new reactions. The cost is that the flow of control is harder to follow and debug.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "state-machine",
+      "term": "State machine",
+      "category": "software-architecture",
+      "aliases": [
+        "finite state machine",
+        "FSM",
+        "statechart",
+        "hierarchical state machine"
+      ],
+      "short": "A thing is in exactly one state at a time, with defined transitions between them.",
+      "definition": "A character might be Idle, Running, Jumping or Attacking, with clear rules such as \"from Jumping you can only go to Falling or Landing\". Making states explicit removes tangles of boolean flags like isJumping && !isAttacking. State machines drive AI, animation, menus and network connection logic.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "command-pattern",
+      "term": "Command pattern",
+      "category": "software-architecture",
+      "aliases": [
+        "command",
+        "action object"
+      ],
+      "short": "Turning an action into an object that can be stored, queued, undone or sent.",
+      "definition": "Instead of calling move(player, left) directly, you create a MoveCommand and execute it. Because commands are data, they can be recorded for replays, undone in an editor, queued for turn-based play or sent over the network. Input remapping also becomes simple: buttons map to commands.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "data-driven-design",
+      "term": "Data-driven design",
+      "category": "software-architecture",
+      "aliases": [
+        "data-driven",
+        "configuration over code"
+      ],
+      "short": "Behaviour defined in data files that designers edit, not hard-coded.",
+      "definition": "Enemy stats, weapon damage, dialogue and level layouts live in spreadsheets, JSON or editor assets, and the code reads them. Designers can tune and add content without waiting for a programmer or a recompile. The code becomes more generic, and validation of that data becomes important.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "technical-debt",
+      "term": "Technical debt",
+      "category": "software-architecture",
+      "aliases": [
+        "tech debt"
+      ],
+      "short": "Shortcuts taken now that make future changes slower and riskier.",
+      "definition": "Like financial debt, a quick hack buys speed today but charges interest: every later change around it takes longer. Some debt is a sensible trade, such as before a deadline, as long as it is known and paid back. Untracked debt is what makes a codebase feel impossible to change.",
+      "added": "2026-12-05"
     }
   ]
 }
