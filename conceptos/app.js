@@ -168,8 +168,6 @@
     slot(f, 'crumb').textContent = c.term;
     var badge = slot(f, 'badge'); badge.href = '#/category/' + cat.id; badge.textContent = cat.name; badge.classList.add('c-' + cat.slot);
     slot(f, 'term').textContent = c.term;
-    slot(f, 'aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
-    slot(f, 'short').textContent = c.short;
     slot(f, 'def').textContent = c.definition;
     // prev/next stay inside the category, wrapping around
     [['prev', -1], ['next', 1]].forEach(function (p) {

@@ -94,10 +94,7 @@ mark{background:var(--hl);color:var(--on-hl);padding:0 1px}
 .concept{max-width:720px}
 .badge{display:inline-block;font-family:var(--mono);font-weight:700;font-size:.72rem;text-transform:uppercase;border:2px solid var(--ink);padding:2px 10px;text-decoration:none;white-space:nowrap}
 .concept h1{margin:.35em 0 .1em;font-size:3rem}
-.aka{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin:0}
-.aka:empty{display:none}
-.short{font-size:1.3rem;font-weight:700;line-height:1.4;margin:1em 0 0;max-width:34em}
-.def{font-size:1.2rem;line-height:1.6;margin:1.1em 0 1.3em}
+.def{font-size:1.2rem;line-height:1.6;margin:.9em 0 1.3em;max-width:38em}
 .doodle{margin:0 0 24px;border:var(--bw) solid var(--ink);background:var(--doodle-bg);color:var(--ink);padding:14px;box-shadow:var(--sh-sm)}
 .doodle svg{display:block;width:100%;height:auto;max-height:320px}
 .pager{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;margin-top:44px;padding-top:26px;border-top:var(--bw) solid var(--ink);max-width:720px}
