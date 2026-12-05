@@ -327,7 +327,10 @@ Table `daily_requests` counts every request per day, to compare against the
 **Privacy**: no IPs and no User-Agent are stored; device type is derived and
 only the class kept. A "device" is the first 16 hex chars of sha256 of the session
 cookie (no extra cookie; a new login on the same browser counts as a new
-device). Failures carry only `anon` = first 3 hex of sha256(ip + day), which
+device). The cookie carries a random per-login nonce: without it, every
+login of a password whose `until` caps the expiry got a byte-identical cookie,
+so all students collapsed into one device. Fixed 2026-12-05; data before
+that day can't be split, and pre-nonce cookies get a nonce on their next visit. Failures carry only `anon` = first 3 hex of sha256(ip + day), which
 rotates daily, plus the country. Typed passwords are never stored. Visits
 by names in `OWNER_NAMES` (default `hugo`) are not recorded, and only they can
 open the panel; anyone else gets the same 404 as a missing file. The login page
