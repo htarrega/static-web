@@ -171,26 +171,25 @@ footer a{color:var(--paper)}
   .row .badge{justify-self:start}
 }
 
-/* ---------- Human-curated stamp (temporary, see app.js) ---------- */
+/* ---------- Human-curated sticker (temporary, see app.js) ---------- */
+/* Same flat brutalist language as the rest: solid block, thick ink border, hard shadow. */
 .linkish{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
-.curated{position:fixed;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:26px;padding:16px;background:rgba(241,237,228,.72);backdrop-filter:blur(2px);cursor:pointer}
+.curated{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:16px;background:rgba(241,237,228,.9);cursor:pointer}
 .curated[hidden]{display:none}
-.curated.out{animation:cur-out .35s ease-in forwards}
-.stamp{display:flex;flex-direction:column;align-items:center;padding:14px 30px 12px;border:7px double var(--top);color:var(--top);font-family:var(--display);text-transform:uppercase;line-height:.9;transform:rotate(-9deg);mix-blend-mode:multiply;animation:slam .45s cubic-bezier(.2,1.6,.4,1) both;
-  /* worn-ink look: tiny holes punched through the stamp */
-  -webkit-mask:radial-gradient(circle at 20% 30%,transparent 0 1.5px,#000 2.5px) 0 0/23px 19px;mask:radial-gradient(circle at 20% 30%,transparent 0 1.5px,#000 2.5px) 0 0/23px 19px}
-.stamp span{font-size:clamp(1.7rem,10vw,4.6rem);letter-spacing:.02em}
-.stamp small{margin-top:8px;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.2em}
-.stamp-note{position:relative;max-width:440px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh-lg);padding:18px 20px 22px;cursor:auto;animation:note-in .4s .35s ease-out both;overflow:hidden}
+.curated.out{animation:cur-out .3s ease-in forwards}
+.stamp{display:flex;flex-direction:column;align-items:center;padding:16px 28px 14px;background:var(--top);color:var(--on-top);border:var(--bw) solid var(--ink);box-shadow:8px 8px 0 var(--shadow);font-family:var(--display);text-transform:uppercase;line-height:.92;transform:rotate(-6deg);animation:slam .42s cubic-bezier(.2,1.5,.4,1) both}
+.stamp span{font-size:clamp(1.8rem,9vw,4.2rem);letter-spacing:.01em}
+.stamp small{margin-top:10px;font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.18em;background:var(--ink);color:var(--paper);padding:2px 10px}
+.stamp-note{position:relative;max-width:440px;background:var(--paper);border:var(--bw) solid var(--ink);box-shadow:var(--sh-lg);padding:18px 20px 22px;cursor:auto;animation:note-in .35s .3s ease-out both;overflow:hidden}
 .stamp-note b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.05rem;line-height:1.2}
 .stamp-note p{margin:.5em 0 1em;color:var(--muted)}
 .stamp-note .bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--action);transform-origin:left;animation:drain var(--life,9s) linear .8s forwards}
 /* shake the page, not <body>: a transformed ancestor would pin the fixed overlay to the page instead of the screen */
-body.thud>:not(.curated):not(.toast){animation:thud .28s .3s}
-@keyframes slam{0%{transform:scale(3.2) rotate(-24deg);opacity:0}55%{opacity:1}75%{transform:scale(.9) rotate(-8deg)}100%{transform:scale(1) rotate(-9deg)}}
-@keyframes note-in{from{transform:translateY(24px);opacity:0}}
+body.thud>:not(.curated):not(.toast){animation:thud .28s .28s}
+@keyframes slam{0%{transform:scale(2.6) rotate(-16deg);opacity:0}50%{opacity:1}75%{transform:scale(.94) rotate(-5deg)}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes note-in{from{transform:translateY(20px);opacity:0}}
 @keyframes drain{to{transform:scaleX(0)}}
 @keyframes thud{25%{transform:translate(4px,3px)}50%{transform:translate(-4px,-2px)}75%{transform:translate(2px,-3px)}}
-@keyframes cur-out{to{opacity:0;transform:scale(.97)}}
-@media (max-width:640px){.curated{gap:14px}.stamp{padding:10px 18px 8px;border-width:5px}.stamp small{font-size:.62rem}.stamp-note{padding:14px 16px 18px}}
+@keyframes cur-out{to{opacity:0}}
+@media (max-width:640px){.curated{gap:24px}.stamp{padding:12px 18px 10px}.stamp small{font-size:.62rem}.stamp-note{padding:14px 16px 18px}}
 @media (prefers-reduced-motion:reduce){.stamp,.stamp-note{animation:none}body.thud>*{animation:none}}
