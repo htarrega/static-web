@@ -90,7 +90,6 @@ mark{background:var(--hl);color:var(--on-hl);padding:0 1px}
 .tile{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;background:var(--paper);overflow:hidden;min-height:150px}
 .tile .k{display:block;font-family:var(--display);font-size:.9rem;line-height:1.2;text-transform:uppercase;padding:12px 14px;border-bottom:var(--bw) solid var(--ink);overflow-wrap:break-word;hyphens:auto}
 .tile .s{display:block;padding:12px 14px;font-size:.88rem;line-height:1.4;color:var(--muted)}
-.tile .pic{margin-top:auto;align-self:flex-end;font-family:var(--mono);font-size:.68rem;font-weight:700;padding:0 14px 10px}
 .c-1{background:var(--cat1);color:var(--on-cat1)}.c-2{background:var(--cat2);color:var(--on-cat2)}.c-3{background:var(--cat3);color:var(--on-cat3)}.c-4{background:var(--cat4);color:var(--on-cat4)}
 
 /* ---------- Concept page ---------- */

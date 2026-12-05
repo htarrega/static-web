@@ -57,7 +57,6 @@
   function tile(c, q) {
     var cat = cats[c.category], a = link('#/c/' + c.id, 'tile press');
     a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q), el('span', 's', c.short));
-    if (c.doodle) a.append(el('span', 'pic', '✎ with drawing'));
     return a;
   }
 
