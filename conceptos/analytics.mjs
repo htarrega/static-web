@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Ask Cloudflare Web Analytics about Conceptos visits, from the terminal (for you or an agent).
-// No dashboard needed. Not usable until the site is published and the beacon token is set
-// in app.js (CF_BEACON_TOKEN); see README "Analytics".
+// No dashboard needed. Web Analytics is auto-injected on htarrega.me; needs .env.analytics
+// (see README "Analytics").
 //
 // Env (put them in conceptos/.env.analytics, which is gitignored, or export them):
 //   CF_API_TOKEN    API token with Account › Account Analytics › Read

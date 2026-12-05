@@ -20,7 +20,6 @@ not work from `file://`.
 | `concepts.json` | **All content**: categories and concepts. The only file to touch to change text |
 | `doodles/*.svg` | Optional drawings, one per concept |
 | `index.html`, `styles.css`, `app.js` | The page. Renders whatever is in `concepts.json` |
-| `beacon.js` | Cloudflare Web Analytics loader; the token goes here |
 | `daily.html` | "Noted, thanks" page behind the daily-email interest button |
 | `concepts.mjs` | CLI: add, remove, validate |
 | `server.mjs` | Local preview server (static files only) |
@@ -110,21 +109,19 @@ mint, chosen 2026-12-05) as semantic roles: every fill has its own text colour
 (≥ 4.5:1). Doodles are inlined by `app.js`, so their strokes (`--ink`) and fills
 (`--d0`…`--d4`) follow the tokens.
 
-## Analytics (Cloudflare Web Analytics, ready but off)
+## Analytics (Cloudflare Web Analytics, already on)
 
 Cookie-free page-view counting, queried from the terminal: no dashboard needed.
-Off until the site is published. To switch it on:
+htarrega.me has Web Analytics with **automatic setup**: Cloudflare injects the
+beacon into every HTML page it serves, these included. Don't add a beacon
+script to the pages, or every view counts twice.
 
-1. Cloudflare dashboard › Web Analytics › add the site (htarrega.me). Copy the
-   **site token** (for the beacon) and the **site tag**.
-2. Paste the token into `CF_BEACON_TOKEN` in `beacon.js` (shared by
-   `index.html` and `daily.html`). The beacon never loads on localhost.
-3. Create an API token with *Account › Account Analytics › Read*, and put it in
-   `conceptos/.env.analytics` (gitignored):
+To query it, create an API token with *Account › Account Analytics › Read* and
+put it in `conceptos/.env.analytics` (gitignored):
 
-       CF_API_TOKEN=…
-       CF_ACCOUNT_ID=…
-       CF_SITE_TAG=…
+    CF_API_TOKEN=…
+    CF_ACCOUNT_ID=d29e9375031f8a9ac1a7cd64eb2abee0
+    CF_SITE_TAG=…     (Web Analytics › htarrega.me › Manage site)
 
 Then you, or an agent, can ask:
 
@@ -132,7 +129,7 @@ Then you, or an agent, can ask:
     node conceptos/analytics.mjs pages               # most viewed paths
     node conceptos/analytics.mjs referrers | countries | devices
 
-Caveats, unverified until there is a token:
+Caveats, unverified until there is an API token:
 - The GraphQL field names in `analytics.mjs` were written from memory. If a
   query errors, run `node conceptos/analytics.mjs schema` and fix them.
 - Pages are hash routes (`#/c/kerning`). Cloudflare most likely records only
