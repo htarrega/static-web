@@ -138,7 +138,7 @@
       var p = pill(cat); p.onclick = function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       index.append(p);
       var h = el('h2'); h.append(link('#/category/' + cat.id, null, cat.name));
-      head.append(el('span', 'sw c-' + cat.slot), h, el('small', null, cat.blurb));
+      head.append(el('span', 'sw c-' + cat.slot), h);
       inCat(cat.id).forEach(function (id) { grid.append(tile(byId[id])); });
       sec.append(head, grid); box.append(sec);
     });
@@ -150,7 +150,7 @@
     var f = tpl('category');
     slot(f, 'name').textContent = cat.name;
     slot(f, 'title').textContent = cat.name;
-    slot(f, 'blurb').textContent = cat.blurb + ' · ' + plural(inCat(id).length, 'concept');
+    slot(f, 'count').textContent = plural(inCat(id).length, 'concept');
     $('.band', f).classList.add('c-' + cat.slot);
     var grid = slot(f, 'grid');
     inCat(id).forEach(function (cid) { grid.append(tile(byId[cid])); });

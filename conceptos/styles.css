@@ -85,7 +85,6 @@ mark{background:var(--hl);color:var(--on-hl);padding:0 1px}
 .cat-head .sw{align-self:center;flex:none;width:1.1rem;height:1.1rem;border:var(--bw) solid var(--ink)}
 .cat-head h2 a{text-decoration:none}
 .cat-head h2 a:hover{text-decoration:underline;text-decoration-thickness:3px}
-.cat-head small{font-family:var(--mono);font-weight:700;font-size:.75rem;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 .tile{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;background:var(--paper);overflow:hidden;min-height:150px}
 .tile .k{display:block;font-family:var(--display);font-size:.9rem;line-height:1.2;text-transform:uppercase;padding:12px 14px;border-bottom:var(--bw) solid var(--ink);overflow-wrap:break-word;hyphens:auto}

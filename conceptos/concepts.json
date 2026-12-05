@@ -3,55 +3,46 @@
     {
       "id": "game-feel",
       "name": "Game feel",
-      "blurb": "How controls and motion feel in the hands",
       "slot": 1
     },
     {
       "id": "fun-motivation",
       "name": "Fun & motivation",
-      "blurb": "Why players keep playing",
       "slot": 2
     },
     {
       "id": "responsiveness",
       "name": "Responsiveness",
-      "blurb": "Making software feel fast",
       "slot": 3
     },
     {
       "id": "interface",
       "name": "Interface",
-      "blurb": "How players read and use the UI",
       "slot": 4
     },
     {
       "id": "multiplayer",
       "name": "Multiplayer & netcode",
-      "blurb": "Keeping many players in sync",
       "slot": 1
     },
     {
       "id": "systems-correctness",
       "name": "Systems correctness",
-      "blurb": "Making sure the system does the right thing",
       "slot": 2
     },
     {
       "id": "performance",
       "name": "Performance",
-      "blurb": "Fitting a frame into its budget",
       "slot": 3
     },
     {
       "id": "light",
       "name": "Light",
-      "blurb": "How light is rendered",
       "slot": 4
     },
     {
       "id": "software-architecture",
       "name": "Software architecture",
-      "blurb": "How code is organised so it can grow",
       "slot": 1
     }
   ],
