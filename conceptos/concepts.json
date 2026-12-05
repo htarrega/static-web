@@ -1603,6 +1603,419 @@
       "short": "An automated check that blocks changes which make things worse.",
       "definition": "A step in the build or merge process that fails when a metric gets worse than a set threshold: tests that used to pass, a frame time over budget, memory over a limit, load time up by 10%. Because it runs on every change, regressions are caught when they are introduced, not weeks later.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "bottleneck",
+      "term": "Bottleneck",
+      "category": "performance",
+      "aliases": [
+        "limiting factor",
+        "choke point"
+      ],
+      "short": "The one slowest part that limits the speed of the whole.",
+      "definition": "Like the neck of a bottle, it is the narrowest point that everything has to pass through. If the GPU takes 20 ms per frame and everything else takes 5, speeding up the rest does nothing; only the GPU work matters. Finding the real bottleneck before optimising is the first rule of performance work.",
+      "doodle": "bottleneck.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "frame-budget",
+      "term": "Frame budget",
+      "category": "performance",
+      "aliases": [
+        "frame time budget",
+        "ms budget"
+      ],
+      "short": "The time available to produce one frame: 16.6 ms at 60 fps.",
+      "definition": "Every frame must finish in a fixed time: about 33.3 ms at 30 fps, 16.6 at 60, 8.3 at 120. Teams split this budget between systems, for example 4 ms for animation, 2 for physics, and hold each to it. Thinking in milliseconds per frame is clearer than thinking in frames per second.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "frame-pacing",
+      "term": "Frame pacing",
+      "category": "performance",
+      "aliases": [
+        "frame time consistency",
+        "judder"
+      ],
+      "short": "Delivering frames at even intervals, not just at a high average rate.",
+      "definition": "A game can average 30 fps yet feel choppy if frames arrive at 16, 50, 16, 50 ms instead of a steady 33. Good frame pacing means each frame is shown for the same length of time, matching the display's refresh. It is why a locked 30 can feel smoother than an unlocked 40.",
+      "doodle": "frame-pacing.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "percentile-frame-times",
+      "term": "Percentile frame times",
+      "category": "performance",
+      "aliases": [
+        "p99",
+        "1% lows",
+        "0.1% lows",
+        "frame time percentiles"
+      ],
+      "short": "Measuring the slowest frames, not just the average.",
+      "definition": "Average fps hides the frames people actually notice. The 99th percentile (p99) frame time is the value that 99% of frames beat; \"1% lows\" is the frame rate of the slowest 1% of frames. A game with 60 fps average but 1% lows of 20 fps will feel worse than one that holds a steady 50.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hitch",
+      "term": "Hitch",
+      "category": "performance",
+      "aliases": [
+        "stutter",
+        "spike",
+        "frame spike",
+        "hiccup"
+      ],
+      "short": "A single frame or brief burst that takes far longer than the rest.",
+      "definition": "A sudden, visible pause caused by something expensive happening at once: compiling a shader, loading an asset, a garbage-collection pass, spawning many objects. Players notice a single 100 ms hitch more than a constant lower frame rate. Hitches are hunted with frame-time graphs rather than averages.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "cpu-bound-vs-gpu-bound",
+      "term": "CPU-bound vs GPU-bound",
+      "category": "performance",
+      "aliases": [
+        "CPU-bound",
+        "GPU-bound",
+        "CPU bottleneck",
+        "GPU bottleneck"
+      ],
+      "short": "Whether the frame is waiting on the processor or on the graphics card.",
+      "definition": "CPU and GPU work in parallel, so the slower of the two sets the frame rate. If lowering the resolution does not raise fps, you are probably CPU-bound (game logic, draw call submission); if it does, you are GPU-bound. The fix is completely different in each case, so this is the first question to answer.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bandwidth-bound",
+      "term": "Bandwidth-bound",
+      "category": "performance",
+      "aliases": [
+        "memory-bound",
+        "fill-rate-bound",
+        "fill rate"
+      ],
+      "short": "Limited by how fast data moves, not by how fast it is computed.",
+      "definition": "The GPU may have plenty of maths power but be starved waiting for memory reads and writes. Fill-rate-bound is a related case: too many pixels written per frame, often from high resolution, transparency or large render targets. Smaller texture formats, fewer full-screen passes and lower resolution help; faster shaders do not.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "draw-call",
+      "term": "Draw call",
+      "category": "performance",
+      "short": "One command from the CPU telling the GPU to draw a batch of geometry.",
+      "definition": "Each draw call has CPU overhead for validation and state setup, so thousands of small ones can make a game CPU-bound even when the GPU is idle. A scene with 5,000 separate rocks may need 5,000 draw calls unless they are combined. Reducing draw calls is a classic optimisation, much less critical with modern APIs but still relevant.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "state-change",
+      "term": "State change",
+      "category": "performance",
+      "aliases": [
+        "render state change",
+        "pipeline state change"
+      ],
+      "short": "Switching shader, texture or settings on the GPU between draws.",
+      "definition": "Before drawing, the GPU must be configured: which shader, textures, blend mode, buffers. Changing these between draws costs time, and some changes cost far more than others. Renderers sort draws to group those that share state, for example drawing everything with the same material together.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "instancing",
+      "term": "Instancing",
+      "category": "performance",
+      "aliases": [
+        "batching",
+        "GPU instancing",
+        "draw call batching"
+      ],
+      "short": "Drawing many copies of the same thing in one call.",
+      "definition": "Instead of one draw call per tree, the CPU sends the tree mesh once along with a list of positions, and the GPU draws all of them together. Batching is the broader idea of merging many small draws into fewer large ones, for example combining static meshes that share a material. Both cut CPU overhead dramatically.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "gpu-driven-rendering",
+      "term": "GPU-driven rendering",
+      "category": "performance",
+      "aliases": [
+        "GPU-driven pipeline"
+      ],
+      "short": "The GPU decides what to draw, instead of waiting for the CPU to tell it.",
+      "definition": "Traditionally the CPU culls objects and issues draw calls one by one. In a GPU-driven renderer, the scene data lives on the GPU, compute shaders do the culling and build the draw list, and the GPU then draws it. This removes the CPU bottleneck for huge scenes and is how engines like Unreal's Nanite handle millions of objects.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "indirect-draw",
+      "term": "Indirect draw",
+      "category": "performance",
+      "aliases": [
+        "indirect drawing",
+        "draw indirect",
+        "multi-draw indirect",
+        "MDI"
+      ],
+      "short": "A draw call whose parameters are read from GPU memory, not set by the CPU.",
+      "definition": "The CPU issues a command that says \"draw whatever is described in this buffer\". The buffer can be filled by a compute shader on the GPU, for example with only the objects that survived culling. Multi-draw indirect issues many such draws in one command. It is the building block of GPU-driven rendering.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "lod",
+      "term": "LOD",
+      "category": "performance",
+      "aliases": [
+        "level of detail",
+        "mesh LOD"
+      ],
+      "short": "Using simpler versions of a model the further away it is.",
+      "definition": "A character might have a 50,000-triangle model up close, 10,000 at medium distance and 1,000 far away, where the difference is invisible. Switching between versions saves GPU time without hurting the image. Poorly tuned LOD shows up as \"popping\" when a model visibly changes.",
+      "doodle": "lod.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hlod",
+      "term": "HLOD",
+      "category": "performance",
+      "aliases": [
+        "hierarchical level of detail",
+        "hierarchical LOD"
+      ],
+      "short": "Merging whole groups of distant objects into one simplified model.",
+      "definition": "Normal LOD simplifies each object separately, but a distant city of 2,000 buildings is still 2,000 draws. HLOD replaces a whole cluster with a single combined, simplified mesh and texture when far away. It reduces draw calls and memory for big open worlds.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "impostor",
+      "term": "Impostor",
+      "category": "performance",
+      "aliases": [
+        "billboard",
+        "sprite impostor",
+        "octahedral impostor"
+      ],
+      "short": "A flat picture standing in for a 3D object far away.",
+      "definition": "Distant trees, buildings or crowds are replaced with a textured quad that always faces the camera, rendered in advance from many angles. From far away it looks the same as the model at a tiny fraction of the cost. Impostors are usually the last step of an LOD chain.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "culling",
+      "term": "Culling",
+      "category": "performance",
+      "aliases": [
+        "frustum culling",
+        "occlusion culling",
+        "distance culling",
+        "small-object culling"
+      ],
+      "short": "Skipping things that would not be visible anyway.",
+      "definition": "The cheapest object to draw is the one you do not draw. Frustum culling skips what is outside the camera's view, occlusion culling skips what is hidden behind other objects, distance culling skips what is too far away, and small-object culling skips what would cover only a few pixels. Together they often remove most of a scene each frame.",
+      "doodle": "culling.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hierarchical-z-buffer",
+      "term": "Hierarchical Z-buffer",
+      "category": "performance",
+      "aliases": [
+        "HZB",
+        "Hi-Z",
+        "depth pyramid"
+      ],
+      "short": "A pyramid of depth images used to test quickly whether things are hidden.",
+      "definition": "The depth buffer is downsampled into a chain of smaller images, each pixel keeping the farthest depth of the area it covers. To test if an object is hidden, the GPU checks its bounding box against one coarse pixel instead of thousands of fine ones. It is the standard technique for GPU occlusion culling.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "streaming",
+      "term": "Streaming",
+      "category": "performance",
+      "aliases": [
+        "asset streaming",
+        "texture streaming",
+        "level streaming",
+        "world streaming"
+      ],
+      "short": "Loading parts of the world and assets in the background as they become needed.",
+      "definition": "Instead of loading everything up front, the game keeps only what is near the player in memory and loads the rest while you play. Textures might stream in high resolution only when you get close. It makes huge seamless worlds possible, but slow storage shows up as blurry textures or pop-in.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "asset-compression",
+      "term": "Asset compression",
+      "category": "performance",
+      "aliases": [
+        "texture compression",
+        "mesh compression",
+        "BCn",
+        "ASTC"
+      ],
+      "short": "Storing textures and meshes in compact formats to save memory and bandwidth.",
+      "definition": "GPU texture formats like BC7 or ASTC store images at a fraction of their raw size and are decoded by the hardware on the fly, saving memory and bandwidth. Meshes are compressed by quantizing positions and reordering data. On disk, extra general-purpose compression speeds up loading.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "shader-precompilation",
+      "term": "Shader precompilation",
+      "category": "performance",
+      "aliases": [
+        "pipeline cache",
+        "PSO cache",
+        "shader cache",
+        "PSO precompilation"
+      ],
+      "short": "Compiling shaders ahead of time so the game does not stutter while playing.",
+      "definition": "Modern graphics APIs need each combination of shader and render state compiled into a pipeline before use. If that happens the first time an effect appears, the game hitches. Precompiling during loading, and caching the results on disk, removes those hitches; skipping it is behind many stuttering PC releases.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "shader-permutations",
+      "term": "Shader permutations",
+      "category": "performance",
+      "aliases": [
+        "shader variants",
+        "uber shader",
+        "permutation explosion"
+      ],
+      "short": "The many compiled variants of one shader for different feature combinations.",
+      "definition": "A material shader with ten on/off features (fog, skinning, normal map…) can produce over a thousand compiled variants. Each costs compile time, memory and possibly a hitch. Teams fight the \"permutation explosion\" by limiting features, using branches inside one \"uber shader\", or compiling only the variants actually used.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "occupancy",
+      "term": "Occupancy",
+      "category": "performance",
+      "aliases": [
+        "register pressure",
+        "GPU occupancy",
+        "VGPR pressure"
+      ],
+      "short": "How many threads a GPU can keep in flight, limited by registers each one needs.",
+      "definition": "GPUs hide memory delays by switching between many groups of threads. If a shader needs many registers (high register pressure), fewer groups fit at once, occupancy drops, and the GPU sits idle while waiting for memory. Simplifying a shader can sometimes make it faster for this reason alone.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "async-compute",
+      "term": "Async compute",
+      "category": "performance",
+      "aliases": [
+        "asynchronous compute"
+      ],
+      "short": "Running compute work on the GPU at the same time as graphics work.",
+      "definition": "Some graphics passes leave parts of the GPU idle, for example shadow rendering which is limited by geometry processing. Async compute submits independent work, like particle simulation or post-processing, on a separate queue that fills those gaps. The gain depends on pairing workloads that use different resources.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "time-slicing",
+      "term": "Time slicing",
+      "category": "performance",
+      "aliases": [
+        "amortization",
+        "amortized work",
+        "spreading work over frames"
+      ],
+      "short": "Spreading expensive work over several frames instead of doing it all at once.",
+      "definition": "Updating AI for 1,000 characters every frame may be too costly, but updating 100 per frame means each one updates every 10 frames, which is usually unnoticeable. The same trick applies to pathfinding, lighting probes and reflections. It turns a hitch into a small, steady cost.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "job-system",
+      "term": "Job system",
+      "category": "performance",
+      "aliases": [
+        "multithreading",
+        "task system",
+        "work stealing",
+        "fibers"
+      ],
+      "short": "Splitting frame work into small tasks that run across all CPU cores.",
+      "definition": "Instead of one thread per system, work is cut into many small jobs (animate these 64 characters, cull this chunk) that a pool of worker threads picks up. Dependencies between jobs define the order. It is how modern engines use 8 or more cores without each system managing its own threads.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "data-oriented-design",
+      "term": "Data-oriented design",
+      "category": "performance",
+      "aliases": [
+        "DOD",
+        "cache locality",
+        "cache-friendly code",
+        "structure of arrays",
+        "SoA"
+      ],
+      "short": "Organising data around how it is processed, so the CPU cache stays full.",
+      "definition": "Reading from main memory is roughly a hundred times slower than reading from the CPU cache. Data-oriented design lays data out so that what is processed together sits together, for example all positions in one array rather than scattered inside objects. Loops over such arrays can be many times faster than over a tree of objects.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "memory-pool",
+      "term": "Memory pool",
+      "category": "performance",
+      "aliases": [
+        "object pool",
+        "allocation-free frames",
+        "arena allocator",
+        "zero-allocation"
+      ],
+      "short": "Reusing pre-allocated memory instead of allocating during gameplay.",
+      "definition": "Allocating and freeing memory is slow and unpredictable, and in managed languages it triggers garbage collection pauses. Pools grab memory up front and recycle it, for example 500 bullet objects reused over and over. Aiming for zero allocations per frame removes a whole class of hitches.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dynamic-resolution",
+      "term": "Dynamic resolution",
+      "category": "performance",
+      "aliases": [
+        "upscaling",
+        "DLSS",
+        "FSR",
+        "resolution scaling",
+        "temporal upscaling"
+      ],
+      "short": "Lowering render resolution when busy and upscaling to keep the frame rate steady.",
+      "definition": "When a scene gets heavy, the game renders fewer pixels and scales the image up to the screen size, then raises resolution again when things calm down. Modern upscalers like DLSS, FSR and XeSS use information from previous frames to reconstruct detail, so a 1080p render can look close to 4K.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "variable-rate-shading",
+      "term": "Variable rate shading",
+      "category": "performance",
+      "aliases": [
+        "VRS",
+        "coarse shading"
+      ],
+      "short": "Shading some screen areas at lower detail, where nobody will notice.",
+      "definition": "Normally every pixel runs the pixel shader. With VRS, the GPU can shade one value for a 2×2 or 4×4 block in areas that are dark, blurred by motion, or at the edge of vision. It saves GPU time with little visible loss, and is especially useful in VR with eye tracking.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "profiling",
+      "term": "Profiling",
+      "category": "performance",
+      "aliases": [
+        "profiler",
+        "GPU timers",
+        "GPU timestamps",
+        "performance capture"
+      ],
+      "short": "Measuring where time is actually spent instead of guessing.",
+      "definition": "A profiler records how long each function, system or GPU pass takes, often visualised as a timeline per frame. GPU timers are timestamps placed around rendering passes to measure them on the GPU itself. Developers' intuitions about what is slow are often wrong; profiling first saves wasted optimisation.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "overdraw",
+      "term": "Overdraw",
+      "category": "performance",
+      "short": "Shading the same pixel several times in one frame.",
+      "definition": "When objects overlap, a pixel can be shaded once for each layer, but only the front one is seen. Transparent effects like smoke and particles are the worst case because they cannot be skipped. Drawing opaque objects front to back, a depth pre-pass and smaller particles all reduce wasted work.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "thermal-throttling",
+      "term": "Thermal throttling",
+      "category": "performance",
+      "aliases": [
+        "thermal limits",
+        "throttling"
+      ],
+      "short": "A device slowing itself down because it is getting too hot.",
+      "definition": "Phones, handhelds and laptops reduce CPU and GPU clock speeds when they heat up, so a game that runs at 60 fps for the first five minutes may drop to 40 after twenty. Mobile developers test over long sessions and often cap the frame rate to leave thermal headroom.",
+      "added": "2026-12-05"
     }
   ]
 }

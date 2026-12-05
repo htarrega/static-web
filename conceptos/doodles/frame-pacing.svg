@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>Two rows of frame bars: one with even widths that looks smooth, one alternating short and long that feels choppy.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<text x="10" y="30" stroke="none" fill="currentColor" font-family="monospace" font-size="11">even pacing</text>
+<g class="f4"><rect x="10" y="38" width="50" height="24" rx="3"/><rect x="64" y="38" width="50" height="24" rx="3"/><rect x="118" y="38" width="50" height="24" rx="3"/><rect x="172" y="38" width="50" height="24" rx="3"/></g>
+<text x="10" y="96" stroke="none" fill="currentColor" font-family="monospace" font-size="11">same average, uneven</text>
+<g class="f2"><rect x="10" y="104" width="24" height="24" rx="3"/><rect x="38" y="104" width="76" height="24" rx="3"/><rect x="118" y="104" width="24" height="24" rx="3"/><rect x="146" y="104" width="76" height="24" rx="3"/></g>
+<text x="12" y="146" stroke="none" fill="currentColor" font-family="monospace" font-size="11">16ms</text><text x="56" y="146" stroke="none" fill="currentColor" font-family="monospace" font-size="11">50ms</text>
+</svg>
