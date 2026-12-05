@@ -61,6 +61,14 @@
     return a;
   }
 
+  var HOME_CATS = 8; // how many category pills the home page shows before "All N categories"
+  function pill(cat, href) {
+    var a = href ? link(href, 'pill press') : el('button', 'pill press');
+    if (!href) a.type = 'button';
+    a.append(el('span', 'dot c-' + cat.slot), el('b', null, cat.name), el('small', null, String(inCat(cat.id).length)));
+    return a;
+  }
+
   function mount(frag, title, nav) {
     view.replaceChildren(frag);
     document.title = title ? title + ' · Conceptos' : 'Conceptos';
@@ -106,22 +114,25 @@
     $('.today-term', t).textContent = c.term;
     $('.today-short', t).textContent = c.short;
 
+    // Categories as compact pills, biggest first. Past HOME_CATS, a last pill links to the full list.
     var box = slot(f, 'cats');
-    data.categories.forEach(function (cat) {
-      var ids = inCat(cat.id), a = link('#/category/' + cat.id, 'cat-card press');
-      var head = el('span', 'cat-top c-' + cat.slot);
-      head.append(el('b', null, cat.name), el('small', null, plural(ids.length, 'concept')));
-      var body = el('span', 'cat-body');
-      body.append(el('span', 'blurb', cat.blurb), el('span', 'names', ids.map(function (id) { return byId[id].term; }).join(' · ')));
-      a.append(head, body); box.append(a);
-    });
+    var sorted = data.categories.slice().sort(function (a, b) { return inCat(b.id).length - inCat(a.id).length; });
+    sorted.slice(0, HOME_CATS).forEach(function (cat) { box.append(pill(cat, '#/category/' + cat.id)); });
+    if (sorted.length > HOME_CATS) {
+      var all = link('#/categories', 'pill press all');
+      all.append(el('b', null, 'All ' + sorted.length + ' categories →'));
+      box.append(all);
+    }
     mount(f, '', 'home');
   }
 
   function categories() {
-    var f = tpl('categories'), box = slot(f, 'sections');
+    var f = tpl('categories'), box = slot(f, 'sections'), index = slot(f, 'index');
     data.categories.forEach(function (cat) {
       var sec = el('section', 'cat'), head = el('div', 'cat-head'), grid = el('div', 'grid');
+      // index pill: a button, not href="#…", so it doesn't fight the router
+      var p = pill(cat); p.onclick = function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      index.append(p);
       var h = el('h2'); h.append(link('#/category/' + cat.id, null, cat.name));
       head.append(el('span', 'sw c-' + cat.slot), h, el('small', null, cat.blurb));
       inCat(cat.id).forEach(function (id) { grid.append(tile(byId[id])); });

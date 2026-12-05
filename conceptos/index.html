@@ -79,13 +79,7 @@
   </section>
 
   <h2 class="sec">Browse by category</h2>
-  <div class="cats" data-slot="cats"></div>
-
-  <div class="duo">
-    <a class="press card-link" href="#/az"><b>Every concept, A–Z</b><span>The full index, searchable and filterable.</span></a>
-    <button type="button" class="press card-link" data-random><b>🎲 Surprise me</b><span>Open a random concept.</span></button>
-    <a class="press card-link" href="#/suggest"><b>Missing a word?</b><span>Suggest it and we'll review it.</span></a>
-  </div>
+  <div class="pills" data-slot="cats"></div>
 </template>
 
 <template id="t-categories">
@@ -93,6 +87,7 @@
     <h1>Categories</h1>
     <p class="lead">Every concept, grouped by where it comes from.</p>
   </div>
+  <nav class="pills index" aria-label="Jump to a category" data-slot="index"></nav>
   <div data-slot="sections"></div>
 </template>
 

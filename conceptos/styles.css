@@ -71,19 +71,13 @@ mark{background:var(--hl);color:var(--on-hl);padding:0 1px}
 .today-short{display:block;margin-top:6px;font-size:1.05rem}
 .today-go{display:inline-block;margin-top:10px;font-family:var(--mono);font-weight:700;font-size:.8rem;border-bottom:2px solid currentColor}
 
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.cat-card{display:flex;flex-direction:column;background:var(--paper);text-decoration:none;color:var(--ink);overflow:hidden}
-.cat-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:16px 18px;border-bottom:var(--bw) solid var(--ink)}
-.cat-top b{font-family:var(--display);font-weight:400;font-size:1.3rem;text-transform:uppercase;line-height:1.1}
-.cat-top small{font-family:var(--mono);font-weight:700;font-size:.72rem;white-space:nowrap}
-.cat-body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px}
-.cat-body .blurb{font-weight:700}
-.cat-body .names{font-size:.85rem;color:var(--muted);line-height:1.5}
-
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:44px}
-.card-link{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--paper);padding:16px 18px;text-decoration:none;color:var(--ink)}
-.card-link b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1rem}
-.card-link span{font-size:.88rem;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:6px 8px 6px 14px;background:var(--paper);color:var(--ink);text-decoration:none;font-family:var(--display);font-size:.88rem;text-transform:uppercase;line-height:1.1}
+.pill .dot{flex:none;width:.9rem;height:.9rem;border:2px solid var(--ink)}
+.pill small{font-family:var(--mono);font-weight:700;font-size:.72rem;min-width:1.8em;text-align:center;padding:2px 6px;background:var(--bg);border:2px solid var(--ink)}
+.pill.all{background:var(--ink);color:var(--paper);padding-right:14px}
+.pills.index{margin:0 0 40px}
+.pills.index .pill{box-shadow:var(--sh-sm);min-height:44px;font-size:.8rem}
 
 /* ---------- Tiles (categories pages) ---------- */
 .cat{margin:0 0 48px}
