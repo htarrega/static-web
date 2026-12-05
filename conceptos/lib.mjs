@@ -1,11 +1,10 @@
 // Shared by server.mjs and concepts.mjs: reading, validating and writing the data files.
-import { readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readFile, writeFile, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const DATA = join(ROOT, 'concepts.json');
-export const INBOX = join(ROOT, 'inbox', 'pending.json');
 export const SLOTS = [1, 2, 3, 4];
 
 export const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
@@ -42,19 +41,4 @@ export async function validate(data) {
     }
   }
   return errs;
-}
-
-export async function loadPending() {
-  try { return JSON.parse(await readFile(INBOX, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
-}
-export async function savePending(list) {
-  await mkdir(dirname(INBOX), { recursive: true });
-  await writeFile(INBOX, JSON.stringify(list, null, 2) + '\n');
-}
-export async function addPending(p) {
-  const list = await loadPending();
-  const n = list.reduce((m, x) => Math.max(m, x.n), 0) + 1;
-  list.push({ n, ...p, received: new Date().toISOString() });
-  await savePending(list);
-  return n;
 }

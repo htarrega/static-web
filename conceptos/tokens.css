@@ -26,7 +26,6 @@
   --today:#C9BEFF;  --on-today:#12121A; /* concept of the day */
   --action:#2B3BFF; --on-action:#FFFFFF;/* primary buttons (random, search) */
   --alt:#FF5B1F;    --on-alt:#12121A;   /* secondary buttons (copy, sign up) */
-  --daily:#2B3BFF;  --on-daily:#FFFFFF; /* daily email band */
   --chip-on:#12121A; --on-chip-on:#FFFFFF; /* active filter, current nav item */
   --hl:#C9BEFF;     --on-hl:#12121A;    /* search match */
   --ok:#A8EDC6;     --on-ok:#12121A;    /* success toast, send button */

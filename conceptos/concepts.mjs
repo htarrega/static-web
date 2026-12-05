@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Manage conceptos/concepts.json from the terminal (for you or an agent).
 // Run with no arguments for help.
-import { load, save, validate, slug, loadPending, savePending, SLOTS } from './lib.mjs';
+import { load, save, validate, slug, SLOTS } from './lib.mjs';
 
 const HELP = `
 Usage: node conceptos/concepts.mjs <command> [options]
@@ -14,11 +14,6 @@ Usage: node conceptos/concepts.mjs <command> [options]
   remove <id>                  Remove a concept
   category --id ID --name N --slot ${SLOTS.join('|')}
                                Add a category
-
-  pending                      Show proposals sent from the site
-  accept <n> --category C --short S [--definition D] [--term T] [--aliases "…"]
-                               Publish proposal n (fill in what is missing) and drop it from the inbox
-  reject <n>                   Discard proposal n
 
 `;
 
@@ -82,29 +77,6 @@ try {
       const d = await load();
       d.categories.push({ id: opt.id || slug(opt.name || ''), name: opt.name, slot: Number(opt.slot) });
       await save(d); console.log(`✓ added category "${opt.name}"`);
-      break;
-    }
-    case 'pending': {
-      const list = await loadPending();
-      if (!list.length) { console.log('Inbox is empty.'); break; }
-      for (const p of list) {
-        console.log(`\n#${p.n}  "${p.term}"  ${p.category ? `[${p.category}]` : '[no category]'}  ${p.name ? 'from ' + p.name + ' · ' : ''}${p.received.slice(0, 10)}`);
-        if (p.definition) console.log('    ' + p.definition);
-      }
-      break;
-    }
-    case 'accept': {
-      const list = await loadPending(); const p = list.find((x) => x.n === Number(arg));
-      if (!p) die(`no proposal #${arg}`);
-      const given = Object.fromEntries(Object.entries(opt).filter(([, v]) => v !== true));
-      await addConcept(build({ term: p.term, definition: p.definition, category: p.category, ...given }));
-      await savePending(list.filter((x) => x !== p));
-      break;
-    }
-    case 'reject': {
-      const list = await loadPending(); const p = list.find((x) => x.n === Number(arg));
-      if (!p) die(`no proposal #${arg}`);
-      await savePending(list.filter((x) => x !== p)); console.log(`✓ discarded "${p.term}"`);
       break;
     }
     default: console.log(HELP);

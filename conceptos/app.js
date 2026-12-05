@@ -12,7 +12,7 @@
 */
 (function () {
   'use strict';
-  var API = window.CONCEPTOS_API || './api'; // POST {API}/propose, handled by server.mjs locally
+  var MAIL = 'hugots363@gmail.com'; // suggestions arrive as a pre-filled email: no backend
   // Cloudflare Web Analytics: paste the site token here when the site is published
   // (README "Analytics"). Empty = off. It never loads on localhost.
   var CF_BEACON_TOKEN = '';
@@ -246,16 +246,11 @@
       e.preventDefault();
       var term = form.term.value.trim();
       if (!term) { toast('Please write at least the concept.', true); form.term.focus(); return; }
-      var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
-      fetch(API + '/propose', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ term: term, definition: form.definition.value.trim(), category: form.category.value, name: form.name.value.trim(), website: form.website.value })
-      }).then(function (r) {
-        if (!r.ok) throw new Error(r.status);
-        form.reset(); toast('Got it! I\'ll read it myself before anything goes up.');
-      }).catch(function () {
-        toast('Couldn\'t send it right now. Please try again later.', true);
-      }).then(function () { btn.disabled = false; });
+      var body = 'Concept: ' + term + '\nCategory: ' + (sel.options[sel.selectedIndex].text) +
+        '\n\nWhat it means:\n' + (form.definition.value.trim() || '(not sure)');
+      location.href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('Conceptos: ' + term) +
+        '&body=' + encodeURIComponent(body);
+      toast('Your email app should open with it ready to send. Thanks!');
     };
     mount(f, 'Suggest a word', 'suggest');
     if (form.term.value) form.definition.focus();
@@ -326,7 +321,7 @@
     data = d;
     d.categories.forEach(function (c) { cats[c.id] = c; });
     d.concepts.forEach(function (c) { byId[c.id] = c; });
-    // Stable order: by category as listed, then alphabetically. Used by prev/next and the daily pick.
+    // Stable order: by category as listed, then alphabetically. Used by prev/next and the concept of the day.
     order = d.categories.flatMap(function (cat) {
       return d.concepts.filter(function (c) { return c.category === cat.id; })
         .sort(function (a, b) { return a.term.localeCompare(b.term, 'en'); })
@@ -342,10 +337,6 @@
       if (e.target.closest('[data-random]')) random();
       if (e.target.closest('[data-curated]')) curated(true);
     });
-    $('#daily-form').onsubmit = function (e) {
-      e.preventDefault();
-      toast('Thanks! This doesn\'t work yet: you\'ll be able to sign up soon.');
-    };
     document.addEventListener('keydown', function (e) { // "/" jumps to the page's search box
       var tag = document.activeElement.tagName;
       var box = view.querySelector('input[type=search]');

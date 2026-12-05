@@ -26,19 +26,6 @@
 <!-- Each page is rendered into #view by app.js from concepts.json and the templates below. -->
 <main id="view" tabindex="-1"></main>
 
-<section class="daily" aria-labelledby="daily-h"><div class="in">
-  <div>
-    <h2 id="daily-h">One concept a day in your inbox</h2>
-    <p>Every morning, a new word and what it means, so you can ask your AI for it.</p>
-  </div>
-  <form id="daily-form" class="signup" novalidate>
-    <label class="sr" for="daily-email">Your email</label>
-    <input id="daily-email" type="email" placeholder="you@email.com" autocomplete="email" required>
-    <button class="press btn alt" type="submit">Sign me up</button>
-  </form>
-  <p class="fine">Not active yet: for now no email address is stored.</p>
-</div></section>
-
 <footer><div class="in">
   <span>[conceptos]</span>
   <button type="button" class="linkish" data-curated>human-curated by Hugo</button>
@@ -154,19 +141,12 @@
       <label for="p-def">What does it mean? <small>(in your own words, even if you're not sure)</small></label>
       <textarea id="p-def" name="definition" rows="4" maxlength="800"></textarea>
     </div>
-    <div class="field two">
-      <div>
-        <label for="p-cat">Category</label>
-        <select id="p-cat" name="category"></select>
-      </div>
-      <div>
-        <label for="p-name">Your name <small>(optional)</small></label>
-        <input id="p-name" name="name" maxlength="60" autocomplete="name">
-      </div>
+    <div class="field">
+      <label for="p-cat">Category</label>
+      <select id="p-cat" name="category"></select>
     </div>
-    <!-- honeypot: humans don't see it, bots fill it -->
-    <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="press btn ok" type="submit">Send suggestion</button>
+    <p class="mailnote">This opens your email app with the suggestion ready to send. No email app? Write to <a href="mailto:hugots363@gmail.com">hugots363@gmail.com</a>.</p>
   </form>
 </template>
 

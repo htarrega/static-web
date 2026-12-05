@@ -11,7 +11,7 @@ Spanish. No Spanish anywhere else, aliases included. It uses the same visual sys
     node conceptos/server.mjs        # http://localhost:8787  (PORT=… to change)
 
 A server is required: the page loads `concepts.json` with `fetch`, which does
-not work from `file://`. Proposals are only received while `server.mjs` runs.
+not work from `file://`.
 
 ## Layout
 
@@ -20,12 +20,11 @@ not work from `file://`. Proposals are only received while `server.mjs` runs.
 | `concepts.json` | **All content**: categories and concepts. The only file to touch to change text |
 | `doodles/*.svg` | Optional drawings, one per concept |
 | `index.html`, `styles.css`, `app.js` | The page. Renders whatever is in `concepts.json` |
-| `concepts.mjs` | CLI: add, validate, review proposals |
-| `server.mjs` | Local server: serves the site, accepts `POST /api/propose` |
+| `concepts.mjs` | CLI: add, remove, validate |
+| `server.mjs` | Local preview server (static files only) |
 | `lib.mjs` | Load, validate and save, shared by the two above |
-| `inbox/pending.json` | Received proposals. **Gitignored**: the repo is public and proposals may carry names |
 
-`server.mjs` only serves the page files (allow-list), never the tooling or the inbox.
+`server.mjs` only serves the page files (allow-list), never the tooling.
 
 ## A concept
 
@@ -55,19 +54,15 @@ Or edit `concepts.json` by hand and run:
 
     node conceptos/concepts.mjs check
 
-`add`, `accept` and `remove` validate before writing: if anything is wrong,
+`add` and `remove` validate before writing: if anything is wrong,
 the file is left untouched.
 
-## Reviewing proposals
+## Suggestions
 
-The "Missing a word?" form writes to `inbox/pending.json`.
-Nothing is published automatically:
-
-    node conceptos/concepts.mjs pending
-    node conceptos/concepts.mjs accept 3 --category camera --short "…"   # fill in what is missing
-    node conceptos/concepts.mjs reject 4
-
-The form has a honeypot field and a 5-second per-IP limit.
+The "Suggest a word" form has no backend: sending it opens the visitor's email
+app with a message to hugots363@gmail.com (`MAIL` in `app.js`), subject
+`Conceptos: <word>`. Read it, and add the word with `concepts.mjs add` if it
+belongs.
 
 ## Doodles
 
@@ -93,7 +88,7 @@ lives in a `<template id="t-…">` in `index.html`; lists come from `concepts.js
 | `#/az?q=…&cat=…` | Alphabetical index with search and category filter |
 | `#/suggest?term=…` | Suggestion form |
 
-The daily-email band and the footer are on every page.
+The footer is on every page. It links out to htarrega.me; htarrega.me does not link here.
 
 ## Colours
 
@@ -132,11 +127,3 @@ Caveats, unverified until there is a token:
   the path (`/conceptos/`), so per-concept counts probably won't show up. If
   they're wanted, the fix is either path-based URLs or our own small Worker +
   D1 counter.
-
-## Not done yet
-
-- **Daily concept by email**: the form exists but stores and sends nothing.
-  Needs a backend (e.g. a Worker + D1 like the workshop's) and a mail provider.
-- **Proposals in production**: GitHub Pages does not run `server.mjs`. Before
-  publishing, move `POST /api/propose` to a Worker and point
-  `window.CONCEPTOS_API` at it.
