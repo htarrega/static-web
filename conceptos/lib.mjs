@@ -40,5 +40,10 @@ export async function validate(data) {
       try { await access(join(ROOT, 'doodles', c.doodle)); } catch { errs.push(`${where}: doodles/${c.doodle} not found`); }
     }
   }
+  // optional { "YYYY-MM-DD": "concept-id" }: overrides the concept of the day on that date
+  for (const [date, id] of Object.entries(data.featured || {})) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) errs.push(`featured: "${date}" is not a YYYY-MM-DD date`);
+    if (!ids.has(id)) errs.push(`featured ${date}: concept "${id}" does not exist`);
+  }
   return errs;
 }

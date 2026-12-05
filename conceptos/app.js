@@ -110,7 +110,9 @@
     // concept of the day: same for everyone on a given day, cycling through all of them
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
     // shown in full, right under the title: the first thing you read
-    var c = byId[order[day % order.length]], t = slot(f, 'today');
+    // concepts.json "featured" can pin a concept to a date; otherwise the rotation decides
+    var pinned = (data.featured || {})[new Date(day * 864e5).toISOString().slice(0, 10)];
+    var c = byId[pinned] || byId[order[day % order.length]], t = slot(f, 'today');
     if (c) {
       var tb = slot(f, 'today-badge'), tc = cats[c.category];
       tb.href = '#/category/' + tc.id; tb.textContent = tc.name; tb.classList.add('c-' + tc.slot);

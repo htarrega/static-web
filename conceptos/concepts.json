@@ -1558,5 +1558,9 @@
       "definition": "Writing that draws attention to its own making: narrators who address the reader about the book, authors who appear as characters, stories about the act of writing stories. It asks the reader to think about how fiction works while still being moved by it.",
       "added": "2026-12-05"
     }
-  ]
+  ],
+  "featured": {
+    "2026-12-05": "separation-of-concerns",
+    "2026-12-06": "progressive-enhancement"
+  }
 }
