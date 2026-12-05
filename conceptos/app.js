@@ -303,7 +303,7 @@
       box.style.setProperty('--life', CURATED_LIFE / 1000 + 's');
       box.hidden = false;
       document.body.classList.remove('thud'); void document.body.offsetWidth; document.body.classList.add('thud');
-      box.onclick = function (e) { if (!e.target.closest('.stamp-note') || e.target.closest('[data-close]')) hide(); };
+      box.onclick = hide; // click anywhere dismisses
       document.addEventListener('keydown', onKey);
       timer = setTimeout(hide, CURATED_LIFE + 800);
     }, force ? 0 : 900);
