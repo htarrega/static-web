@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conceptos</title>
+<meta name="description" content="Narrative, design and software concepts explained in a few sentences, so you know what to ask an AI for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="topbar"><div class="in">
+  <a class="brand" href="#/">[conceptos]</a>
+  <nav aria-label="Main">
+    <a href="#/" data-nav="home">Home</a>
+    <a href="#/categories" data-nav="categories">Categories</a>
+    <a href="#/az" data-nav="az">A–Z</a>
+    <a href="#/suggest" data-nav="suggest">Suggest</a>
+  </nav>
+  <button type="button" class="press rnd" data-random title="Open a random concept">🎲<span class="w"> Random</span></button>
+</div></header>
+
+<!-- Each page is rendered into #view by app.js from concepts.json and the templates below. -->
+<main id="view" tabindex="-1"></main>
+
+<!-- Not built yet: the button measures interest. Each visit to daily.html is a vote in Cloudflare Web Analytics. -->
+<section class="daily" aria-labelledby="daily-h"><div class="in">
+  <div>
+    <h2 id="daily-h">One concept a day in your inbox</h2>
+    <p>Every morning, a new word and what it means, so you can ask your AI for it. Not built yet: if enough people want it, it opens soon.</p>
+  </div>
+  <a class="press btn alt" href="daily.html">I want this</a>
+</div></section>
+
+<footer><div class="in">
+  <span>[conceptos]</span>
+  <button type="button" class="linkish" data-curated>human-curated by Hugo</button>
+  <a href="#/categories">Categories</a>
+  <a href="#/az">A–Z</a>
+  <a href="#/suggest">Suggest a word</a>
+  <a href="https://htarrega.me">[htarrega.me]</a>
+</div></footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- "Human-curated" stamp: slams onto the page on a first visit, then stays away for a week. -->
+<div class="curated" id="curated" hidden>
+  <div class="stamp" role="status" aria-label="Human-curated: every concept is picked by hand by Hugo"><span>Human</span><span>curated</span><small>by hand · no bots</small><i class="bar" aria-hidden="true"></i></div>
+</div>
+
+<!-- ========== Page templates (static copy lives here; lists come from concepts.json) ========== -->
+
+<template id="t-home">
+  <div class="hero">
+    <div class="eyebrow" data-slot="count">[glossary]</div>
+    <h1>Conceptos</h1>
+    <p class="tag">You can't ask your AI for what you don't know.</p>
+    <p class="lead">Words are like shiny little rocks, and you want to have them all. I'll help you get to know them, so you can ask your trusted AI for exactly what you want.</p>
+  </div>
+
+  <section class="today" data-slot="today" aria-labelledby="today-h">
+    <b class="t">Concept of the day</b>
+    <article class="today-in">
+      <a class="badge" data-slot="today-badge"></a>
+      <h2 class="today-term" id="today-h" data-slot="today-term"></h2>
+      <p class="today-def" data-slot="today-def"></p>
+      <figure class="doodle" data-slot="today-doodle" hidden></figure>
+      <a class="today-go" data-slot="today-go" href="#">Open it →</a>
+    </article>
+  </section>
+
+  <form class="finder" data-slot="search" role="search">
+    <label class="search press">
+      <span class="sr">Search for a concept</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <input name="q" type="search" placeholder="Search: low angle, kerning, narrator…" autocomplete="off" spellcheck="false">
+    </label>
+    <button class="press btn action big" type="submit">Search</button>
+    <ul class="suggest-list" data-slot="matches" hidden></ul>
+  </form>
+
+  <h2 class="sec">Browse by category</h2>
+  <div class="pills" data-slot="cats"></div>
+</template>
+
+<template id="t-categories">
+  <div class="page-head">
+    <h1>Categories</h1>
+    <p class="lead">Every concept, grouped by where it comes from.</p>
+  </div>
+  <nav class="pills index" aria-label="Jump to a category" data-slot="index"></nav>
+  <div data-slot="sections"></div>
+</template>
+
+<template id="t-category">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <a href="#/categories">Categories</a> › <span data-slot="name"></span></nav>
+  <div class="page-head band">
+    <h1 data-slot="title"></h1>
+    <p class="lead" data-slot="count"></p>
+  </div>
+  <div class="grid" data-slot="grid"></div>
+  <p class="more"><a href="#/categories">← All categories</a></p>
+</template>
+
+<template id="t-concept">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a> › <a data-slot="cat-link"></a> › <span data-slot="crumb"></span></nav>
+  <article class="concept">
+    <a class="badge" data-slot="badge"></a>
+    <h1 data-slot="term"></h1>
+    <p class="def" data-slot="def"></p>
+    <figure class="doodle" data-slot="doodle" hidden></figure>
+  </article>
+  <nav class="pager" aria-label="More concepts">
+    <a class="press" data-slot="prev"><small>← Previous</small><span></span></a>
+    <button type="button" class="press rnd-big" data-random><small>Anywhere</small><span>🎲 Random</span></button>
+    <a class="press next" data-slot="next"><small>Next →</small><span></span></a>
+  </nav>
+</template>
+
+<template id="t-az">
+  <div class="page-head">
+    <h1>A–Z</h1>
+    <p class="lead">Every concept in alphabetical order. Search ignores accents and also matches other names and abbreviations.</p>
+  </div>
+  <div class="finder">
+    <label class="search press">
+      <span class="sr">Filter concepts</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+      <input data-slot="q" type="search" placeholder="Filter…" autocomplete="off" spellcheck="false">
+    </label>
+  </div>
+  <div class="chips" role="group" aria-label="Filter by category" data-slot="chips"></div>
+  <div class="letters" data-slot="letters"></div>
+  <div data-slot="list" aria-live="polite"></div>
+</template>
+
+<template id="t-suggest">
+  <div class="page-head">
+    <h1>Suggest a word</h1>
+    <p class="lead">Missing a concept? Tell me. This glossary is human-curated: I read every suggestion myself and decide what goes in, so it won't appear straight away.</p>
+  </div>
+  <form class="panel" id="propose-form" novalidate>
+    <div class="field">
+      <label for="p-term">Concept</label>
+      <input id="p-term" name="term" required maxlength="80" placeholder="For example: overhead shot">
+    </div>
+    <div class="field">
+      <label for="p-def">What does it mean? <small>(in your own words, even if you're not sure)</small></label>
+      <textarea id="p-def" name="definition" rows="4" maxlength="800"></textarea>
+    </div>
+    <div class="field">
+      <label for="p-cat">Category</label>
+      <select id="p-cat" name="category"></select>
+    </div>
+    <button class="press btn ok" type="submit">Send suggestion</button>
+    <p class="mailnote">This opens your email app with the suggestion ready to send. No email app? Write to <a href="mailto:hugo@htarrega.me">hugo@htarrega.me</a>.</p>
+  </form>
+</template>
+
+<template id="t-404">
+  <div class="page-head">
+    <h1>Not here</h1>
+    <p class="lead">That page or concept doesn't exist. Try the <a href="#/az">A–Z index</a> or go back <a href="#/">home</a>.</p>
+  </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

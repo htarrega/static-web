@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A bouncing ball stretched tall while falling, squashed flat on the floor, then round again as it rises.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path d="M10 140 H230"/>
+<ellipse cx="50" cy="50" rx="12" ry="22"/>
+<path d="M50 80 V110" stroke-dasharray="4 7"/>
+<ellipse class="f2" cx="110" cy="130" rx="28" ry="10"/>
+<path d="M140 110 L160 70" stroke-dasharray="4 7"/>
+<circle cx="180" cy="50" r="16"/>
+<text x="26" y="20" stroke="none" fill="currentColor" font-family="monospace" font-size="11">stretch</text>
+<text x="88" y="108" stroke="none" fill="currentColor" font-family="monospace" font-size="11">squash</text>
+</svg>

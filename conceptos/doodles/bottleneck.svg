@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A pipeline of three stages where wide pipes narrow sharply at the middle stage, so work piles up in front of it.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path d="M10 50 H90 Q100 50 104 70 H136 Q140 50 150 50 H230"/>
+<path d="M10 110 H90 Q100 110 104 90 H136 Q140 110 150 110 H230"/>
+<rect class="f2" x="104" y="70" width="32" height="20" stroke="none"/>
+<g class="f3" stroke="none">
+<circle cx="30" cy="70" r="6"/><circle cx="48" cy="90" r="6"/><circle cx="60" cy="66" r="6"/><circle cx="74" cy="84" r="6"/><circle cx="86" cy="64" r="6"/><circle cx="88" cy="96" r="6"/><circle cx="70" cy="100" r="6"/>
+<circle cx="190" cy="80" r="6"/>
+</g>
+<text x="20" y="34" stroke="none" fill="currentColor" font-family="monospace" font-size="11">work piles up</text>
+<text x="96" y="130" stroke="none" fill="currentColor" font-family="monospace" font-size="11">slowest</text>
+<text x="96" y="143" stroke="none" fill="currentColor" font-family="monospace" font-size="11">stage</text>
+<text x="168" y="34" stroke="none" fill="currentColor" font-family="monospace" font-size="11">trickles</text>
+</svg>

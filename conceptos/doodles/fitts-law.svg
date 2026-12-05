@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A cursor with two targets: a big close button reached by a short arrow and a tiny distant one reached by a long arrow.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path class="f0" d="M30 70 V100 l8 -8 l6 14 l5 -2 l-6 -14 h11 z"/>
+<rect class="f4" x="80" y="56" width="50" height="40" rx="6"/>
+<path d="M54 76 H74" class="s3"/><path d="M68 70 l6 6 l-6 6" class="s3"/>
+<rect class="f2" x="208" y="24" width="12" height="12" rx="2"/>
+<path d="M50 62 Q130 10 200 28" stroke-dasharray="4 7" class="s3"/>
+<path d="M192 22 l8 6 l-9 4" class="s3"/>
+<text x="82" y="116" stroke="none" fill="currentColor" font-family="monospace" font-size="11">big + close</text>
+<text x="82" y="129" stroke="none" fill="currentColor" font-family="monospace" font-size="11">= fast</text>
+<text x="168" y="56" stroke="none" fill="currentColor" font-family="monospace" font-size="11">small + far</text>
+<text x="168" y="69" stroke="none" fill="currentColor" font-family="monospace" font-size="11">= slow</text>
+</svg>

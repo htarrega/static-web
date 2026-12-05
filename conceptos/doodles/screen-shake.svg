@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A rectangle representing the screen is drawn several times slightly offset around an explosion, showing the camera jolting.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<rect x="40" y="30" width="160" height="100" rx="6" stroke-dasharray="4 7" opacity=".5"/>
+<rect x="50" y="22" width="160" height="100" rx="6" stroke-dasharray="4 7" opacity=".5"/>
+<rect x="44" y="36" width="160" height="100" rx="6"/>
+<path class="f2" d="M124 56 l8 16 l16 -6 l-8 16 l16 8 l-18 4 l4 18 l-14 -12 l-10 14 l-2 -18 l-18 2 l12 -12 l-12 -12 l18 2 z"/>
+<path d="M20 60 l-8 4 l8 4 M20 100 l-8 4 l8 4 M220 60 l8 4 l-8 4 M220 100 l8 4 l-8 4"/>
+</svg>

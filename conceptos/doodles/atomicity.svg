@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A transfer either moves the coin from box A to box B completely or leaves it where it was, never halfway.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<rect class="f0" x="16" y="56" width="56" height="50"/><rect class="f0" x="168" y="56" width="56" height="50"/>
+<circle cx="44" cy="81" r="12" stroke-dasharray="4 5"/><circle class="f2" cx="196" cy="81" r="12"/>
+<path d="M80 81 H160 M150 71 L160 81 L150 91"/>
+<rect x="8" y="40" width="224" height="82" stroke-dasharray="6 6" class="s3"/>
+<text x="16" y="30" stroke="none" fill="currentColor" font-family="monospace" font-size="11">all...</text>
+<text x="150" y="30" stroke="none" fill="currentColor" font-family="monospace" font-size="11">... or nothing</text>
+<text x="36" y="140" stroke="none" fill="currentColor" font-family="monospace" font-size="11">A</text>
+<text x="194" y="140" stroke="none" fill="currentColor" font-family="monospace" font-size="11">B</text>
+</svg>

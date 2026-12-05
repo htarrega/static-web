@@ -1,0 +1,46 @@
+/* Design tokens. Structure (borders, shadows, type) comes from the ai-and-narrative
+   workshop. Colours are the "cobalt" palette (editorial: cobalt and tangerine,
+   balanced by lilac and mint on warm off-white), chosen on 2026-12-05.
+   Colours are semantic roles: every fill comes with the text colour that goes on it.
+   Keep each pair at WCAG AA (>= 4.5:1). */
+:root{
+  /* Structure: neo-brutalist. Solid borders, hard offset shadows, no radius.
+     Shadow tiers: sm = static panels, base = anything you can press, lg = hover lift */
+  --bw:3px; --r:0;
+  --sh-sm:3px 3px 0 var(--shadow); --sh:5px 5px 0 var(--shadow); --sh-lg:8px 8px 0 var(--shadow);
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* Surfaces and text */
+  --bg:#F1EDE4;        /* page */
+  --paper:#FFFFFF;     /* cards, inputs */
+  --ink:#12121A;       /* text and every border */
+  --muted:#3E3E48;     /* secondary text on bg/paper */
+  --shadow:#12121A;    /* hard offset shadows */
+  --focus:#2B3BFF;
+
+  /* Roles */
+  --daily:#2B3BFF;  --on-daily:#FFFFFF; /* daily band */
+  --top:#FF5B1F;    --on-top:#12121A;   /* top bar */
+  --tag:#2B3BFF;    --on-tag:#FFFFFF;   /* slogan label under the title */
+  --today:#C9BEFF;  --on-today:#12121A; /* concept of the day */
+  --action:#2B3BFF; --on-action:#FFFFFF;/* primary buttons (random, search) */
+  --alt:#FF5B1F;    --on-alt:#12121A;   /* secondary buttons (copy, sign up) */
+  --chip-on:#12121A; --on-chip-on:#FFFFFF; /* active filter, current nav item */
+  --hl:#C9BEFF;     --on-hl:#12121A;    /* search match */
+  --ok:#A8EDC6;     --on-ok:#12121A;    /* success toast, send button */
+  --err:#FF5B1F;    --on-err:#12121A;
+
+  /* Category slots 1-4 ("slot" in concepts.json) */
+  --cat1:#FF5B1F; --on-cat1:#12121A;
+  --cat2:#2B3BFF; --on-cat2:#FFFFFF;
+  --cat3:#A8EDC6; --on-cat3:#12121A;
+  --cat4:#C9BEFF; --on-cat4:#12121A;
+
+  /* Doodles: strokes use --ink; fills d0 (paper) and d1-d4 */
+  --doodle-bg:var(--bg);
+  --d0:#FFFFFF; --d1:#C9BEFF; --d2:#FF5B1F; --d3:#2B3BFF; --d4:#3CCB7F;
+
+  color-scheme:light;
+}

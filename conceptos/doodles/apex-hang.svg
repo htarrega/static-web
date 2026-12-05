@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A jump arc that flattens and slows at the top, with dots spaced closer together near the peak, then falls faster.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path d="M10 145 H230"/>
+<g class="f3" stroke="none">
+<circle cx="30" cy="140" r="4"/><circle cx="48" cy="100" r="4"/><circle cx="64" cy="70" r="4"/><circle cx="80" cy="50" r="4"/>
+<circle cx="94" cy="38" r="4"/><circle cx="106" cy="33" r="4"/><circle cx="117" cy="31" r="4"/><circle cx="128" cy="31" r="4"/><circle cx="139" cy="33" r="4"/><circle cx="150" cy="38" r="4"/>
+<circle cx="164" cy="56" r="4"/><circle cx="178" cy="90" r="4"/><circle cx="190" cy="140" r="4"/>
+</g>
+<path d="M90 20 H156" stroke-dasharray="4 7"/>
+<text x="100" y="14" stroke="none" fill="currentColor" font-family="monospace" font-size="11">float</text>
+<text x="190" y="80" stroke="none" fill="currentColor" font-family="monospace" font-size="11">heavier</text>
+<text x="190" y="93" stroke="none" fill="currentColor" font-family="monospace" font-size="11">fall</text>
+</svg>

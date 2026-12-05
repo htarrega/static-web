@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>Two curves of progress over time: a straight linear line and a curve that starts fast and slows down at the end (ease-out).</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path d="M30 20 V140 H220"/>
+<path d="M30 140 L210 30" stroke-dasharray="4 7"/>
+<path d="M30 140 C70 40 120 30 210 30" class="s3"/>
+<circle class="f2" cx="210" cy="30" r="5"/>
+<text x="36" y="18" stroke="none" fill="currentColor" font-family="monospace" font-size="11">progress</text>
+<text x="180" y="155" stroke="none" fill="currentColor" font-family="monospace" font-size="11">time</text>
+<text x="118" y="20" stroke="none" fill="currentColor" font-family="monospace" font-size="11">ease-out</text>
+<text x="150" y="112" stroke="none" fill="currentColor" font-family="monospace" font-size="11">linear</text>
+</svg>

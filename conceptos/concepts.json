@@ -1,0 +1,1562 @@
+{
+  "categories": [
+    {
+      "id": "input-forgiveness",
+      "name": "Input & forgiveness",
+      "slot": 1
+    },
+    {
+      "id": "motion-feedback",
+      "name": "Motion & feedback",
+      "slot": 2
+    },
+    {
+      "id": "hiding-latency",
+      "name": "Hiding latency",
+      "slot": 3
+    },
+    {
+      "id": "guiding-attention",
+      "name": "Guiding attention",
+      "slot": 4
+    },
+    {
+      "id": "interface-principles",
+      "name": "Interface principles",
+      "slot": 1
+    },
+    {
+      "id": "agency-motivation",
+      "name": "Agency & motivation",
+      "slot": 2
+    },
+    {
+      "id": "software-design",
+      "name": "Software design",
+      "slot": 3
+    },
+    {
+      "id": "correctness-testing",
+      "name": "Correctness & testing",
+      "slot": 4
+    },
+    {
+      "id": "concurrency",
+      "name": "Concurrency",
+      "slot": 1
+    },
+    {
+      "id": "distributed-state",
+      "name": "Distributed state",
+      "slot": 2
+    },
+    {
+      "id": "measuring-performance",
+      "name": "Measuring performance",
+      "slot": 3
+    },
+    {
+      "id": "optimisation",
+      "name": "Optimisation",
+      "slot": 4
+    },
+    {
+      "id": "simulation-rendering",
+      "name": "Simulation & rendering",
+      "slot": 1
+    },
+    {
+      "id": "narrator-voice",
+      "name": "Narrator & voice",
+      "slot": 1
+    },
+    {
+      "id": "time-structure",
+      "name": "Time & structure",
+      "slot": 2
+    },
+    {
+      "id": "figures-of-speech",
+      "name": "Figures of speech",
+      "slot": 3
+    },
+    {
+      "id": "theory-effect",
+      "name": "How texts work",
+      "slot": 4
+    }
+  ],
+  "concepts": [
+    {
+      "id": "coyote-time",
+      "term": "Coyote time",
+      "category": "input-forgiveness",
+      "aliases": [
+        "jump grace period"
+      ],
+      "short": "You can still jump for a moment after running off a ledge.",
+      "definition": "A short window, usually around a tenth of a second, during which the game still accepts a jump after the character has left solid ground. Players press jump a hair too late all the time; coyote time forgives that, so the player never feels cheated by a jump that \"should have worked\". Named after the cartoon coyote who runs off cliffs and only falls when he looks down.",
+      "doodle": "coyote-time.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "jump-buffering",
+      "term": "Jump buffering",
+      "category": "input-forgiveness",
+      "aliases": [
+        "jump buffer"
+      ],
+      "short": "A jump pressed just before landing still happens on landing.",
+      "definition": "If the player presses jump a few frames before touching the ground, the game remembers the press and fires the jump the instant the character lands. Without it, early presses are silently ignored and the controls feel unresponsive. It is the mirror of coyote time: one forgives being early, the other being late.",
+      "doodle": "jump-buffering.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "variable-jump-height",
+      "term": "Variable jump height",
+      "category": "input-forgiveness",
+      "aliases": [
+        "short hop",
+        "jump cut"
+      ],
+      "short": "Tap jump for a small hop, hold it for a full jump.",
+      "definition": "The jump height depends on how long the button is held. A common trick is to cut upward velocity (or raise gravity) as soon as the button is released. It gives the player fine control with one button, which is why it appears in almost every precise platformer.",
+      "doodle": "variable-jump-height.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "apex-hang",
+      "term": "Apex hang",
+      "category": "input-forgiveness",
+      "aliases": [
+        "gravity modulation",
+        "hang time",
+        "floaty apex"
+      ],
+      "short": "Gravity eases off at the top of a jump so you float for a moment.",
+      "definition": "Changing gravity during a jump: lighter near the peak, heavier on the way down. The brief float at the top gives the player time to aim the landing, and the faster fall stops jumps feeling floaty. Real physics uses the same gravity throughout; games rarely do.",
+      "doodle": "apex-hang.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "corner-correction",
+      "term": "Corner correction",
+      "category": "input-forgiveness",
+      "aliases": [
+        "ledge nudge",
+        "corner nudge"
+      ],
+      "short": "A jump that clips a ceiling corner gets nudged past it instead of stopping.",
+      "definition": "When the character's head hits the very edge of a ceiling by a few pixels, the game slides them sideways so the jump continues. Without it, near-misses feel like the level is sticky. Celeste is a well-known example that applies it to dashes and ledges too.",
+      "doodle": "corner-correction.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ledge-forgiveness",
+      "term": "Ledge forgiveness",
+      "category": "input-forgiveness",
+      "aliases": [
+        "ledge grab assist",
+        "ledge magnetism"
+      ],
+      "short": "The game helps you catch or land on an edge you nearly missed.",
+      "definition": "A family of small assists around edges: auto-grabbing a ledge within reach, extending the landing area of a platform a little, or snapping the character up when they arrive just below. Players judge edges by eye, which is imprecise; forgiveness makes their judgement count.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "step-offset",
+      "term": "Step offset",
+      "category": "input-forgiveness",
+      "aliases": [
+        "step-up",
+        "step height"
+      ],
+      "short": "Characters walk over small bumps and stairs without having to jump.",
+      "definition": "The maximum height a character controller climbs automatically when it hits an obstacle. A step offset of 30 cm lets a character walk up stairs and kerbs smoothly but still blocks a waist-high wall. Set too low, characters get stuck on pebbles; too high, they climb things they should not.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dead-zone",
+      "term": "Dead zone",
+      "category": "input-forgiveness",
+      "aliases": [
+        "input dead zone",
+        "response curve",
+        "stick curve"
+      ],
+      "short": "Ignore tiny input changes, then shape how the rest maps to output.",
+      "definition": "A thumbstick never rests exactly at zero, so a dead zone ignores small deflections to avoid drift, and a response curve maps the remaining range to output, for example making small tilts very fine and large tilts fast. In general: any noisy sensor or analogue input (a trackpad, a slider, a temperature reading) needs a threshold below which changes are ignored, otherwise the system jitters or drifts. The shape of the zone also matters: a bad one makes diagonals feel sticky.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "aim-assist",
+      "term": "Aim assist",
+      "category": "input-forgiveness",
+      "aliases": [
+        "magnetism",
+        "aim slowdown",
+        "sticky aim",
+        "bullet magnetism"
+      ],
+      "short": "The game quietly helps your crosshair onto targets.",
+      "definition": "A set of helpers for imprecise inputs like thumbsticks: slowing the crosshair when it passes over an enemy, gently pulling it toward targets, or bending shots that nearly hit. Done well, players feel accurate rather than assisted. It is often tuned differently per input device and controversial in mixed competitive play.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "debounce-and-throttle",
+      "term": "Debounce and throttle",
+      "category": "input-forgiveness",
+      "aliases": [
+        "debounce",
+        "throttle",
+        "throttling",
+        "debouncing"
+      ],
+      "short": "Limiting how often a frequent event triggers work.",
+      "definition": "Two ways to tame events that fire many times a second, like typing or scrolling. Debounce waits until the events stop for a moment and then acts once: a search box queries only after you pause typing. Throttle acts at most once per interval no matter how many events arrive: a scroll handler that runs at most every 100 milliseconds.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hitstop",
+      "term": "Hitstop",
+      "category": "motion-feedback",
+      "aliases": [
+        "hit pause",
+        "hit freeze",
+        "hitlag"
+      ],
+      "short": "The game freezes for a few frames when a hit lands, to make it feel heavy.",
+      "definition": "When an attack connects, both the attacker and the target (sometimes the whole game) pause for a handful of frames before continuing. That tiny stall sells the force of the blow, the way a punch in a film seems to stop for an instant. Bigger hits usually get longer pauses.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "impact-frame",
+      "term": "Impact frame",
+      "category": "motion-feedback",
+      "short": "One striking frame, often high-contrast, drawn at the moment of a hit.",
+      "definition": "A single frame or very short flash shown at the instant of impact: inverted colours, a white silhouette, speed lines or a stylised burst. It comes from anime and is often combined with hitstop and screen shake. Because it lasts so little, the eye registers it as \"that hit was big\" rather than as an image.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "screen-shake",
+      "term": "Screen shake",
+      "category": "motion-feedback",
+      "aliases": [
+        "camera shake",
+        "trauma",
+        "trauma-based shake"
+      ],
+      "short": "The camera jolts to make explosions and hits feel powerful.",
+      "definition": "Briefly offsetting or rotating the camera to convey force. A popular approach is \"trauma\": each event adds to a trauma value that decays over time, and the shake amount is trauma squared, driven by smooth noise rather than pure randomness. That way small events barely register, big ones stack, and the shake always settles down cleanly.",
+      "doodle": "screen-shake.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "squash-and-stretch",
+      "term": "Squash and stretch",
+      "category": "motion-feedback",
+      "short": "Exaggerate deformation to convey speed, impact and elasticity.",
+      "definition": "A ball flattens when it hits the floor and elongates as it flies, while keeping its volume roughly constant. It is a classic principle of hand-drawn animation and can be done in code by scaling a sprite on landing. In general: a button that shrinks slightly when pressed, a card that stretches as you drag it, or a notification that overshoots and settles all use the same trick to make interface elements feel physical.",
+      "doodle": "squash-and-stretch.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "easing-curve",
+      "term": "Easing curve",
+      "category": "motion-feedback",
+      "aliases": [
+        "easing",
+        "ease in",
+        "ease out",
+        "tween curve"
+      ],
+      "short": "How a value speeds up or slows down on its way from A to B.",
+      "definition": "A function that maps time to progress. Linear moves at constant speed and looks mechanical; ease-out starts fast and slows down, ease-in does the opposite, ease-in-out does both. In general: it applies to anything that changes over time, such as a menu sliding in, a door opening, a camera moving or a number counting up, and picking the right ease is often what makes it feel natural instead of robotic.",
+      "doodle": "easing-curve.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "juice",
+      "term": "Juice",
+      "category": "motion-feedback",
+      "aliases": [
+        "game juice",
+        "polish"
+      ],
+      "short": "Extra feedback that makes simple actions feel satisfying.",
+      "definition": "All the small extras that respond to what the user does: particles, sounds, little bounces, flashes, a satisfying click. They turn \"the number changed\" into \"I did that\", which is why a well-made toggle or a pull-to-refresh feels good. None of it changes what the product does. Too much becomes noise and hides the information the user needs. The term comes from game design.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "haptics",
+      "term": "Haptics",
+      "category": "motion-feedback",
+      "aliases": [
+        "rumble",
+        "force feedback",
+        "vibration"
+      ],
+      "short": "Touch feedback through vibration or force.",
+      "definition": "Using motors in a phone, watch, trackpad or controller to communicate through touch: a tick when a picker snaps into place, a double tap for a failed payment, a soft bump at the end of a list. Modern haptics can produce detailed textures rather than on/off buzzing. Good haptics are short and specific; constant vibration just numbs the hand and gets switched off.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "telegraphing",
+      "term": "Telegraphing",
+      "category": "motion-feedback",
+      "aliases": [
+        "readability",
+        "tell",
+        "wind-up"
+      ],
+      "short": "Show clearly what is about to happen so people can react.",
+      "definition": "Signal intent before an action lands, so people have a fair chance to react: a button that turns red and asks for confirmation before something destructive, a countdown before an automatic restart, a deprecation notice before an API is removed. When the warning is clear and consistent, reading it becomes second nature. The term comes from boxing and game design, where an attack is shown coming before it hits.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "instant-feedback",
+      "term": "Instant feedback",
+      "category": "motion-feedback",
+      "aliases": [
+        "immediate feedback",
+        "acknowledgement"
+      ],
+      "short": "Acknowledge every action right away, even if the result takes longer.",
+      "definition": "A button should visibly react on press within about 100 milliseconds, the threshold at which things feel instantaneous. The actual work can take longer, but the person knows the input was received. Without it, people press again, and double submissions follow, which is why it pairs well with idempotency.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "perceived-latency",
+      "term": "Perceived latency",
+      "category": "hiding-latency",
+      "aliases": [
+        "perceived performance",
+        "perceived speed"
+      ],
+      "short": "How slow something feels, which is not always how slow it is.",
+      "definition": "The delay a person experiences, as opposed to the delay a stopwatch measures. A two-second load with a progress animation can feel faster than a one-second freeze. Many responsiveness techniques do not make the work faster at all: they make waiting feel shorter or hide it. This applies to any system with a person in the loop.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "optimistic-ui",
+      "term": "Optimistic UI",
+      "category": "hiding-latency",
+      "aliases": [
+        "optimistic update"
+      ],
+      "short": "Show the result immediately and assume the server will agree.",
+      "definition": "When you press \"like\", the heart fills straight away while the request is still travelling to the server. If the server later fails, the interface rolls the change back and shows an error. It removes waiting for actions that almost always succeed.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "prefetching",
+      "term": "Prefetching",
+      "category": "hiding-latency",
+      "aliases": [
+        "preloading",
+        "prefetch"
+      ],
+      "short": "Loading things before they are needed, based on what comes next.",
+      "definition": "Fetching data in advance when the next step is predictable: the next page of results, the next song in a playlist, the page a link points to when the user hovers over it. When the user gets there, it is already loaded. The cost is wasted bandwidth and memory when the guess is wrong.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "loading-masking",
+      "term": "Loading masking",
+      "category": "hiding-latency",
+      "aliases": [
+        "loading corridor",
+        "elevator loading",
+        "squeeze-through",
+        "hidden loading screen"
+      ],
+      "short": "Hide a wait behind something to do, see or pass through.",
+      "definition": "Absorbing a wait into the experience so it does not feel like waiting: a skeleton screen, a short animation, a few setup questions asked while an account is created, an airport walk long enough that the bags arrive first. Video games do it with slow lifts and narrow corridors while the next area loads. When the underlying work gets slower these moments stretch, which is how people spot them.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "client-side-prediction",
+      "term": "Client-side prediction",
+      "category": "hiding-latency",
+      "aliases": [
+        "prediction"
+      ],
+      "short": "Show the result of an action immediately, before the server confirms it.",
+      "definition": "A round trip to a server can take 100 ms or more. With prediction, the client applies the user's action right away, guessing what the server will decide, so the interface responds instantly. The server's answer arrives later and is used to check the guess. In a chat your message appears at once, in a collaborative document your keystroke does, and the shared state catches up in the background. Online games rely on it for movement.",
+      "doodle": "client-side-prediction.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "server-reconciliation",
+      "term": "Server reconciliation",
+      "category": "hiding-latency",
+      "aliases": [
+        "reconciliation"
+      ],
+      "short": "Fix a wrong prediction by replaying your pending actions on the server's state.",
+      "definition": "When the authoritative state arrives from the server, the client rewinds to it and re-applies every action the server has not processed yet. If the prediction was right, nothing visible changes; if not, the view is corrected, ideally smoothly. In an offline-first app, it is your unsent edits being replayed on top of the latest server version. Prediction and reconciliation always go together.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "rubber-banding-network",
+      "term": "Rubber-banding (network)",
+      "category": "hiding-latency",
+      "aliases": [
+        "warping",
+        "snapping back"
+      ],
+      "short": "Your character gets yanked back to where the server says you are.",
+      "definition": "A visible symptom of lag or packet loss: you move forward, then snap back to an earlier spot, as if on an elastic band. It happens when the client's prediction drifts too far from the server's state and reconciliation forces it back. Occasional small corrections are normal; constant rubber-banding means a bad connection.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "weenie",
+      "term": "Weenie",
+      "category": "guiding-attention",
+      "aliases": [
+        "landmark",
+        "navigation magnet",
+        "visual anchor"
+      ],
+      "short": "A big, visible landmark that pulls people toward it.",
+      "definition": "Walt Disney's term for tall attractions, like the castle at the end of Main Street, that draw visitors forward. A tower on a skyline, a lit atrium at the end of a shopping street or a single bold call to action on a page work the same way. A strong visual anchor guides movement without arrows and helps people orient themselves.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "golden-path",
+      "term": "Golden path",
+      "category": "guiding-attention",
+      "aliases": [
+        "critical path",
+        "happy path",
+        "main path"
+      ],
+      "short": "The intended main route that most people are expected to take.",
+      "definition": "The route most people follow, which designers polish first and test most, with optional branches off it. In software it appears as the \"happy path\", the expected flow with no errors, and in platform engineering as a paved road: the supported, well-documented way to do something, so that most teams never need another.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "breadcrumbing",
+      "term": "Breadcrumbing",
+      "category": "guiding-attention",
+      "aliases": [
+        "breadcrumbs",
+        "leading lines"
+      ],
+      "short": "A trail of small cues that guides people along a path.",
+      "definition": "A sequence of small cues that leads people toward the next step without telling them what to do: coloured lines on a hospital floor, a lit path in a garden, the steps of a setup wizard, a trail of links. Done well, following it feels like the person's own idea.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "points-of-interest-density",
+      "term": "Points of interest density",
+      "category": "guiding-attention",
+      "aliases": [
+        "POI density",
+        "content density"
+      ],
+      "short": "How often something interesting appears as you move through a space.",
+      "definition": "The spacing of things worth stopping for: on a city walk, a shop, a square or a mural; in a museum, the next piece that catches your eye; in a feed or a long article, the next image or heading. Too sparse and the journey is boring; too dense and everything blurs into noise. Open-world game designers often aim for something new every few seconds of travel.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "waypoint",
+      "term": "Waypoint",
+      "category": "guiding-attention",
+      "aliases": [
+        "marker",
+        "objective marker",
+        "map pin"
+      ],
+      "short": "A marker showing where to go next.",
+      "definition": "An icon placed on a map, a compass or directly in the view that points to a destination, often with the distance. Navigation apps, airport signs and onboarding checklists all use them. Waypoints reduce frustration but can turn exploration into following dots, so many products let people turn them off.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "visual-hierarchy",
+      "term": "Visual hierarchy",
+      "category": "guiding-attention",
+      "short": "Arrange elements so the most important one is seen first.",
+      "definition": "Using size, contrast, colour, position and spacing to guide the eye in a deliberate order. On a confirmation dialog, \"Delete\" and \"Cancel\" should not look equally weighty; on a landing page, the one action that matters should stand out from the rest. If everything is emphasised, nothing is.",
+      "doodle": "visual-hierarchy.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "affordance",
+      "term": "Affordance",
+      "category": "guiding-attention",
+      "short": "What an object lets you do, as suggested by how it looks.",
+      "definition": "A term from design psychology: a handle affords pulling, a button affords pressing, a flat plate affords pushing. On a web page, a raised, shadowed rectangle affords clicking and an underlined word affords following. When an object's look matches what it actually does, people need fewer instructions; when it does not, they push doors that should be pulled.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "progressive-disclosure",
+      "term": "Progressive disclosure",
+      "category": "guiding-attention",
+      "short": "Show only what is needed now; reveal advanced options when asked.",
+      "definition": "Hiding complexity until the user needs it: a basic settings page with an \"Advanced\" button, a camera app whose manual controls sit behind a swipe, a tool that unlocks features as you learn the basics. Beginners are not overwhelmed and experts can still reach everything. The risk is hiding something people need often.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "gestalt-principles",
+      "term": "Gestalt principles",
+      "category": "interface-principles",
+      "aliases": [
+        "proximity",
+        "similarity",
+        "closure",
+        "common region"
+      ],
+      "short": "How the eye groups things: by closeness, similarity, enclosure and more.",
+      "definition": "Rules from early 20th-century psychology about how people perceive groups. Items close together look related (proximity), items that look alike seem to belong together (similarity), and items in a shared box form a unit (common region). In general: layouts, charts, diagrams and slides that respect these need fewer labels and dividers.",
+      "doodle": "gestalt-principles.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fitts-law",
+      "term": "Fitts's law",
+      "category": "interface-principles",
+      "aliases": [
+        "Fitts law"
+      ],
+      "short": "Big, close targets are faster to hit than small, distant ones.",
+      "definition": "The time to point at a target grows with its distance and shrinks with its size. That is why important buttons should be large and near where the cursor or thumb already is, and why screen edges and corners are easy to hit with a mouse: you cannot overshoot them.",
+      "doodle": "fitts-law.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hicks-law",
+      "term": "Hick's law",
+      "category": "interface-principles",
+      "aliases": [
+        "Hick-Hyman law"
+      ],
+      "short": "More choices take longer to decide between.",
+      "definition": "Decision time grows with the number of options, roughly logarithmically. A menu with four entries is quicker to use than one with fifteen, whether it is a navigation bar, a restaurant menu or a remote control. Grouping options and hiding rare ones keeps choices fast.",
+      "doodle": "hicks-law.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "consistency",
+      "term": "Consistency",
+      "category": "interface-principles",
+      "aliases": [
+        "standards",
+        "conventions",
+        "design consistency"
+      ],
+      "short": "The same thing should look and work the same way everywhere.",
+      "definition": "Internal consistency means the same button always confirms and the same colour always means danger within your product. External consistency means following platform conventions people already know, like the X button closing a window. Breaking either forces people to relearn.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "safe-area",
+      "term": "Safe area",
+      "category": "interface-principles",
+      "aliases": [
+        "overscan",
+        "title safe",
+        "action safe"
+      ],
+      "short": "The inner region of a display where important content is guaranteed visible.",
+      "definition": "Some TVs crop the edges of the image (overscan), and phones have notches, rounded corners and home indicators. The safe area is the region where important elements should live so they are never cut off. In general: leave a margin for the parts of the medium you do not control, as print does with bleed.",
+      "doodle": "safe-area.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "accessibility",
+      "term": "Accessibility",
+      "category": "interface-principles",
+      "aliases": [
+        "a11y",
+        "remapping",
+        "subtitles",
+        "colour-blind modes",
+        "motion comfort"
+      ],
+      "short": "Making a product usable by people with different abilities.",
+      "definition": "Options and design choices that remove barriers: remappable controls, captions with speaker names, colour-blind friendly palettes, toggles instead of holds, reduced motion for people prone to motion sickness, readable contrast. Many accessibility features end up used by far more people than expected, such as captions in a noisy room.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "diegetic-ui",
+      "term": "Diegetic UI",
+      "category": "interface-principles",
+      "aliases": [
+        "diegetic interface",
+        "in-world UI"
+      ],
+      "short": "Show information through objects that belong to the scene itself.",
+      "definition": "Information carried by the thing it concerns instead of by an overlay on top: a fuel gauge on the dashboard, a battery light on the device itself, a door sign that slides between \"free\" and \"busy\". The term comes from film and games, where it means something the characters themselves could see, like a health meter on a suit. It adds context and immersion but can be harder to read than a classic overlay.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "player-agency",
+      "term": "Agency",
+      "category": "agency-motivation",
+      "aliases": [
+        "agency",
+        "player agency"
+      ],
+      "short": "The feeling that your actions shape what happens.",
+      "definition": "The sense of being the cause of events, not a spectator. It comes from responsive systems, choices with consequences and outcomes that clearly follow from what you did; fake choices and decisions taken for you erode it. The same holds for users of any software and members of any team: people feel agency when their actions visibly matter. In games it is called player agency.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "meaningful-choice",
+      "term": "Meaningful choice",
+      "category": "agency-motivation",
+      "aliases": [
+        "interesting decisions"
+      ],
+      "short": "A decision where the options differ and the outcome matters.",
+      "definition": "A choice is meaningful when no option is obviously best, the trade-offs are understandable, and the result changes something the person cares about. Choosing between a +1% and a +2% upgrade, or between two near-identical subscription plans, is not. Sid Meier described good games as \"a series of interesting decisions\"; the idea applies to any product or process that asks people to decide.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "emergence",
+      "term": "Emergence",
+      "category": "agency-motivation",
+      "aliases": [
+        "emergent gameplay"
+      ],
+      "short": "Complex, surprising outcomes arising from simple rules interacting.",
+      "definition": "A few simple rules combine to produce results nobody designed. Ant colonies, traffic jams, markets and cities all show behaviour that exists at the level of the whole but not in any single part: no driver decides to cause a jam. Emergence makes systems richer and more varied, but harder to predict and test.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "systemic-design",
+      "term": "Systemic design",
+      "category": "agency-motivation",
+      "aliases": [
+        "systemic game",
+        "immersive sim"
+      ],
+      "short": "Build from general interacting rules instead of one-off special cases.",
+      "definition": "Objects follow general rules (things that burn, things that conduct electricity, guards that react to noise) rather than special cases, as in Breath of the Wild and immersive sims. In general: a few composable building blocks that work everywhere, like small Unix tools piped together, let users invent solutions the designer never imagined. It is the usual source of emergence.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "sandbox",
+      "term": "Sandbox",
+      "category": "agency-motivation",
+      "aliases": [
+        "toybox",
+        "open-ended play"
+      ],
+      "short": "An open-ended space with tools and few goals, where you set your own.",
+      "definition": "An isolated environment with tools and few rules, where you can experiment freely without risking anything real: a test account, a container, a staging server, a playground for an API. The same word names open-ended creative spaces, like a sandpit or a game's creative mode. In both senses it works because the user, not the designer, decides what happens.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "rubber-banding-difficulty",
+      "term": "Rubber-banding (difficulty)",
+      "category": "agency-motivation",
+      "aliases": [
+        "catch-up mechanics",
+        "dynamic difficulty",
+        "dynamic difficulty adjustment",
+        "DDA"
+      ],
+      "short": "Quietly help whoever is behind and slow whoever is ahead.",
+      "definition": "Adjusting a contest on the fly to keep it close, as if the participants were tied together by an elastic band. Handicaps in golf, adaptive tests that get harder when you answer correctly, and catch-up bonuses in board games all do it, as do the AI cars in racing games. It keeps things exciting, but people notice when it is heavy-handed and feel their skill does not matter.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "completionism",
+      "term": "Completionism",
+      "category": "agency-motivation",
+      "aliases": [
+        "collections",
+        "collectibles",
+        "100% completion"
+      ],
+      "short": "The drive to finish every set and clear every checklist.",
+      "definition": "Some people feel strong satisfaction from completing sets: every item ticked off, every badge earned, every gap filled. A profile that is \"80% complete\", a streak counter or a checklist with visible gaps all pull on it. Used well, it keeps people engaged who enjoy it; used badly, it turns an experience into a chore.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ambient-life",
+      "term": "Ambient life",
+      "category": "agency-motivation",
+      "short": "Background activity that makes a place feel inhabited.",
+      "definition": "Signs of other activity that make a space feel alive: people in a shop window, a busy café terrace, an app showing \"3 people are viewing this\" or a document with other cursors moving. None of it is essential to the task, but without it the place feels like an empty stage. Virtual worlds fake it cheaply, simulating it only where someone is looking.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "separation-of-concerns",
+      "term": "Separation of concerns",
+      "category": "software-design",
+      "aliases": [
+        "SoC"
+      ],
+      "short": "Each part handles one job and knows little about the others.",
+      "definition": "Splitting a program so that, for example, business rules, display, input and storage live in different places. A change to how a screen looks should not touch the rules behind it. It is the idea underneath most other architecture principles, from layered systems to microservices.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "coupling-and-cohesion",
+      "term": "Coupling and cohesion",
+      "category": "software-design",
+      "aliases": [
+        "coupling",
+        "cohesion",
+        "loose coupling",
+        "high cohesion"
+      ],
+      "short": "Keep related code together and unrelated code independent.",
+      "definition": "Cohesion is how strongly the contents of a module belong together; coupling is how much modules depend on each other's details. The goal is high cohesion and low coupling: an inventory module that owns everything about items and talks to others through a small interface. Tightly coupled code turns every change into a chain of changes.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "single-source-of-truth",
+      "term": "Single source of truth",
+      "category": "software-design",
+      "aliases": [
+        "SSOT",
+        "source of truth"
+      ],
+      "short": "Every piece of data lives in exactly one place; everything else reads from it.",
+      "definition": "If a customer's address is stored both in a billing record and in a profile, sooner or later they disagree; the same happens with a value kept both in a database and in a UI variable. Keeping one authoritative copy, with other views derived from it, removes a whole class of synchronisation bugs. It applies to data, configuration and documentation alike.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dependency-inversion",
+      "term": "Dependency inversion",
+      "category": "software-design",
+      "aliases": [
+        "dependency injection",
+        "DIP",
+        "inversion of control"
+      ],
+      "short": "High-level code depends on interfaces, not on specific implementations.",
+      "definition": "Instead of business logic calling a specific email library or payment provider directly, it talks to an interface, and the concrete implementation is plugged in from outside. That makes it easy to swap the implementation, run on another platform or use a fake one in tests. Dependency injection is the usual technique: pass dependencies in rather than creating them inside.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "state-machine",
+      "term": "State machine",
+      "category": "software-design",
+      "aliases": [
+        "finite state machine",
+        "FSM",
+        "statechart",
+        "hierarchical state machine"
+      ],
+      "short": "A thing is in exactly one state at a time, with defined transitions between them.",
+      "definition": "An order can be Placed, Paid, Shipped or Cancelled, with clear rules such as \"from Shipped you can only go to Delivered or Returned\"; a traffic light cycles through its colours in a fixed order. Making states explicit removes tangles of boolean flags like isPaid && !isCancelled. State machines drive workflows, UI screens, protocols, character AI and network connection logic.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "technical-debt",
+      "term": "Technical debt",
+      "category": "software-design",
+      "aliases": [
+        "tech debt"
+      ],
+      "short": "Shortcuts taken now that make future changes slower and riskier.",
+      "definition": "Like financial debt, a quick hack buys speed today but charges interest: every later change around it takes longer. Some debt is a sensible trade, such as before a deadline, as long as it is known and paid back. Untracked debt is what makes a codebase feel impossible to change.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "graceful-degradation",
+      "term": "Graceful degradation",
+      "category": "software-design",
+      "short": "When something fails or is missing, keep working with less.",
+      "definition": "Designing so that the loss of a feature, a service or a capability reduces quality instead of breaking everything. An app that cannot reach the server still shows cached data; a site on an old browser loses its animations but still works; a slow device drops visual effects rather than crashing. The opposite is a single failure taking the whole experience down.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "progressive-enhancement",
+      "term": "Progressive enhancement",
+      "category": "software-design",
+      "short": "Start with a basic version that works everywhere, then add extras where supported.",
+      "definition": "A web design strategy that builds from the bottom up: plain HTML that works in any browser, then CSS, then JavaScript on top for those who have it. It is the mirror of graceful degradation, which starts from the full version and plans for losses. Both aim for something usable in every situation.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "invariant",
+      "term": "Invariant",
+      "category": "correctness-testing",
+      "aliases": [
+        "class invariant",
+        "loop invariant"
+      ],
+      "short": "A condition that must always be true while the program runs.",
+      "definition": "A rule the code promises to keep, such as \"an account balance is never negative\", \"health is between 0 and max\" or \"every order has exactly one customer\". Writing invariants down, and checking them with asserts, catches bugs at the moment they break the rule instead of far later. They are also the backbone of formal proofs.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "idempotency",
+      "term": "Idempotency",
+      "category": "correctness-testing",
+      "aliases": [
+        "idempotent",
+        "idempotence"
+      ],
+      "short": "Doing it twice has the same effect as doing it once.",
+      "definition": "An operation is idempotent if repeating it changes nothing after the first time. \"Set volume to 50\" is idempotent; \"raise volume by 10\" is not. It matters because networks retry: if a purchase request carries a unique ID, the server can safely ignore a duplicate instead of charging twice.",
+      "added": "2026-12-05",
+      "doodle": "idempotency.svg"
+    },
+    {
+      "id": "determinism",
+      "term": "Determinism",
+      "category": "correctness-testing",
+      "aliases": [
+        "deterministic simulation"
+      ],
+      "short": "Same inputs, same outputs, every time.",
+      "definition": "A deterministic program given the same starting state and inputs always produces exactly the same result. It makes tests reliable, bugs reproducible and builds identical, and it is what makes replays, lockstep multiplayer and rollback netcode possible. Hidden sources of difference include random seeds, timing, thread scheduling, the iteration order of hash maps, the current date and floating-point maths.",
+      "added": "2026-12-05",
+      "doodle": "determinism.svg"
+    },
+    {
+      "id": "floating-point-determinism",
+      "term": "Floating-point determinism",
+      "category": "correctness-testing",
+      "aliases": [
+        "cross-platform determinism",
+        "float determinism"
+      ],
+      "short": "Getting bit-identical decimal results on different machines and builds.",
+      "definition": "Floating-point maths is deterministic on one machine, but different compilers, CPU instructions (fused multiply-add, SIMD), optimisation flags or library functions can change the last bits of a result. In a distributed computation that must agree, a replicated simulation or a lockstep multiplayer game, those tiny differences grow until two machines see different results. Teams pin compiler settings, avoid some functions, or use fixed-point or integer maths instead.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "vacuously-true",
+      "term": "Vacuously true",
+      "category": "correctness-testing",
+      "aliases": [
+        "vacuous truth"
+      ],
+      "short": "A statement about all members of an empty set is automatically true.",
+      "definition": "\"All dragons in this room are purple\" is true if there are no dragons. In code, a check like \"every test passed\" or \"every item is valid\" returns true on an empty list, which may or may not be what you meant. It is a common source of tests and validations that pass because they checked nothing.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fuzzing",
+      "term": "Fuzzing",
+      "category": "correctness-testing",
+      "aliases": [
+        "fuzz testing",
+        "fuzzer"
+      ],
+      "short": "Throw huge amounts of random or malformed input at a program to find failures.",
+      "definition": "A fuzzer generates inputs automatically, often mutating valid examples, and watches for crashes, hangs or failed checks. Modern fuzzers track which code each input reaches and focus on new paths. It is very effective at finding bugs in parsers, file loaders, network protocols and anything else that reads data from outside.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "property-based-testing",
+      "term": "Property-based testing",
+      "category": "correctness-testing",
+      "aliases": [
+        "property testing",
+        "QuickCheck",
+        "generative testing"
+      ],
+      "short": "Testing rules that must hold for any input, using many generated cases.",
+      "definition": "Instead of writing individual examples, you state a property, such as \"saving then loading returns the same state\", and the framework tries hundreds of random inputs. When it finds a failure it shrinks the input to the smallest case that still breaks. It finds edge cases people would not think to write.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "regression-gate",
+      "term": "Regression gate",
+      "category": "correctness-testing",
+      "aliases": [
+        "quality gate",
+        "CI gate",
+        "regression test"
+      ],
+      "short": "An automated check that blocks changes which make things worse.",
+      "definition": "A step in the build or merge process that fails when a metric gets worse than a set threshold: tests that used to pass, response time over budget, memory over a limit, load time up by 10%. Because it runs on every change, regressions are caught when they are introduced, not weeks later.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "race-condition",
+      "term": "Race condition",
+      "category": "concurrency",
+      "aliases": [
+        "data race",
+        "race"
+      ],
+      "short": "The result depends on which of two things happens first.",
+      "definition": "Two threads read a counter that says 5, both add one and both write 6: one increment is lost. The bug appears only with unlucky timing, so it can hide for months and vanish under a debugger. Locks, atomic operations or avoiding shared mutable data prevent it.",
+      "doodle": "race-condition.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "deadlock",
+      "term": "Deadlock",
+      "category": "concurrency",
+      "aliases": [
+        "deadlock freedom",
+        "deadly embrace"
+      ],
+      "short": "Two or more parts each waiting for the other, so nothing ever moves.",
+      "definition": "Thread A holds lock 1 and waits for lock 2; thread B holds lock 2 and waits for lock 1. Neither can continue, forever. Deadlock freedom means proving this cannot happen, usually by always taking locks in the same global order or by never holding one lock while waiting for another.",
+      "doodle": "deadlock.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "livelock",
+      "term": "Livelock",
+      "category": "concurrency",
+      "short": "Parts keep reacting to each other but nobody makes progress.",
+      "definition": "Unlike deadlock, everyone is busy, just uselessly. Think of two people in a corridor who both step aside the same way, again and again. In software it often comes from retry logic where all parties back off and retry in sync; adding randomness to the retry delay usually fixes it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "starvation",
+      "term": "Starvation",
+      "category": "concurrency",
+      "aliases": [
+        "resource starvation"
+      ],
+      "short": "One task never gets its turn because others always win.",
+      "definition": "The system as a whole makes progress, but a particular thread, request or user keeps losing out. A scheduler that always picks the highest-priority job can starve low-priority ones forever. Fair queues and ageing (raising priority the longer something waits) prevent it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "liveness",
+      "term": "Liveness",
+      "category": "concurrency",
+      "aliases": [
+        "liveness property",
+        "progress guarantee"
+      ],
+      "short": "A guarantee that something good eventually happens.",
+      "definition": "In formal reasoning about systems, a liveness property says the system keeps making progress: every request eventually gets an answer, every client eventually gets a turn. It is the partner of a safety property, which says something bad never happens. A system that does nothing at all is perfectly safe but not live.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "atomicity",
+      "term": "Atomicity",
+      "category": "concurrency",
+      "aliases": [
+        "atomic operation",
+        "all or nothing"
+      ],
+      "short": "An operation happens completely or not at all, never halfway.",
+      "definition": "If a transfer moves 50 euros from account A to account B, atomicity guarantees there is no moment, even after a crash, where the money has left A but not reached B. Databases provide it with transactions; CPUs provide small atomic instructions for shared memory. It is the A in ACID.",
+      "added": "2026-12-05",
+      "doodle": "atomicity.svg"
+    },
+    {
+      "id": "authoritative-server",
+      "term": "Authoritative server",
+      "category": "distributed-state",
+      "aliases": [
+        "server authority",
+        "dedicated server"
+      ],
+      "short": "One side has the final word on what is true; the others only make requests.",
+      "definition": "Clients send what the user wants to do, and the server decides the true state. A shopping page cannot declare \"the price is 1 euro\", and a client cannot declare \"I have 999 health\" in an online game. In general: never trust values that the client computes about itself. It is the basis of every secure web application and of cheat resistance in competitive games, at the cost of running the server.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "Eventual consistency",
+      "category": "distributed-state",
+      "short": "Copies may disagree for a while but will agree once updates stop.",
+      "definition": "A guarantee used by many distributed systems: after a write, some replicas may still show old data, but if no new writes arrive they all converge. A friend count that is off by one for a few seconds is fine; a bank balance usually is not. It trades immediate correctness for availability and speed.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "linearizability",
+      "term": "Linearizability",
+      "category": "distributed-state",
+      "aliases": [
+        "atomic consistency",
+        "strong consistency"
+      ],
+      "short": "Every operation appears to happen instantly, at one point, in real-time order.",
+      "definition": "The strongest common guarantee for shared data. Even though operations take time and run on several machines, the result looks as if each one happened at a single instant between its start and end, and once a write is seen, everyone sees it. It makes reasoning easy but is expensive in distributed systems.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "serializability",
+      "term": "Serializability",
+      "category": "distributed-state",
+      "short": "Running transactions together gives the same result as running them one by one.",
+      "definition": "A database guarantee: concurrent transactions may overlap in time, but the outcome equals some order in which they ran one after another. It prevents anomalies like two people booking the last seat. Unlike linearizability it is about groups of operations and does not promise real-time order.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "clock-synchronization",
+      "term": "Clock synchronization",
+      "category": "distributed-state",
+      "aliases": [
+        "clock sync",
+        "time sync",
+        "NTP"
+      ],
+      "short": "Getting separate machines to agree on what time it is.",
+      "definition": "Each machine's clock is slightly different and drifts. Systems estimate the offset between them, usually by timing round trips (NTP does this), so both can talk about \"tick 1200\" or \"10:03:07\" and mean the same moment. Without it, prediction, interpolation, log correlation and expiring tokens all go wrong, which is why some systems use logical clocks instead of wall time.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "tick-rate",
+      "term": "Tick rate",
+      "category": "distributed-state",
+      "aliases": [
+        "server tick",
+        "update rate",
+        "simulation rate"
+      ],
+      "short": "How many times per second the shared state is updated.",
+      "definition": "Any system that advances in discrete steps (a simulation, a stream processor, a polling client, a game server) has a step rate. A server at 64 ticks per second processes inputs and updates its state every 15.6 ms. Higher rates mean fresher updates and more precise results, but cost more CPU and bandwidth, and the step rate is independent of how often each client draws its screen.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "interest-management",
+      "term": "Interest management",
+      "category": "distributed-state",
+      "aliases": [
+        "relevancy",
+        "area of interest",
+        "network culling"
+      ],
+      "short": "Each client only receives updates about the things that matter to it.",
+      "definition": "The server decides what is relevant to each client, by topic, distance, visibility or permissions, and sends only that. A stock ticker sends you only the symbols you follow, a collaborative document only what is on your screen, an online world only what is near you. It saves bandwidth, and it also limits what a cheater or attacker can see.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "byzantine-generals-problem",
+      "term": "Byzantine generals problem",
+      "category": "distributed-state",
+      "aliases": [
+        "Byzantine fault",
+        "Byzantine fault tolerance",
+        "BFT"
+      ],
+      "short": "Agreeing on a plan when some participants may lie.",
+      "definition": "The challenge of getting parts of a distributed system to agree when some of them can fail in arbitrary ways: crashing, sending wrong data, or telling different peers different things. A system that still reaches correct agreement despite such faulty or malicious nodes is called Byzantine fault tolerant. It matters for blockchains, aircraft control systems and peer-to-peer networks, where you can't trust every participant.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bottleneck",
+      "term": "Bottleneck",
+      "category": "measuring-performance",
+      "aliases": [
+        "limiting factor",
+        "choke point"
+      ],
+      "short": "The one slowest part that limits the speed of the whole.",
+      "definition": "Like the neck of a bottle, it is the narrowest point that everything has to pass through. If a database query takes 200 ms and everything else in a request takes 20, speeding up the rest does nothing; only the query matters. The same holds for a factory line limited by one machine or a team waiting on one reviewer. Finding the real bottleneck before optimising is the first rule of performance work.",
+      "doodle": "bottleneck.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "profiling",
+      "term": "Profiling",
+      "category": "measuring-performance",
+      "aliases": [
+        "profiler",
+        "GPU timers",
+        "GPU timestamps",
+        "performance capture"
+      ],
+      "short": "Measuring where time is actually spent instead of guessing.",
+      "definition": "A profiler records how long each function, query or stage takes, often visualised as a flame graph or a timeline. Developers' intuitions about what is slow are often wrong; profiling first saves wasted optimisation. GPU timers do the same for graphics work, placing timestamps around each rendering pass.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "frame-budget",
+      "term": "Frame budget",
+      "category": "measuring-performance",
+      "aliases": [
+        "frame time budget",
+        "ms budget"
+      ],
+      "short": "The time available for one cycle of work, split among its parts.",
+      "definition": "When work repeats on a fixed deadline, each cycle has a fixed amount of time, split among its parts. A screen refreshing at 60 Hz leaves about 16.6 ms per frame, so an animation, a scrolling list or a game must fit everything inside that. A web page that should respond in 200 ms is better managed the same way: a budget per component, held to it, rather than a vague goal. Thinking in milliseconds is clearer than thinking in rates.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hitch",
+      "term": "Hitch",
+      "category": "measuring-performance",
+      "aliases": [
+        "stutter",
+        "spike",
+        "frame spike",
+        "hiccup"
+      ],
+      "short": "A single moment that takes far longer than the rest.",
+      "definition": "A sudden, visible pause caused by something expensive happening at once: a cold cache, a slow disk read, a garbage-collection pass, an animation stuttering while an image decodes. People notice one 100 ms spike more than a constantly slower average. It is tail latency, and it is hunted with timelines and percentiles rather than averages.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "cpu-bound-vs-gpu-bound",
+      "term": "CPU-bound vs GPU-bound",
+      "category": "measuring-performance",
+      "aliases": [
+        "CPU-bound",
+        "GPU-bound",
+        "CPU bottleneck",
+        "GPU bottleneck"
+      ],
+      "short": "Whether the work is limited by one resource or another.",
+      "definition": "Any system is limited by one resource at a time: compute, memory, disk or network, and the fix is completely different in each case, so identifying which one comes first. In graphics, the CPU and GPU work in parallel and the slower one sets the frame rate: if lowering the resolution does not speed things up, you are probably CPU-bound; if it does, GPU-bound.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bandwidth-bound",
+      "term": "Bandwidth-bound",
+      "category": "measuring-performance",
+      "aliases": [
+        "memory-bound",
+        "fill-rate-bound",
+        "fill rate"
+      ],
+      "short": "Limited by how fast data moves, not by how fast it is computed.",
+      "definition": "A processor may have plenty of maths power but sit idle waiting for memory reads and writes. On a GPU, too many pixels written per frame is a related case, called fill-rate bound. In general: databases waiting on disk, services waiting on the network and programs waiting on RAM are all bandwidth-bound. Moving less data, or smaller data, helps; faster computation does not.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "thermal-throttling",
+      "term": "Thermal throttling",
+      "category": "measuring-performance",
+      "aliases": [
+        "thermal limits",
+        "throttling"
+      ],
+      "short": "A system slowing itself down to protect itself from overheating.",
+      "definition": "Phones, laptops and servers reduce clock speeds when they heat up, so an app that is smooth for the first five minutes may stutter after twenty. In general: any resource with a hidden limit (heat, burst credits on a cloud instance, API quotas) gives good results at first and worse ones under sustained load, so performance should be tested over long sessions, not only short ones.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "culling",
+      "term": "Culling",
+      "category": "optimisation",
+      "aliases": [
+        "frustum culling",
+        "occlusion culling",
+        "distance culling",
+        "small-object culling"
+      ],
+      "short": "Skip work whose result would not be seen or used anyway.",
+      "definition": "The cheapest thing to do is the thing you do not do. In graphics, frustum culling skips what is outside the camera's view, occlusion culling what is hidden behind other objects, distance culling what is too far, and small-object culling what would cover only a few pixels. In general: a list that renders only the rows on screen, or a database that skips partitions that cannot match a query, uses the same idea. Together they often remove most of the work.",
+      "doodle": "culling.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "lod",
+      "term": "LOD",
+      "category": "optimisation",
+      "aliases": [
+        "level of detail",
+        "mesh LOD"
+      ],
+      "short": "Use cheaper versions of something when the difference would not be noticed.",
+      "definition": "Show less detail when it cannot be perceived: a map drops street names when zoomed out, an image is served as a thumbnail, a video stream lowers quality when bandwidth drops, a 3D model far away uses a fraction of its triangles. Poorly tuned versions show up as \"popping\" when the change becomes visible.",
+      "doodle": "lod.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hlod",
+      "term": "HLOD",
+      "category": "optimisation",
+      "aliases": [
+        "hierarchical level of detail",
+        "hierarchical LOD"
+      ],
+      "short": "Merge whole groups of distant things into one simplified stand-in.",
+      "definition": "Normal LOD simplifies each object separately, but a distant city of 2,000 buildings is still 2,000 draws. HLOD replaces the whole cluster with a single combined, simplified mesh and texture when far away. In general: it is the same idea as a map that shows one dot for \"50 restaurants\" when zoomed out, or a dashboard that shows a summary of a thousand rows.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hierarchical-z-buffer",
+      "term": "Hierarchical Z-buffer",
+      "category": "optimisation",
+      "aliases": [
+        "HZB",
+        "Hi-Z",
+        "depth pyramid"
+      ],
+      "short": "A pyramid of coarse summaries used to quickly rule out hidden things.",
+      "definition": "The depth buffer is downsampled into a chain of smaller images, each pixel keeping the farthest depth of the area it covers. To test whether an object is hidden, the GPU checks its bounding box against one coarse pixel instead of thousands of fine ones. In general: a hierarchy of summaries lets you answer \"is anything here?\" cheaply and only look closer when the answer is yes, as in mipmaps, quadtrees and indexes. It is the standard technique for GPU occlusion culling.",
+      "added": "2026-12-05",
+      "doodle": "hierarchical-z-buffer.svg"
+    },
+    {
+      "id": "streaming",
+      "term": "Streaming",
+      "category": "optimisation",
+      "aliases": [
+        "asset streaming",
+        "texture streaming",
+        "level streaming",
+        "world streaming"
+      ],
+      "short": "Load parts of a large thing in the background as they are needed.",
+      "definition": "Instead of loading everything up front, keep only what is near the user in memory and load the rest as they go. In video and maps, the next seconds or the next tiles arrive just in time; in 3D worlds, high-resolution textures load only when you get close. It makes huge seamless experiences possible, but slow storage or network shows up as buffering, blur or pop-in.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "asset-compression",
+      "term": "Asset compression",
+      "category": "optimisation",
+      "aliases": [
+        "texture compression",
+        "mesh compression",
+        "BCn",
+        "ASTC"
+      ],
+      "short": "Store data in compact formats to save memory, space and bandwidth.",
+      "definition": "GPU texture formats like BC7 or ASTC store images at a fraction of their raw size and are decoded by hardware on the fly. Meshes are compressed by quantizing positions, and on disk an extra general-purpose layer speeds up loading. In general: every compression scheme trades computing time (to decode) against bytes saved, as with images, audio, video and web assets, so the choice depends on which is scarcer.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "memory-pool",
+      "term": "Memory pool",
+      "category": "optimisation",
+      "aliases": [
+        "object pool",
+        "allocation-free frames",
+        "arena allocator",
+        "zero-allocation"
+      ],
+      "short": "Reuse pre-allocated memory instead of allocating while running.",
+      "definition": "Allocating and freeing memory is slow and unpredictable, and in managed languages it triggers garbage-collection pauses. Pools grab memory up front and recycle it, the way a server reuses database connections or a particle system reuses the same few hundred particles. Aiming for zero allocations in the hot path removes a whole class of hitches.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "job-system",
+      "term": "Job system",
+      "category": "optimisation",
+      "aliases": [
+        "multithreading",
+        "task system",
+        "work stealing",
+        "fibers"
+      ],
+      "short": "Split work into small tasks that a pool of workers runs in parallel.",
+      "definition": "Instead of one thread per system, work is cut into many small jobs (animate these 64 characters, cull this chunk) that a pool of worker threads picks up, with dependencies defining the order. In general: it is a task queue with a thread pool, the same shape as a web server's worker pool or a build system. It is how modern software uses 8 or more cores without each part managing its own threads.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "data-oriented-design",
+      "term": "Data-oriented design",
+      "category": "optimisation",
+      "aliases": [
+        "DOD",
+        "cache locality",
+        "cache-friendly code",
+        "structure of arrays",
+        "SoA"
+      ],
+      "short": "Organise data around how it is processed, so the CPU cache stays full.",
+      "definition": "Reading from main memory is roughly a hundred times slower than reading from the CPU cache. Data-oriented design lays data out so that what is processed together sits together, for example all positions in one array rather than scattered inside objects. In general: how data is laid out in memory can matter more than the algorithm itself, and loops over such arrays can be many times faster than over a tree of objects.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "gpu-driven-rendering",
+      "term": "GPU-driven rendering",
+      "category": "optimisation",
+      "aliases": [
+        "GPU-driven pipeline"
+      ],
+      "short": "Let the component that holds the data decide what to do with it.",
+      "definition": "Traditionally the CPU decides which objects to draw and tells the GPU one by one. In a GPU-driven renderer the scene data lives on the GPU, which does the culling and builds its own draw list, removing the CPU bottleneck for huge scenes; Unreal's Nanite works this way. In general: it is the same principle as pushing a computation to where the data already is, instead of shuttling data back and forth to a coordinator.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "shader-precompilation",
+      "term": "Shader precompilation",
+      "category": "optimisation",
+      "aliases": [
+        "pipeline cache",
+        "PSO cache",
+        "shader cache",
+        "PSO precompilation"
+      ],
+      "short": "Do expensive preparation ahead of time so it does not hit the user later.",
+      "definition": "Modern graphics APIs need each combination of shader and render state compiled into a pipeline before use. If that happens the first time an effect appears, the app hitches. Precompiling during loading, and caching the results on disk, removes those hitches. In general: it is cache warming and ahead-of-time compilation, the same idea as warming up a service before sending it traffic.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "shader-permutations",
+      "term": "Shader permutations",
+      "category": "optimisation",
+      "aliases": [
+        "shader variants",
+        "uber shader",
+        "permutation explosion"
+      ],
+      "short": "The many compiled variants one piece of code needs for different feature combinations.",
+      "definition": "A material shader with ten on/off features (fog, skinning, normal map and so on) can produce over a thousand compiled variants. Each costs compile time, memory and possibly a hitch. In general: any set of independent options multiplies the number of variants, as with build flags, browser/OS combinations or test matrices. Teams fight the \"permutation explosion\" by limiting features, using branches inside one \"uber shader\", or building only the variants actually used.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "pbr",
+      "term": "PBR",
+      "category": "simulation-rendering",
+      "aliases": [
+        "physically based rendering",
+        "physically based shading",
+        "PBS"
+      ],
+      "short": "Describe materials by real physical properties, not by per-scene hacks.",
+      "definition": "Materials are described with properties such as base colour, roughness and metalness, and the renderer uses equations based on real optics to light them. Because the rules are consistent, the same material looks right in a dark cave and in bright sunlight. In general: modelling with real measurable quantities, instead of hand-tuning each case, makes results predictable and reusable. It replaced the older approach of tuning shiny highlights per scene.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "linear-colour-space",
+      "term": "Linear colour space",
+      "category": "simulation-rendering",
+      "aliases": [
+        "linear color space",
+        "linear workflow",
+        "gamma correction",
+        "sRGB"
+      ],
+      "short": "Do the maths on true quantities, not on values encoded for storage.",
+      "definition": "Image files and screens store colours with a gamma curve (sRGB) that spends more precision on dark tones. Adding or averaging those encoded values gives wrong results, like overly dark blends and harsh falloff. A linear workflow converts to linear light for the maths and back to sRGB only for display. In general: convert to a representation where arithmetic is meaningful before computing, the way you convert time zones to UTC before comparing times.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hdr-rendering",
+      "term": "HDR rendering",
+      "category": "simulation-rendering",
+      "aliases": [
+        "high dynamic range rendering",
+        "tone mapping",
+        "HDR"
+      ],
+      "short": "Keep a huge range internally, then compress it for the output at the end.",
+      "definition": "Real scenes span enormous brightness differences: the sun is millions of times brighter than a shadow. HDR rendering keeps those real values in high-precision buffers, then a tone-mapping step compresses them into what the display can show, much as a camera exposes a photo. In general: work with more range than the final medium offers and compress last, as audio engineers do when mastering. It enables believable bloom, eye adaptation and HDR displays.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "procedural-animation",
+      "term": "Procedural animation",
+      "category": "simulation-rendering",
+      "short": "Motion or content generated by code and rules instead of made by hand.",
+      "definition": "Output computed on the fly from rules, physics or maths instead of made by hand, so it adapts to any situation a fixed clip cannot: a robot leg finding footing on rough ground, a tail swaying on springs, a generated landscape or piece of music. It is often layered on top of hand-authored material.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ragdoll",
+      "term": "Ragdoll",
+      "category": "simulation-rendering",
+      "aliases": [
+        "active ragdoll",
+        "physics-based animation"
+      ],
+      "short": "A character whose body is handed over to physics, like a floppy doll.",
+      "definition": "The skeleton becomes a set of physical bodies joined by limits, so the character falls and tumbles realistically, typically on death. An active ragdoll adds motors that try to follow an animation while still reacting to physics, so the character can stumble, brace and recover instead of just collapsing.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "slope-handling",
+      "term": "Slope handling",
+      "category": "simulation-rendering",
+      "short": "Rules for how characters walk up, down and slide on inclined ground.",
+      "definition": "Decides what happens on slopes: the maximum angle you can walk up, whether speed changes uphill and downhill, whether you slide on steep ground, and how to stay glued to the floor when running down so the character does not bounce off. Small mistakes here are very visible, like a character briefly flying off every downhill.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "unreliable-narrator",
+      "term": "Unreliable narrator",
+      "category": "narrator-voice",
+      "aliases": [
+        "fallible narrator"
+      ],
+      "short": "The person telling the story can't be fully trusted.",
+      "definition": "A narrator whose account the reader learns to doubt, because they lie, misunderstand, forget or flatter themselves. The story is read twice at once: what the narrator says, and what the reader works out is really happening in the gaps. Wayne Booth named it in The Rhetoric of Fiction (1961).",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "focalization",
+      "term": "Focalization",
+      "category": "narrator-voice",
+      "aliases": [
+        "point of view",
+        "focalizer"
+      ],
+      "short": "Whose eyes the story sees through, which isn't always who tells it.",
+      "definition": "Gérard Genette's split of \"point of view\" into two questions: who speaks (the narrator) and who sees (the focalizer). An older narrator can tell a story through what their child self noticed; a story can also switch focalizers chapter by chapter, or refuse to enter anyone's head at all.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "stream-of-consciousness",
+      "term": "Stream of consciousness",
+      "category": "narrator-voice",
+      "aliases": [
+        "interior monologue"
+      ],
+      "short": "Thought written as it comes: unordered, associative, unfinished.",
+      "definition": "A way of rendering a mind from the inside, with memories, sensations and half-sentences tumbling over each other and little or no narrator tidying them up. The phrase comes from the psychologist William James; the modernists turned it into a technique.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "polyphony",
+      "term": "Polyphony",
+      "category": "narrator-voice",
+      "aliases": [
+        "polyphonic novel"
+      ],
+      "short": "Many independent voices, none of them overruled by the author's.",
+      "definition": "Mikhail Bakhtin's term for novels where characters hold their own worldviews at full strength and the author doesn't settle the argument for them. The book becomes a conversation between equals rather than a lecture with illustrations.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "paralipsis",
+      "term": "Paralipsis",
+      "category": "narrator-voice",
+      "aliases": [
+        "narrative withholding"
+      ],
+      "short": "The narrator leaves out something they obviously know.",
+      "definition": "In Genette's narratology, an omission that breaks the story's own rules: we're inside a character's head, yet the one thing they are thinking about is never mentioned. It's the engine of many twist endings, and fair or unfair depending on how well it is hidden.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "in-medias-res",
+      "term": "In medias res",
+      "category": "time-structure",
+      "aliases": [
+        "into the middle of things"
+      ],
+      "short": "The story starts in the middle of the action.",
+      "definition": "Opening at a moment that's already under way and filling in how we got there later. Horace praised Homer for it. It trades orientation for momentum: the reader is confused for a while, on purpose, and reads on to find out.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "frame-story",
+      "term": "Frame story",
+      "category": "time-structure",
+      "aliases": [
+        "frame narrative",
+        "story within a story"
+      ],
+      "short": "An outer story whose characters tell the inner stories.",
+      "definition": "A narrative that exists to contain other narratives: travellers swapping tales, a prisoner talking for her life. The frame gives the inner stories a reason to be told and lets each one comment on the others.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "mise-en-abyme",
+      "term": "Mise en abyme",
+      "category": "time-structure",
+      "aliases": [
+        "play within a play"
+      ],
+      "short": "A smaller copy of the work, placed inside the work.",
+      "definition": "A story, picture or play inside the work that mirrors the work itself, like a shield painted with a smaller shield. André Gide borrowed the term from heraldry. It makes a text reflect on what it is doing, sometimes to vertiginous effect.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "kishotenketsu",
+      "term": "Kishōtenketsu",
+      "category": "time-structure",
+      "aliases": [
+        "four-act structure"
+      ],
+      "short": "A four-part structure built on a twist, not on conflict.",
+      "definition": "The classic structure of Chinese, Korean and Japanese narrative: introduction, development, twist, reconciliation. The third part brings in something unexpected and the fourth shows how it fits with the rest. Conflict can appear, but it isn't what drives the story.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "chekhovs-gun",
+      "term": "Chekhov's gun",
+      "category": "time-structure",
+      "aliases": [
+        "setup and payoff"
+      ],
+      "short": "If a story shows a gun, it should go off.",
+      "definition": "Chekhov's advice that every element in a story should earn its place: don't promise what you won't deliver. It's about relevance rather than foreshadowing; the payoff can be quiet, and plenty of writers break the rule on purpose.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "red-herring",
+      "term": "Red herring",
+      "category": "time-structure",
+      "aliases": [
+        "false clue"
+      ],
+      "short": "A clue planted to send the reader the wrong way.",
+      "definition": "A detail, suspect or theory that looks important and turns out not to be. Good red herrings are fair: on a second reading they still make sense, and the real answer was visible all along.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "chronotope",
+      "term": "Chronotope",
+      "category": "time-structure",
+      "aliases": [
+        "time-space"
+      ],
+      "short": "The way a genre fuses its time and its place.",
+      "definition": "Bakhtin's word for how time and space come bundled together in a story: the road where chance meetings happen, the castle thick with the past, the provincial town where days repeat. Each genre has its own, and changing it changes what can happen.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "zeugma",
+      "term": "Zeugma",
+      "category": "figures-of-speech",
+      "aliases": [
+        "syllepsis"
+      ],
+      "short": "One word doing two jobs, often in two different senses.",
+      "definition": "A single verb or adjective governs two words that need it in different ways, so the sentence trips and the reader smiles. Mostly comic, sometimes sharp, it yokes the trivial and the serious together.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bathos",
+      "term": "Bathos",
+      "category": "figures-of-speech",
+      "aliases": [
+        "anticlimax"
+      ],
+      "short": "A sudden drop from the lofty to the ridiculous.",
+      "definition": "Building something grand and then deflating it with the trivial. Done by accident it's a failure of tone; done on purpose, it's one of the oldest comic tricks and a way to puncture pomposity.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "pathetic-fallacy",
+      "term": "Pathetic fallacy",
+      "category": "figures-of-speech",
+      "aliases": [
+        "weather as mood"
+      ],
+      "short": "Nature seems to share the characters' feelings.",
+      "definition": "Giving the weather, landscape or objects human emotions: the storm at the tragic moment, the sun at the wedding. John Ruskin coined the term in 1856 as a criticism; writers use it constantly anyway.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "defamiliarization",
+      "term": "Defamiliarization",
+      "category": "theory-effect",
+      "aliases": [
+        "ostranenie",
+        "estrangement"
+      ],
+      "short": "Making the familiar strange so it's seen again.",
+      "definition": "Viktor Shklovsky's idea (\"Art as Device\", 1917) that habit makes us stop perceiving things, and art's job is to make them perceptible again: describe something as if seen for the first time, slow it down, name it oddly.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "iceberg-theory",
+      "term": "Iceberg theory",
+      "category": "theory-effect",
+      "aliases": [
+        "theory of omission"
+      ],
+      "short": "Leave most of it out; the reader feels what's underwater.",
+      "definition": "Hemingway's principle that a writer who knows their subject can omit most of it, and the omission will still be felt. Plain sentences, little explanation, and the weight carried by what isn't said.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "metafiction",
+      "term": "Metafiction",
+      "category": "theory-effect",
+      "aliases": [
+        "self-aware fiction"
+      ],
+      "short": "Fiction that knows it's fiction, and says so.",
+      "definition": "Writing that draws attention to its own making: narrators who address the reader about the book, authors who appear as characters, stories about the act of writing stories. It asks the reader to think about how fiction works while still being moved by it.",
+      "added": "2026-12-05"
+    }
+  ]
+}

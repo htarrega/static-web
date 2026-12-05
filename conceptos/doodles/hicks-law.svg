@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A stick figure decides quickly between two doors, while another figure stares puzzled at a row of eight doors.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<path d="M10 140 H230"/>
+<rect x="20" y="70" width="18" height="40" rx="2"/><rect x="44" y="70" width="18" height="40" rx="2"/>
+<text x="20" y="62" stroke="none" fill="currentColor" font-family="monospace" font-size="11">2: quick</text>
+<g stroke-width="2">
+<rect x="96" y="70" width="14" height="40" rx="2"/><rect x="113" y="70" width="14" height="40" rx="2"/><rect x="130" y="70" width="14" height="40" rx="2"/><rect x="147" y="70" width="14" height="40" rx="2"/>
+<rect x="164" y="70" width="14" height="40" rx="2"/><rect x="181" y="70" width="14" height="40" rx="2"/><rect x="198" y="70" width="14" height="40" rx="2"/><rect x="215" y="70" width="14" height="40" rx="2"/>
+</g>
+<text x="120" y="62" stroke="none" fill="currentColor" font-family="monospace" font-size="11">8: slower</text>
+<circle cx="41" cy="118" r="5"/><path d="M41 123 V134 M41 134 l-4 6 M41 134 l4 6"/>
+<circle cx="162" cy="118" r="5"/><path d="M162 123 V134 M162 134 l-4 6 M162 134 l4 6"/>
+<text x="172" y="24" stroke="none" fill="currentColor" font-family="monospace" font-size="11" font-size="22">?</text><text x="150" y="40" stroke="none" fill="currentColor" font-family="monospace" font-size="11" font-size="16">?</text><text x="190" y="44" stroke="none" fill="currentColor" font-family="monospace" font-size="11" font-size="14">?</text>
+</svg>
