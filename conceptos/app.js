@@ -1,28 +1,41 @@
-/* Conceptos: everything is rendered from concepts.json.
-   To add or change a concept, edit concepts.json (or use `node concepts.mjs add`),
-   never this file. */
+/* Conceptos: a small hash router. Pages are <template>s in index.html (static
+   copy) filled with data from concepts.json (lists). To add or change a
+   concept, edit concepts.json (or use `node concepts.mjs add`), never this file.
+
+   Routes:
+     #/                  home
+     #/categories        every category with its concepts
+     #/category/<id>     one category
+     #/c/<id>            one concept
+     #/az?q=…&cat=…      alphabetical index with search and filter
+     #/suggest?term=…    suggestion form
+*/
 (function () {
   'use strict';
   var API = window.CONCEPTOS_API || './api'; // POST {API}/propose, handled by server.mjs locally
-  var $ = function (s) { return document.querySelector(s); };
-  var data, byId = {}, cats = {}, order = [], activeCat = 'all', current = null;
+  var view = document.getElementById('view');
+  var data, byId = {}, cats = {}, order = [];
 
   // ---------- helpers ----------
-  function norm(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(); }
+  function $(s, root) { return (root || document).querySelector(s); }
+  function slot(root, name) { return root.querySelector('[data-slot="' + name + '"]'); }
+  function tpl(id) { return document.getElementById('t-' + id).content.cloneNode(true); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(href, cls, text) { var a = el('a', cls, text); a.href = href; return a; }
+  function norm(s) { return (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
   function toast(msg, err) {
     var t = $('#toast'); t.textContent = msg; t.className = 'toast on' + (err ? ' err' : '');
     clearTimeout(toast.t); toast.t = setTimeout(function () { t.className = 'toast'; }, 3200);
   }
-  // Wrap the matched part of `text` in <mark>, comparing accent-insensitively.
-  function highlight(node, text, q) {
+  function highlight(node, text, q) { // wrap the accent-insensitive match in <mark>
     var i = q ? norm(text).indexOf(q) : -1;
     if (i < 0) { node.textContent = text; return node; }
     node.append(text.slice(0, i), el('mark', null, text.slice(i, i + q.length)), text.slice(i + q.length));
     return node;
   }
+  function inCat(id) { return order.filter(function (x) { return byId[x].category === id; }); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
 
-  // ---------- search ----------
   function score(c, q) {
     if (!q) return 1;
     var t = norm(c.term);
@@ -33,156 +46,227 @@
     if (norm(c.definition).indexOf(q) >= 0) return 20;
     return 0;
   }
+  function search(q) {
+    q = norm(q);
+    return data.concepts.map(function (c) { return { c: c, s: score(c, q) }; })
+      .filter(function (x) { return x.s > 0; })
+      .sort(function (a, b) { return b.s - a.s || a.c.term.localeCompare(b.c.term, 'en'); })
+      .map(function (x) { return x.c; });
+  }
 
-  function render() {
-    var q = norm($('#q').value), list = $('#list'), shown = 0;
-    list.textContent = '';
-    data.categories.forEach(function (cat) {
-      if (activeCat !== 'all' && activeCat !== cat.id) return;
-      var items = data.concepts
-        .filter(function (c) { return c.category === cat.id; })
-        .map(function (c) { return { c: c, s: score(c, q) }; })
-        .filter(function (x) { return x.s > 0; })
-        .sort(function (a, b) { return b.s - a.s || a.c.term.localeCompare(b.c.term, 'en'); });
-      if (!items.length) return;
-      shown += items.length;
-      var sec = el('section', 'cat'), head = el('div', 'cat-head'), grid = el('div', 'grid');
-      head.append(el('span', 'sw c-' + cat.slot), el('h2', null, cat.name), el('small', null, cat.blurb));
-      items.forEach(function (x) {
-        var c = x.c, a = el('a', 'tile press');
-        a.href = '#c/' + c.id;
-        a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q), el('span', 's', c.short));
-        if (c.doodle) a.append(el('span', 'pic', '✎ with drawing'));
-        grid.append(a);
-      });
-      sec.append(head, grid); list.append(sec);
+  function tile(c, q) {
+    var cat = cats[c.category], a = link('#/c/' + c.id, 'tile press');
+    a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q), el('span', 's', c.short));
+    if (c.doodle) a.append(el('span', 'pic', '✎ with drawing'));
+    return a;
+  }
+
+  function mount(frag, title, nav) {
+    view.replaceChildren(frag);
+    document.title = title ? title + ' · Conceptos' : 'Conceptos';
+    document.querySelectorAll('[data-nav]').forEach(function (a) {
+      if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    var empty = $('#empty');
-    empty.hidden = shown > 0;
-    $('#today').hidden = !!q || activeCat !== 'all';
-    if (!shown) {
-      var raw = $('#q').value.trim();
-      empty.textContent = '';
-      empty.append('We don\'t have "' + raw + '" yet. ');
-      var b = el('a', null, 'Want to suggest it?'); b.href = '#propose';
-      b.onclick = function () { $('#p-term').value = raw; setTimeout(function () { $('#p-def').focus(); }, 300); };
-      empty.append(b);
-    }
+    window.scrollTo(0, 0);
+    if (mount.done) view.focus({ preventScroll: true }); // move focus on navigation, not on first load
+    mount.done = true;
   }
 
-  // ---------- concept card ----------
-  function open(id) {
-    var c = byId[id]; if (!c) return;
-    var cat = cats[c.category], dlg = $('#card');
-    current = c;
-    $('#c-cat').textContent = cat.name; $('#c-cat').className = 'badge c-' + cat.slot;
-    $('#c-term').textContent = c.term;
-    $('#c-aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
-    $('#c-def').textContent = c.definition;
-    showDoodle(c);
-    $('#c-ask-box').hidden = !c.ask;
-    $('#c-ask').textContent = c.ask ? '“' + c.ask + '”' : '';
-    $('#c-copy').textContent = 'Copy';
-    document.title = c.term + ' · Conceptos';
-    if (!dlg.open) dlg.showModal();
-    dlg.scrollTop = 0;
+  // ---------- pages ----------
+  function home() {
+    var f = tpl('home');
+    slot(f, 'count').textContent = '[glossary] · [' + plural(order.length, 'concept') + '] · [' + plural(data.categories.length, 'category', 'categories') + ']';
+
+    // search with live matches; Enter goes to the A–Z page
+    var form = slot(f, 'search'), input = form.q, list = slot(f, 'matches');
+    input.addEventListener('input', function () {
+      var q = input.value.trim(); list.textContent = '';
+      var hits = q ? search(q).slice(0, 6) : [];
+      list.hidden = !q;
+      hits.forEach(function (c) {
+        var li = el('li'), a = link('#/c/' + c.id);
+        a.append(highlight(el('b'), c.term, norm(q)), el('span', 'badge c-' + cats[c.category].slot, cats[c.category].name));
+        li.append(a); list.append(li);
+      });
+      if (q && !hits.length) {
+        var li = el('li', 'none'); li.append('Nothing yet. ', link('#/suggest?term=' + encodeURIComponent(q), null, 'Suggest “' + q + '”'));
+        list.append(li);
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      location.hash = '/az' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+
+    // concept of the day: same for everyone on a given day, cycling through all of them
+    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    var c = byId[order[day % order.length]], t = slot(f, 'today');
+    $('.today-in', t).href = '#/c/' + c.id;
+    $('.today-term', t).textContent = c.term;
+    $('.today-short', t).textContent = c.short;
+
+    var box = slot(f, 'cats');
+    data.categories.forEach(function (cat) {
+      var ids = inCat(cat.id), a = link('#/category/' + cat.id, 'cat-card press');
+      var head = el('span', 'cat-top c-' + cat.slot);
+      head.append(el('b', null, cat.name), el('small', null, plural(ids.length, 'concept')));
+      var body = el('span', 'cat-body');
+      body.append(el('span', 'blurb', cat.blurb), el('span', 'names', ids.map(function (id) { return byId[id].term; }).join(' · ')));
+      a.append(head, body); box.append(a);
+    });
+    mount(f, '', 'home');
   }
-  // Doodles are inlined (not <img>) so their strokes and fills follow the theme's CSS variables.
+
+  function categories() {
+    var f = tpl('categories'), box = slot(f, 'sections');
+    data.categories.forEach(function (cat) {
+      var sec = el('section', 'cat'), head = el('div', 'cat-head'), grid = el('div', 'grid');
+      var h = el('h2'); h.append(link('#/category/' + cat.id, null, cat.name));
+      head.append(el('span', 'sw c-' + cat.slot), h, el('small', null, cat.blurb));
+      inCat(cat.id).forEach(function (id) { grid.append(tile(byId[id])); });
+      sec.append(head, grid); box.append(sec);
+    });
+    mount(f, 'Categories', 'categories');
+  }
+
+  function category(id) {
+    var cat = cats[id]; if (!cat) return notFound();
+    var f = tpl('category');
+    slot(f, 'name').textContent = cat.name;
+    slot(f, 'title').textContent = cat.name;
+    slot(f, 'blurb').textContent = cat.blurb + ' · ' + plural(inCat(id).length, 'concept');
+    $('.band', f).classList.add('c-' + cat.slot);
+    var grid = slot(f, 'grid');
+    inCat(id).forEach(function (cid) { grid.append(tile(byId[cid])); });
+    mount(f, cat.name, 'categories');
+  }
+
+  function concept(id) {
+    var c = byId[id]; if (!c) return notFound();
+    var cat = cats[c.category], f = tpl('concept'), sib = inCat(cat.id), i = sib.indexOf(id);
+    var catLink = slot(f, 'cat-link'); catLink.href = '#/category/' + cat.id; catLink.textContent = cat.name;
+    slot(f, 'crumb').textContent = c.term;
+    var badge = slot(f, 'badge'); badge.href = '#/category/' + cat.id; badge.textContent = cat.name; badge.classList.add('c-' + cat.slot);
+    slot(f, 'term').textContent = c.term;
+    slot(f, 'aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
+    slot(f, 'def').textContent = c.definition;
+    // prev/next stay inside the category, wrapping around
+    [['prev', -1], ['next', 1]].forEach(function (p) {
+      var other = byId[sib[(i + p[1] + sib.length) % sib.length]], a = slot(f, p[0]);
+      a.href = '#/c/' + other.id; $('span', a).textContent = other.term;
+    });
+    if (c.doodle) showDoodle(slot(f, 'doodle'), c);
+    mount(f, c.term, 'categories');
+  }
+
+  // Doodles are inlined (not <img>) so their strokes and fills follow the CSS variables.
   var svgCache = {};
-  function showDoodle(c) {
-    var fig = $('#c-fig');
-    fig.hidden = !c.doodle; fig.textContent = '';
-    if (!c.doodle) return;
+  function showDoodle(fig, c) {
     (svgCache[c.doodle] = svgCache[c.doodle] || fetch('doodles/' + c.doodle).then(function (r) { return r.text(); }))
       .then(function (txt) {
-        if (current !== c) return; // the user moved on meanwhile
+        if (!fig.isConnected) return; // the user moved on meanwhile
         fig.innerHTML = txt; // local, trusted files from doodles/
         var svg = fig.querySelector('svg');
         svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Drawing: ' + c.term);
+        fig.hidden = false;
       });
   }
-  function close() {
-    var dlg = $('#card'); if (dlg.open) dlg.close();
-    current = null; document.title = 'Conceptos';
-    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
-  }
-  function go(id) { if (location.hash === '#c/' + id) open(id); else location.hash = 'c/' + id; }
-  function route() {
-    var m = location.hash.match(/^#c\/(.+)$/);
-    if (m && byId[decodeURIComponent(m[1])]) open(decodeURIComponent(m[1]));
-    else if ($('#card').open) close();
-  }
-  function random() {
-    var pool = order.filter(function (id) { return !current || id !== current.id; });
-    go(pool[Math.floor(Math.random() * pool.length)]);
-  }
-  function step(d) {
-    var i = order.indexOf(current.id);
-    go(order[(i + d + order.length) % order.length]);
+
+  function az(params) {
+    var f = tpl('az'), input = slot(f, 'q'), chips = slot(f, 'chips'), list = slot(f, 'list'), letters = slot(f, 'letters');
+    var state = { q: params.get('q') || '', cat: cats[params.get('cat')] ? params.get('cat') : 'all' };
+    input.value = state.q;
+
+    [{ id: 'all', name: 'All' }].concat(data.categories).forEach(function (c) {
+      var b = el('button', 'chip press', c.name); b.type = 'button'; b.dataset.cat = c.id;
+      b.onclick = function () { state.cat = c.id; draw(); };
+      chips.append(b);
+    });
+
+    function draw() {
+      chips.querySelectorAll('.chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.cat === state.cat); });
+      // keep the URL in step without adding history entries
+      var qs = new URLSearchParams(); if (state.q) qs.set('q', state.q); if (state.cat !== 'all') qs.set('cat', state.cat);
+      history.replaceState(null, '', '#/az' + (qs.toString() ? '?' + qs : ''));
+
+      var q = norm(state.q);
+      var items = data.concepts.filter(function (c) { return (state.cat === 'all' || c.category === state.cat) && score(c, q) > 0; })
+        .sort(function (a, b) { return a.term.localeCompare(b.term, 'en'); });
+      list.textContent = ''; letters.textContent = '';
+      if (!items.length) {
+        var p = el('p', 'empty');
+        p.append('Nothing matches “' + state.q + '”. ', link('#/suggest?term=' + encodeURIComponent(state.q), null, 'Suggest it?'));
+        list.append(p); return;
+      }
+      var groups = {};
+      items.forEach(function (c) { var L = norm(c.term).charAt(0).toUpperCase(); (groups[L] = groups[L] || []).push(c); });
+      Object.keys(groups).sort().forEach(function (L) {
+        var sec = el('section', 'letter'), h = el('h2', 'L', L), ul = el('ul', 'rows');
+        sec.id = 'letter-' + L;
+        groups[L].forEach(function (c) {
+          var cat = cats[c.category], li = el('li'), a = link('#/c/' + c.id, 'row');
+          a.append(highlight(el('b'), c.term, q), el('span', 's', c.short), el('span', 'badge c-' + cat.slot, cat.name));
+          li.append(a); ul.append(li);
+        });
+        sec.append(h, ul); list.append(sec);
+        // letter jump: a button, not href="#…", so it doesn't fight the router
+        var j = el('button', 'jump', L); j.type = 'button';
+        j.onclick = function () { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+        letters.append(j);
+      });
+    }
+    input.addEventListener('input', function () { state.q = input.value; draw(); });
+    draw();
+    mount(f, 'A–Z', 'az');
+    if (state.q) input.focus();
   }
 
-  // ---------- concept of the day ----------
-  // Deterministic: the same concept for everyone on a given day, cycling through all of them.
-  function today() {
-    var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
-    var c = byId[order[day % order.length]];
-    $('#today-term').textContent = c.term;
-    $('#today-short').textContent = c.short;
-    $('#today-link').href = '#c/' + c.id;
-    $('#today').hidden = false;
-  }
-
-  // ---------- forms ----------
-  function setupForms() {
-    var sel = $('#p-cat');
+  function suggest(params) {
+    var f = tpl('suggest'), form = $('#propose-form', f), sel = form.category;
     data.categories.forEach(function (c) { var o = el('option', null, c.name); o.value = c.id; sel.append(o); });
     var o = el('option', null, 'Other / not sure'); o.value = ''; sel.append(o);
-
-    $('#daily-form').onsubmit = function (e) {
+    form.term.value = params.get('term') || '';
+    form.onsubmit = function (e) {
       e.preventDefault();
-      toast('Thanks! This doesn\'t work yet: you\'ll be able to sign up soon.');
-    };
-
-    $('#propose-form').onsubmit = function (e) {
-      e.preventDefault();
-      var f = e.target, term = f.term.value.trim();
-      if (!term) { toast('Please write at least the concept.', true); f.term.focus(); return; }
-      var btn = f.querySelector('button'); btn.disabled = true;
+      var term = form.term.value.trim();
+      if (!term) { toast('Please write at least the concept.', true); form.term.focus(); return; }
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       fetch(API + '/propose', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ term: term, definition: f.definition.value.trim(), category: f.category.value, name: f.name.value.trim(), website: f.website.value })
+        body: JSON.stringify({ term: term, definition: form.definition.value.trim(), category: form.category.value, name: form.name.value.trim(), website: form.website.value })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        f.reset(); toast('Got it! We\'ll review it before publishing.');
+        form.reset(); toast('Got it! We\'ll review it before publishing.');
       }).catch(function () {
         toast('Couldn\'t send it right now. Please try again later.', true);
       }).then(function () { btn.disabled = false; });
     };
+    mount(f, 'Suggest a word', 'suggest');
+    if (form.term.value) form.definition.focus();
   }
 
-  function chips() {
-    var box = $('#chips');
-    [{ id: 'all', name: 'All' }].concat(data.categories).forEach(function (c) {
-      var b = el('button', 'chip press', c.name); b.type = 'button';
-      b.setAttribute('aria-pressed', c.id === activeCat);
-      b.onclick = function () {
-        activeCat = c.id;
-        box.querySelectorAll('.chip').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        render();
-      };
-      box.append(b);
-    });
-  }
+  function notFound() { mount(tpl('404'), 'Not found', ''); }
 
-  // ---------- theme credit (only with ?theme=, to compare palettes side by side) ----------
-  function themeBar() {
-    var t = document.documentElement.dataset.theme; if (!t) return;
-    var cs = getComputedStyle(document.documentElement), bar = el('div', 'themebar'), sws = el('span', 'sws');
-    (cs.getPropertyValue('--swatches') || '').trim().split(/\s+/).filter(Boolean).forEach(function (v) {
-      var i = el('i'); i.style.background = v; i.title = v; sws.append(i);
-    });
-    bar.append(el('span', null, '[theme: ' + (cs.getPropertyValue('--theme-name').trim().replace(/^"|"$/g, '') || t) + ']'), sws);
-    document.querySelector('footer').append(bar);
+  // ---------- router ----------
+  function route() {
+    var h = location.hash.replace(/^#\/?/, ''), qi = h.indexOf('?');
+    var path = (qi < 0 ? h : h.slice(0, qi)).split('/').map(decodeURIComponent);
+    var params = new URLSearchParams(qi < 0 ? '' : h.slice(qi + 1));
+    switch (path[0]) {
+      case '': return home();
+      case 'categories': return categories();
+      case 'category': return category(path[1]);
+      case 'c': return concept(path[1]);
+      case 'az': return az(params);
+      case 'suggest': return suggest(params);
+      default: return notFound();
+    }
+  }
+  function random() {
+    var cur = (location.hash.match(/^#\/c\/(.+)$/) || [])[1];
+    var pool = order.filter(function (id) { return id !== cur; });
+    location.hash = '/c/' + pool[Math.floor(Math.random() * pool.length)];
   }
 
   // ---------- boot ----------
@@ -196,29 +280,21 @@
         .sort(function (a, b) { return a.term.localeCompare(b.term, 'en'); })
         .map(function (c) { return c.id; });
     });
-    $('#eyebrow').textContent = '[glossary] · [' + order.length + ' concepts] · [' + d.categories.length + ' categories]';
-    chips(); setupForms(); today(); render(); route(); themeBar();
-
-    $('#q').addEventListener('input', render);
-    document.querySelectorAll('[data-random]').forEach(function (b) { b.onclick = random; });
-    $('#c-close').onclick = close;
-    $('#c-prev').onclick = function () { step(-1); };
-    $('#c-next').onclick = function () { step(1); };
-    $('#card').addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-    $('#card').addEventListener('click', function (e) { // click on the backdrop, outside the card
-      var r = this.getBoundingClientRect();
-      if (e.target === this && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close();
-    });
-    $('#c-copy').onclick = function () {
-      navigator.clipboard.writeText(current.ask).then(function () { $('#c-copy').textContent = 'Copied!'; });
-    };
     window.addEventListener('hashchange', route);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA' && !$('#card').open) {
-        e.preventDefault(); $('#q').focus();
-      }
+    route();
+
+    // random buttons live both in the header and inside pages
+    document.addEventListener('click', function (e) { if (e.target.closest('[data-random]')) random(); });
+    $('#daily-form').onsubmit = function (e) {
+      e.preventDefault();
+      toast('Thanks! This doesn\'t work yet: you\'ll be able to sign up soon.');
+    };
+    document.addEventListener('keydown', function (e) { // "/" jumps to the page's search box
+      var tag = document.activeElement.tagName;
+      var box = view.querySelector('input[type=search]');
+      if (e.key === '/' && box && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); box.focus(); }
     });
   }).catch(function () {
-    $('#list').textContent = 'Could not load the concepts. If you opened the file directly, start the server: node conceptos/server.mjs';
+    view.textContent = 'Could not load the concepts. If you opened the file directly, start the server: node conceptos/server.mjs';
   });
 })();

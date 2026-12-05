@@ -37,20 +37,18 @@ not work from `file://`. Proposals are only received while `server.mjs` runs.
   "aliases": ["contrapicado"],        // optional; also searched
   "short": "The camera looks up from below.",   // ≤ 90 chars, shown on the tile
   "definition": "Two or three sentences.",
-  "ask": "Example request to an AI using the word.",     // optional, "Ask it like this"
   "doodle": "low-angle-shot.svg",       // optional, in doodles/
   "added": "2026-12-05"
 }
 ```
 
-Each category has a `slot` (1–4): which of the theme's four category colours it uses.
+Each category has a `slot` (1–4): which of the four category colours (`--cat1`…`--cat4`) it uses.
 
 ## Adding a word (you or an agent)
 
     node conceptos/concepts.mjs add --term "Overhead shot" --category camera \
       --short "The camera looks straight down." \
       --definition "A shot taken vertically, from directly above…" \
-      --ask "Illustrate the desk from an overhead shot." \
       --aliases "top shot, bird's-eye view, plano cenital"
 
 Or edit `concepts.json` by hand and run:
@@ -81,21 +79,29 @@ Narrative concepts are explained fine in words. Style:
 - A `<title>` describing the drawing in one sentence (accessibility).
 - Simple, hand-drawn-looking shapes: stick figures, no detail.
 
-## Themes
+## Pages
 
-Colours are semantic tokens in `tokens.css` (default = the workshop palette).
-A theme is one file in `themes/` that redefines them, loaded with `?theme=<name>`:
+One `index.html`, a small hash router in `app.js`. Static copy for each page
+lives in a `<template id="t-…">` in `index.html`; lists come from `concepts.json`.
 
-- http://localhost:8787/?theme=adobe — Hugo's Adobe Color palette
-- http://localhost:8787/?theme=darkroom — dark, safelight-red shadows
-- http://localhost:8787/?theme=cobalt — editorial cobalt + tangerine
+| URL | Page |
+|---|---|
+| `#/` | Home: title, search with live matches, concept of the day, the categories |
+| `#/categories` | Every category with its concepts |
+| `#/category/<id>` | One category |
+| `#/c/<id>` | One concept: definition, doodle, prev/next inside its category |
+| `#/az?q=…&cat=…` | Alphabetical index with search and category filter |
+| `#/suggest?term=…` | Suggestion form |
 
-Every fill role has its own text colour (`--top` / `--on-top`, `--cat1` /
-`--on-cat1`…), so dark palettes work. Keep each pair at WCAG AA (≥ 4.5:1).
-`--theme-name` and `--swatches` feed the small credit strip in the footer.
-Doodles are inlined by `app.js` so their fills (`--d0`…`--d4`) and strokes
-follow the theme; when opened standalone they fall back to the workshop colours.
-To make one theme the default, copy its values into `tokens.css`.
+The daily-email band and the footer are on every page.
+
+## Colours
+
+`tokens.css` holds the palette ("cobalt": cobalt and tangerine with lilac and
+mint, chosen 2026-12-05) as semantic roles: every fill has its own text colour
+(`--top` / `--on-top`, `--cat1` / `--on-cat1`…). Keep each pair at WCAG AA
+(≥ 4.5:1). Doodles are inlined by `app.js`, so their strokes (`--ink`) and fills
+(`--d0`…`--d4`) follow the tokens.
 
 ## Not done yet
 

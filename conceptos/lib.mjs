@@ -25,7 +25,7 @@ export async function validate(data) {
   for (const c of data.categories || []) {
     if (!c.id || !c.name) errs.push(`category without id or name: ${JSON.stringify(c)}`);
     if (catIds.has(c.id)) errs.push(`duplicate category: ${c.id}`);
-    if (!SLOTS.includes(c.slot)) errs.push(`category ${c.id}: slot must be one of ${SLOTS.join(', ')} (the theme's category colour)`);
+    if (!SLOTS.includes(c.slot)) errs.push(`category ${c.id}: slot must be one of ${SLOTS.join(', ')} (--cat1…--cat4 in tokens.css)`);
     catIds.add(c.id);
   }
   for (const c of data.concepts || []) {

@@ -9,14 +9,14 @@ Usage: node conceptos/concepts.mjs <command> [options]
   list                         List categories and concepts
   check                        Validate concepts.json (ids, categories, doodles…)
   add --term T --category C --short S --definition D
-      [--ask A] [--aliases "a, b"] [--doodle file.svg] [--id slug]
+      [--aliases "a, b"] [--doodle file.svg] [--id slug]
                                Add a concept (id is derived from the term if omitted)
   remove <id>                  Remove a concept
   category --id ID --name N --blurb B --slot ${SLOTS.join('|')}
                                Add a category
 
   pending                      Show proposals sent from the site
-  accept <n> --category C --short S [--definition D] [--term T] [--ask A] [--aliases "…"]
+  accept <n> --category C --short S [--definition D] [--term T] [--aliases "…"]
                                Publish proposal n (fill in what is missing) and drop it from the inbox
   reject <n>                   Discard proposal n
 
@@ -38,7 +38,7 @@ function build(o) {
   const c = {
     id: o.id || slug(o.term || ''),
     term: o.term, category: o.category, aliases: aliases(o.aliases),
-    short: o.short, definition: o.definition, ask: o.ask, doodle: o.doodle, added: today(),
+    short: o.short, definition: o.definition, doodle: o.doodle, added: today(),
   };
   for (const k of Object.keys(c)) if (c[k] === undefined || c[k] === true || c[k] === '') delete c[k];
   return c;

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <title>A camera on the ground points up at a figure that looks huge</title>
-  <style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#FFEB3B)}.f2{fill:var(--d2,#FF5252)}.f3{fill:var(--d3,#2196F3)}.f4{fill:var(--d4,#4CAF50)}.s3{stroke:var(--d3,#2196F3)}.s4{stroke:var(--d4,#4CAF50)}</style>
+  <style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
   <!-- ground -->
   <path d="M8 146 Q70 143 120 146 T232 145"/>
   <!-- view lines -->
