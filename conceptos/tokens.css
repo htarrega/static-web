@@ -21,6 +21,7 @@
   --focus:#2B3BFF;
 
   /* Roles */
+  --daily:#2B3BFF;  --on-daily:#FFFFFF; /* daily band */
   --top:#FF5B1F;    --on-top:#12121A;   /* top bar */
   --tag:#2B3BFF;    --on-tag:#FFFFFF;   /* slogan label under the title */
   --today:#C9BEFF;  --on-today:#12121A; /* concept of the day */

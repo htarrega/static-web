@@ -26,6 +26,15 @@
 <!-- Each page is rendered into #view by app.js from concepts.json and the templates below. -->
 <main id="view" tabindex="-1"></main>
 
+<!-- Not built yet: the button measures interest. Each visit to daily.html is a vote in Cloudflare Web Analytics. -->
+<section class="daily" aria-labelledby="daily-h"><div class="in">
+  <div>
+    <h2 id="daily-h">One concept a day in your inbox</h2>
+    <p>Every morning, a new word and what it means, so you can ask your AI for it. Not built yet: if enough people want it, it opens soon.</p>
+  </div>
+  <a class="press btn alt" href="daily.html">I want this</a>
+</div></section>
+
 <footer><div class="in">
   <span>[conceptos]</span>
   <button type="button" class="linkish" data-curated>human-curated by Hugo</button>
@@ -157,6 +166,7 @@
   </div>
 </template>
 
+<script src="beacon.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

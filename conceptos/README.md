@@ -20,6 +20,8 @@ not work from `file://`.
 | `concepts.json` | **All content**: categories and concepts. The only file to touch to change text |
 | `doodles/*.svg` | Optional drawings, one per concept |
 | `index.html`, `styles.css`, `app.js` | The page. Renders whatever is in `concepts.json` |
+| `beacon.js` | Cloudflare Web Analytics loader; the token goes here |
+| `daily.html` | "Noted, thanks" page behind the daily-email interest button |
 | `concepts.mjs` | CLI: add, remove, validate |
 | `server.mjs` | Local preview server (static files only) |
 | `lib.mjs` | Load, validate and save, shared by the two above |
@@ -64,6 +66,16 @@ app with a message to hugots363@gmail.com (`MAIL` in `app.js`), subject
 `Conceptos: <word>`. Read it, and add the word with `concepts.mjs add` if it
 belongs.
 
+## Daily email: measuring interest first
+
+It isn't built. The band's "I want this" button opens `daily.html`, a thank-you
+page, and each visit to it counts as one vote in Cloudflare Web Analytics:
+
+    node conceptos/analytics.mjs pages     # look for /conceptos/daily.html
+
+If enough people click, build it (subscribers, provider, daily send); if not,
+drop the band.
+
 ## Doodles
 
 Only when they really help: visual concepts (shots, composition, typography).
@@ -88,7 +100,7 @@ lives in a `<template id="t-…">` in `index.html`; lists come from `concepts.js
 | `#/az?q=…&cat=…` | Alphabetical index with search and category filter |
 | `#/suggest?term=…` | Suggestion form |
 
-The footer is on every page. It links out to htarrega.me; htarrega.me does not link here.
+The daily-email band and the footer are on every page. It links out to htarrega.me; htarrega.me does not link here.
 
 ## Colours
 
@@ -105,8 +117,8 @@ Off until the site is published. To switch it on:
 
 1. Cloudflare dashboard › Web Analytics › add the site (htarrega.me). Copy the
    **site token** (for the beacon) and the **site tag**.
-2. Paste the token into `CF_BEACON_TOKEN` at the top of `app.js`. The beacon
-   never loads on localhost.
+2. Paste the token into `CF_BEACON_TOKEN` in `beacon.js` (shared by
+   `index.html` and `daily.html`). The beacon never loads on localhost.
 3. Create an API token with *Account › Account Analytics › Read*, and put it in
    `conceptos/.env.analytics` (gitignored):
 

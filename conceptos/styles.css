@@ -133,7 +133,12 @@ textarea{resize:vertical}
 .field.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mailnote{margin:14px 0 0;font-size:.85rem;color:var(--muted)}
 
-/* ---------- Footer (on every page) ---------- */
+/* ---------- Daily band (interest button) + footer, on every page ---------- */
+.daily{background:var(--daily);color:var(--on-daily);border-top:var(--bw) solid var(--ink)}
+.daily .in{max-width:1000px;margin:0 auto;padding:26px 16px;display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:center}
+.daily h2{font-size:1.2rem}
+.daily p{margin:.4em 0 0;font-size:.92rem}
+.daily .btn{display:inline-flex;align-items:center;text-decoration:none;color:var(--on-alt);justify-self:start}
 footer{background:var(--ink);color:var(--paper)}
 footer .in{max-width:1000px;margin:0 auto;padding:16px;display:flex;gap:10px 22px;flex-wrap:wrap;font-family:var(--mono);font-size:.75rem;font-weight:700}
 footer a{color:var(--paper)}
@@ -152,7 +157,7 @@ footer a{color:var(--paper)}
   .brand{flex:1}
   .rnd .w{display:none}
   .finder .btn{flex:1 1 100%}
-  .field.two{grid-template-columns:1fr}
+  .field.two,.daily .in{grid-template-columns:1fr}
   .tile{position:relative;text-decoration:none;display:flex;align-items:center;min-height:76px;background:var(--paper);color:var(--ink);overflow:hidden}
   .pager{grid-template-columns:1fr 1fr}
   .pager .rnd-big{grid-column:1/-1;grid-row:2}
