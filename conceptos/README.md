@@ -3,7 +3,7 @@
 The **Conceptos** site ("You can't ask your AI for what you don't know"): a
 visual glossary of words worth knowing in order to ask an AI for things.
 Everything is in English (page, concepts, code, docs); only the name stays
-Spanish. Spanish terms are kept as aliases so they still match in search. It uses the same visual system as the `ai-and-narrative` workshop
+Spanish. No Spanish anywhere else, aliases included. It uses the same visual system as the `ai-and-narrative` workshop
 (`tokens.css` is a copy of its tokens).
 
 ## Run locally
