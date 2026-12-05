@@ -1,0 +1,91 @@
+# conceptos
+
+The **Conceptos** site ("No puedes pedirle a tu IA lo que no conoces"): a visual
+glossary of words worth knowing in order to ask an AI for things. The site is
+in Spanish; everything else in this folder (code, tooling, docs, ids) is in
+English. It uses the same visual system as the `ai-and-narrative` workshop
+(`tokens.css` is a copy of its tokens).
+
+## Run locally
+
+    node conceptos/server.mjs        # http://localhost:8787  (PORT=… to change)
+
+A server is required: the page loads `concepts.json` with `fetch`, which does
+not work from `file://`. Proposals are only received while `server.mjs` runs.
+
+## Layout
+
+| File | What it is |
+|---|---|
+| `concepts.json` | **All content**: categories and concepts. The only file to touch to change text |
+| `doodles/*.svg` | Optional drawings, one per concept |
+| `index.html`, `styles.css`, `app.js` | The page. Renders whatever is in `concepts.json` |
+| `concepts.mjs` | CLI: add, validate, review proposals |
+| `server.mjs` | Local server: serves the site, accepts `POST /api/propose` |
+| `lib.mjs` | Load, validate and save, shared by the two above |
+| `inbox/pending.json` | Received proposals. **Gitignored**: the repo is public and proposals may carry names |
+
+`server.mjs` only serves the page files (allow-list), never the tooling or the inbox.
+
+## A concept
+
+```jsonc
+{
+  "id": "contrapicado",               // unique slug; used in the URL: #c/contrapicado
+  "term": "Contrapicado",             // shown on the site → Spanish
+  "category": "camera",               // id of an existing category
+  "aliases": ["low angle"],           // optional; also searched
+  "short": "La cámara mira desde abajo hacia arriba.",   // ≤ 90 chars, shown on the tile
+  "definition": "Two or three sentences.",
+  "ask": "Example request to an AI using the word.",     // optional, "Pídeselo así"
+  "doodle": "contrapicado.svg",       // optional, in doodles/
+  "added": "2026-12-05"
+}
+```
+
+Category colours: `red`, `blue`, `green`, `yellow`.
+
+## Adding a word (you or an agent)
+
+    node conceptos/concepts.mjs add --term "Plano cenital" --category camera \
+      --short "La cámara mira desde justo encima." \
+      --definition "Plano tomado en vertical, desde arriba…" \
+      --ask "Ilustra la mesa de trabajo en plano cenital." \
+      --aliases "top shot, vista de pájaro"
+
+Or edit `concepts.json` by hand and run:
+
+    node conceptos/concepts.mjs check
+
+`add`, `accept` and `remove` validate before writing: if anything is wrong,
+the file is left untouched.
+
+## Reviewing proposals
+
+The "¿Echas en falta una palabra?" form writes to `inbox/pending.json`.
+Nothing is published automatically:
+
+    node conceptos/concepts.mjs pending
+    node conceptos/concepts.mjs accept 3 --category camera --short "…"   # fill in what is missing
+    node conceptos/concepts.mjs reject 4
+
+The form has a honeypot field and a 5-second per-IP limit.
+
+## Doodles
+
+Only when they really help: visual concepts (shots, composition, typography).
+Narrative concepts are explained fine in words. Style:
+
+- SVG, `viewBox="0 0 240 160"`, black stroke, `stroke-width="3"`, round caps and joins.
+- At most one or two fills from the palette (`#FFEB3B`, `#FF5252`, `#2196F3`, `#4CAF50`).
+- A `<title>` describing the drawing in one sentence (accessibility; Spanish, it is page content).
+- Simple, hand-drawn-looking shapes: stick figures, no detail.
+
+## Not done yet
+
+- **Daily concept by email**: the form exists but stores and sends nothing.
+  Needs a backend (e.g. a Worker + D1 like the workshop's) and a mail provider.
+- **Proposals in production**: GitHub Pages does not run `server.mjs`. Before
+  publishing, move `POST /api/propose` to a Worker and point
+  `window.CONCEPTOS_API` at it.
+- **Content**: the 12 current concepts are placeholders until the real list arrives.

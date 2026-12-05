@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>El encuadre está inclinado, así que el horizonte y la casa quedan torcidos</title>
+  <!-- straight frame for reference -->
+  <rect x="34" y="22" width="172" height="116" stroke-dasharray="4 7" stroke-width="2"/>
+  <g transform="rotate(-14 120 80)">
+    <!-- tilted frame -->
+    <rect x="34" y="22" width="172" height="116" fill="#fff"/>
+    <!-- horizon -->
+    <path d="M34 104 Q90 101 140 104 T206 103"/>
+    <!-- house -->
+    <path d="M70 104 L70 72 L92 54 L114 72 L114 104" fill="#2196F3"/>
+    <path d="M86 104 L86 88 L98 88 L98 104"/>
+    <!-- figure -->
+    <circle cx="160" cy="70" r="7"/>
+    <path d="M160 77 L160 94 M160 94 L152 104 M160 94 L168 104 M150 84 L170 84"/>
+    <!-- moon -->
+    <circle cx="184" cy="40" r="7" fill="#FFEB3B"/>
+  </g>
+  <!-- tilt arrow -->
+  <path d="M214 40 Q226 70 214 100" stroke-width="2"/>
+  <path d="M207 95 L214 101 L220 93" stroke-width="2"/>
+</svg>

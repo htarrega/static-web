@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <title>Un encuadre dividido en nueve partes con el faro sobre la línea de la derecha</title>
+  <rect x="24" y="14" width="192" height="132" fill="#fff"/>
+  <!-- sea -->
+  <path d="M24 102 Q50 97 76 102 T128 102 T180 102 T216 101" />
+  <path d="M40 120 Q48 116 56 120 M96 128 Q104 124 112 128 M60 136 Q68 132 76 136" stroke-width="2"/>
+  <!-- lighthouse on the right third -->
+  <path d="M148 102 L154 50 L166 50 L172 102 Z" fill="#FF5252"/>
+  <path d="M151 76 L169 76" />
+  <path d="M152 50 L152 40 L168 40 L168 50" fill="#FFEB3B"/>
+  <path d="M160 40 L160 32"/>
+  <path d="M170 44 L196 36 M170 46 L196 54" stroke-width="2"/>
+  <!-- thirds grid on top -->
+  <path d="M88 14 L88 146 M152 14 L152 146 M24 58 L216 58 M24 102 L216 102" stroke="#2196F3" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle cx="152" cy="58" r="6" fill="#2196F3" stroke="#000" stroke-width="2"/>
+</svg>

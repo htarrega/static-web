@@ -1,0 +1,194 @@
+{
+  "categories": [
+    {
+      "id": "narrative",
+      "name": "Narrativa",
+      "blurb": "Cómo se construye una historia",
+      "color": "red"
+    },
+    {
+      "id": "camera",
+      "name": "Cámara y plano",
+      "blurb": "Desde dónde miramos la escena",
+      "color": "blue"
+    },
+    {
+      "id": "design",
+      "name": "Diseño visual",
+      "blurb": "Cómo se ordena lo que se ve",
+      "color": "green"
+    }
+  ],
+  "concepts": [
+    {
+      "id": "pistola-de-chejov",
+      "term": "Pistola de Chéjov",
+      "category": "narrative",
+      "aliases": [
+        "Chekhov's gun",
+        "chejov",
+        "chekhov"
+      ],
+      "short": "Si algo aparece, tiene que servir para algo.",
+      "definition": "Principio según el cual cada elemento que se presenta en una historia debe tener una función más adelante. Si en el primer acto hay una pistola colgada en la pared, en el tercero tiene que dispararse.",
+      "ask": "Revisa mi capítulo y señala qué objetos o detalles planto que luego no uso, como si aplicaras la pistola de Chéjov.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "in-medias-res",
+      "term": "In medias res",
+      "category": "narrative",
+      "aliases": [
+        "en mitad de la acción"
+      ],
+      "short": "Empezar la historia ya en marcha.",
+      "definition": "Arrancar la narración en mitad de la acción, sin presentaciones, y contar lo que pasó antes más tarde, poco a poco o con saltos atrás.",
+      "ask": "Reescribe este comienzo in medias res: que el lector entre en plena discusión y descubra el contexto después.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "narrador-no-fiable",
+      "term": "Narrador no fiable",
+      "category": "narrative",
+      "aliases": [
+        "unreliable narrator",
+        "narrador poco fiable"
+      ],
+      "short": "Quien cuenta la historia no te dice toda la verdad.",
+      "definition": "Narrador cuya versión de los hechos no podemos creer del todo: miente, se engaña, recuerda mal o no entiende lo que ve. El lector acaba leyendo entre líneas.",
+      "ask": "Cuenta esta escena con un narrador no fiable que se justifica a sí mismo; deja pistas para que el lector sospeche.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "macguffin",
+      "term": "MacGuffin",
+      "category": "narrative",
+      "aliases": [
+        "mcguffin",
+        "macgufin"
+      ],
+      "short": "El objeto que todos persiguen y que en el fondo da igual.",
+      "definition": "Objeto, secreto u objetivo que mueve a los personajes y pone en marcha la trama, aunque su naturaleza concreta importa poco. Lo que cuenta es lo que la gente hace por conseguirlo.",
+      "ask": "Propón tres MacGuffins para un thriller rural y explica qué conflicto genera cada uno.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "contrapicado",
+      "term": "Contrapicado",
+      "category": "camera",
+      "aliases": [
+        "low angle",
+        "low-angle shot",
+        "plano contrapicado"
+      ],
+      "short": "La cámara mira desde abajo hacia arriba.",
+      "definition": "Plano tomado desde un punto más bajo que el sujeto, con la cámara apuntando hacia arriba. Hace que el personaje parezca más grande, poderoso o amenazante. Su contrario es el picado.",
+      "ask": "Genera una imagen de la bibliotecaria en contrapicado, con el techo de estanterías detrás, para que imponga.",
+      "doodle": "contrapicado.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "plano-holandes",
+      "term": "Plano holandés",
+      "category": "camera",
+      "aliases": [
+        "dutch angle",
+        "dutch tilt",
+        "plano aberrante",
+        "plano inclinado"
+      ],
+      "short": "El horizonte torcido: algo no va bien.",
+      "definition": "Plano en el que la cámara se inclina sobre su eje, de modo que el horizonte queda en diagonal. Transmite inquietud, desequilibrio o locura.",
+      "ask": "Describe la escena del sótano como si la rodaras en plano holandés: todo ligeramente torcido.",
+      "doodle": "plano-holandes.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "profundidad-de-campo",
+      "term": "Profundidad de campo",
+      "category": "camera",
+      "aliases": [
+        "depth of field",
+        "bokeh",
+        "fondo desenfocado",
+        "dof"
+      ],
+      "short": "Qué parte de la imagen está enfocada.",
+      "definition": "Zona de la imagen, de cerca a lejos, que aparece nítida. Con poca profundidad de campo solo el sujeto está enfocado y el fondo se difumina; con mucha, todo se ve nítido.",
+      "ask": "Retrato de un anciano leyendo, con poca profundidad de campo: el rostro nítido y la cafetería del fondo desenfocada.",
+      "doodle": "profundidad-de-campo.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "plano-secuencia",
+      "term": "Plano secuencia",
+      "category": "camera",
+      "aliases": [
+        "long take",
+        "oner",
+        "toma larga"
+      ],
+      "short": "Toda una escena sin cortes.",
+      "definition": "Escena rodada en una sola toma continua, sin cortes de montaje: la cámara acompaña la acción de principio a fin. Da sensación de tiempo real y de inmersión.",
+      "ask": "Escribe esta persecución como si fuera un plano secuencia: sin saltos, siguiendo a la protagonista paso a paso.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "regla-de-los-tercios",
+      "term": "Regla de los tercios",
+      "category": "design",
+      "aliases": [
+        "rule of thirds",
+        "tercios"
+      ],
+      "short": "No pongas lo importante justo en el centro.",
+      "definition": "Divide la imagen con dos líneas horizontales y dos verticales en nueve partes iguales. Colocar el elemento principal sobre una de esas líneas o en sus cruces suele dar una composición más viva que centrarlo.",
+      "ask": "Cartel con el faro en el tercio derecho y el mar ocupando el resto, siguiendo la regla de los tercios.",
+      "doodle": "regla-de-los-tercios.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "kerning",
+      "term": "Kerning",
+      "category": "design",
+      "aliases": [
+        "interletraje",
+        "espaciado entre letras",
+        "interletrado"
+      ],
+      "short": "El espacio entre dos letras concretas.",
+      "definition": "Ajuste del espacio entre pares de letras específicos para que el texto se vea uniforme. Por ejemplo, en «AV» las letras se acercan porque, si no, parece que hay un hueco.",
+      "ask": "Revisa el kerning del título de la portada: «AVENTURA» tiene huecos entre la A y la V.",
+      "doodle": "kerning.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "espacio-negativo",
+      "term": "Espacio negativo",
+      "category": "design",
+      "aliases": [
+        "negative space",
+        "espacio en blanco",
+        "white space"
+      ],
+      "short": "El vacío también es parte del diseño.",
+      "definition": "Espacio vacío que rodea a los elementos de una composición. Usado a propósito, da aire, dirige la mirada e incluso puede dibujar formas por sí mismo.",
+      "ask": "Diseña una portada minimalista con mucho espacio negativo: una sola figura pequeña abajo y el resto vacío.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "colores-complementarios",
+      "term": "Colores complementarios",
+      "category": "design",
+      "aliases": [
+        "complementary colors",
+        "paleta complementaria",
+        "complementarios"
+      ],
+      "short": "Los colores opuestos en el círculo cromático.",
+      "definition": "Pares de colores situados en lados opuestos del círculo cromático, como azul y naranja o rojo y verde. Juntos crean el máximo contraste y hacen que cada uno resalte más.",
+      "ask": "Ilustración nocturna con paleta de colores complementarios: azules fríos y una única ventana naranja.",
+      "added": "2026-12-05"
+    }
+  ]
+}

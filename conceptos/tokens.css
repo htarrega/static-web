@@ -1,0 +1,12 @@
+/* Design tokens, copied from ai-and-narrative/site/tokens.css (same visual system as the workshop) */
+:root{
+  /* Layout: neo-brutalist. Grid of blocks with black borders and solid offset shadows; tiled home, one section at a time */
+  --bg:#F5F0E6; --paper:#FFFFFF; --ink:#000000; --muted:#2b2b2b;
+  --yellow:#FFEB3B; --red:#FF5252; --blue:#2196F3; --green:#4CAF50;
+  --bw:3px; --sh-sm:3px 3px 0 var(--ink); --sh:5px 5px 0 var(--ink); --sh-lg:8px 8px 0 var(--ink); --r:0;
+  /* Shadow tiers (as neubrutalism.com): sm = static panels and badges, base = anything you can press, lg = hover lift and overlays */
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
