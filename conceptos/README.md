@@ -35,7 +35,7 @@ not work from `file://`. Proposals are only received while `server.mjs` runs.
   "term": "Low-angle shot",
   "category": "camera",               // id of an existing category
   "aliases": ["contrapicado"],        // optional; also searched
-  "short": "The camera looks up from below.",   // ≤ 90 chars, shown on the tile
+  "short": "The camera looks up from below.",   // ≤ 90 chars, shown on the concept page above the definition (tiles show only the word)
   "definition": "Two or three sentences.",
   "doodle": "low-angle-shot.svg",       // optional, in doodles/
   "added": "2026-12-05"

@@ -59,7 +59,7 @@
 
   function tile(c, q) {
     var cat = cats[c.category], a = link('#/c/' + c.id, 'tile press');
-    a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q), el('span', 's', c.short));
+    a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q));
     return a;
   }
 
@@ -115,7 +115,6 @@
     if (c) {
       $('.today-in', t).href = '#/c/' + c.id;
       $('.today-term', t).textContent = c.term;
-      $('.today-short', t).textContent = c.short;
     } else t.remove(); // no concepts yet
 
     // Categories as compact pills, biggest first. Past HOME_CATS, a last pill links to the full list.
@@ -165,6 +164,7 @@
     var badge = slot(f, 'badge'); badge.href = '#/category/' + cat.id; badge.textContent = cat.name; badge.classList.add('c-' + cat.slot);
     slot(f, 'term').textContent = c.term;
     slot(f, 'aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
+    slot(f, 'short').textContent = c.short;
     slot(f, 'def').textContent = c.definition;
     // prev/next stay inside the category, wrapping around
     [['prev', -1], ['next', 1]].forEach(function (p) {
@@ -221,7 +221,7 @@
         sec.id = 'letter-' + L;
         groups[L].forEach(function (c) {
           var cat = cats[c.category], li = el('li'), a = link('#/c/' + c.id, 'row');
-          a.append(highlight(el('b'), c.term, q), el('span', 's', c.short), el('span', 'badge c-' + cat.slot, cat.name));
+          a.append(highlight(el('b'), c.term, q), el('span', 'badge c-' + cat.slot, cat.name));
           li.append(a); ul.append(li);
         });
         sec.append(h, ul); list.append(sec);
