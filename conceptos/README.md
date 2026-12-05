@@ -42,6 +42,10 @@ not work from `file://`.
 }
 ```
 
+To pin the concept of the day on a date, add it to `featured` at the top level of
+`concepts.json`: `"featured": { "2026-12-05": "separation-of-concerns" }`. Other
+days follow the rotation.
+
 Each category has a `slot` (1–4): which of the four category colours (`--cat1`…`--cat4`) it uses.
 
 ## Adding a word (you or an agent)
