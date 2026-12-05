@@ -322,7 +322,7 @@
     });
     window.addEventListener('hashchange', route);
     route();
-    curated(false);
+    curated(new URLSearchParams(location.search).has('stamp')); // ?stamp forces it (for previewing)
 
     // random buttons live both in the header and inside pages
     document.addEventListener('click', function (e) {
