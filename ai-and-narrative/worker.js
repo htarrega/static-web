@@ -6,7 +6,11 @@
      [{ "name": "bibliocafe", "salt": "<hex>", "hash": "<hex sha256(salt+pw)>",
         "sessionDays": 120, "until": "2027-03-01" | null }]
 
-   - Cookie = "<name>.<exp>.<sig>", sig = HMAC(entry.hash, "session|name|exp").
+   - Cookie = "<name>.<exp>.<nonce>.<sig>", sig = HMAC(entry.hash, "session|name|exp|nonce").
+     The random nonce makes each login's cookie unique, so the stats can tell
+     devices apart (exp alone is shared by everyone once `until` caps it).
+     Legacy "<name>.<exp>.<sig>" cookies are still accepted and swapped for a
+     nonce cookie with the same exp on the next request.
      Changing a password changes its hash; removing it drops the entry. Either
      way its sessions and magic links die immediately. No storage needed.
    - sessionDays: how long a device stays logged in after typing it.
@@ -92,24 +96,32 @@ async function matchPassword(list, pw) {
 
 // Signature labels are part of the cookie/magic-link format: changing them
 // logs everyone out and breaks links already handed out (access.mjs signs "magic|" too).
-const sessionSig = (e, exp) => hmacHex(e.hash, `session|${e.name}|${exp}`);
+const sessionSig = (e, exp, nonce) => hmacHex(e.hash, nonce === undefined ? `session|${e.name}|${exp}` : `session|${e.name}|${exp}|${nonce}`);
 
-async function issueCookie(e) {
+/* New cookie for entry e. exp defaults to a fresh session; pass one to keep it. */
+async function issueCookie(e, exp) {
   const now = nowSec();
-  const exp = Math.min(now + Math.round((Number(e.sessionDays) || 120) * DAY), untilEpoch(e));
-  const value = `${e.name}.${exp}.${await sessionSig(e, exp)}`;
+  exp ??= Math.min(now + Math.round((Number(e.sessionDays) || 120) * DAY), untilEpoch(e));
+  const nonce = hex(crypto.getRandomValues(new Uint8Array(8)));
+  const value = `${e.name}.${exp}.${nonce}.${await sessionSig(e, exp, nonce)}`;
   return { value, header: sessionCookie(value, exp - now) };
 }
 
-/* Returns the matching entry, or null. */
+/* Returns { e, exp, legacy } for a valid cookie, or null. */
 async function validCookie(list, value) {
   if (!value) return null;
-  const [name, expStr, sig] = value.split('.');
+  const parts = value.split('.');
+  if (parts.length !== 3 && parts.length !== 4) return null;
+  const [name, expStr] = parts;
+  const sig = parts[parts.length - 1];
+  const nonce = parts.length === 4 ? parts[2] : undefined;
+  if (nonce !== undefined && !/^[0-9a-f]{16}$/.test(nonce)) return null;
   const exp = Number(expStr);
   const now = nowSec();
   const e = list.find(x => x.name === name);
   if (!e || !sig || !Number.isFinite(exp) || exp <= now || !active(e, now)) return null;
-  return (await safeEqual(sig, await sessionSig(e, exp))) ? e : null;
+  if (!(await safeEqual(sig, await sessionSig(e, exp, nonce)))) return null;
+  return { e, exp, legacy: nonce === undefined };
 }
 
 async function matchMagic(list, k) {
@@ -249,12 +261,27 @@ async function handle(req, env, ctx) {
     return attempt(env, ctx, req, safeNext(url.pathname + url.search), 'magic', () => matchMagic(list, k));
   }
 
-  const cookieVal = getCookie(req, COOKIE);
-  const who = await validCookie(list, cookieVal);
-  if (!who) {
+  let cookieVal = getCookie(req, COOKIE);
+  const valid = await validCookie(list, cookieVal);
+  if (!valid) {
     if (sub === '/_r') return new Response('Unauthorized', { status: 401 });
     return loginPage(env, req, safeNext(path + url.search), null);
   }
+  const who = valid.e;
+  if (valid.legacy) {
+    // Swap a pre-nonce cookie for a unique one (same expiry), and count this
+    // request under the new device id.
+    const c = await issueCookie(who, valid.exp);
+    cookieVal = c.value;
+    const res = await authorised(req, env, ctx, url, sub, list, who, cookieVal);
+    const r = new Response(res.body, res);
+    r.headers.append('Set-Cookie', c.header);
+    return r;
+  }
+  return authorised(req, env, ctx, url, sub, list, who, cookieVal);
+}
+
+async function authorised(req, env, ctx, url, sub, list, who, cookieVal) {
   const isOwner = ownerNames(env).has(who.name);
   const device = await deviceId(cookieVal);
   const dtype = deviceType(req);

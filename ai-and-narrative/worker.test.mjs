@@ -139,13 +139,40 @@ test('login with right password: 303, secure cookie, next honoured, cookie works
   assert.equal(res.status, 303);
   assert.equal(res.headers.get('Location'), P + '/es/1.html');
   const sc = res.headers.get('Set-Cookie');
-  assert.match(sc, /^ain_session=bibliocafe\.\d+\.[0-9a-f]{64};/);
+  assert.match(sc, /^ain_session=bibliocafe\.\d+\.[0-9a-f]{16}\.[0-9a-f]{64};/);
   assert.match(sc, /Path=\/ai-and-narrative;/);
   assert.match(sc, /HttpOnly/);
   assert.match(sc, /Secure/);
   assert.match(sc, /SameSite=Lax/);
   const next = await call(env, P + '/es/1.html', { cookie: setCookieValue(res) });
   assert.equal(await next.text(), 'ASSET /es/1.html');
+});
+test('two logins with the same password get different cookies (devices stay distinct)', async () => {
+  const until = new Date(Date.now() + 30 * DAY * 1000).toISOString().slice(0, 10);
+  const e = entry('capped', PW, { until, sessionDays: 400 }); // exp capped by until: same for everyone
+  const { env } = makeEnv({ entries: [e] });
+  const a = setCookieValue(await login(env, PW)), b = setCookieValue(await login(env, PW));
+  assert.notEqual(a, b);
+  assert.equal(a.split('.')[1], b.split('.')[1]);
+  for (const c of [a, b]) assert.equal(await (await call(env, P + '/', { cookie: c })).text(), 'ASSET /index.html');
+});
+test('cookie rejected: nonce tampered (signature covers it)', async () => {
+  const { env } = makeEnv();
+  const c = setCookieValue(await login(env, PW)).split('.');
+  c[2] = c[2] === '0'.repeat(16) ? '1'.repeat(16) : '0'.repeat(16);
+  assert.ok(await isLoginPage(await call(env, P + '/', { cookie: c.join('.') })));
+});
+test('legacy cookie without nonce: still accepted, swapped for a nonce cookie with the same exp', async () => {
+  const { env } = makeEnv();
+  const exp = now() + DAY;
+  const res = await call(env, P + '/', { cookie: cookieFor(ENTRIES()[0], exp) });
+  assert.equal(await res.text(), 'ASSET /index.html');
+  const c = setCookieValue(res);
+  assert.match(c, /^bibliocafe\.\d+\.[0-9a-f]{16}\.[0-9a-f]{64}$/);
+  assert.equal(Number(c.split('.')[1]), exp);
+  assert.equal(await (await call(env, P + '/', { cookie: c })).text(), 'ASSET /index.html');
+  // A current cookie is not re-issued.
+  assert.equal((await call(env, P + '/', { cookie: c })).headers.get('Set-Cookie'), null);
 });
 test('login tolerates spaces around the password', async () => {
   const { env } = makeEnv();
