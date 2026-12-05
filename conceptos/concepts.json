@@ -1371,6 +1371,238 @@
       "short": "Designing so that a modified client cannot easily gain an advantage.",
       "definition": "The core rule is never trust the client: validate inputs on the server, do not send information the player should not have (enemy positions behind walls), and keep important logic server-side. Anti-cheat software helps, but architecture decides how much damage a cheater can do.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "liveness",
+      "term": "Liveness",
+      "category": "systems-correctness",
+      "aliases": [
+        "liveness property",
+        "progress guarantee"
+      ],
+      "short": "A guarantee that something good eventually happens.",
+      "definition": "In formal reasoning about systems, a liveness property says the system keeps making progress: every request eventually gets an answer, every player eventually gets a turn. It is the partner of a safety property, which says something bad never happens. A system that does nothing at all is perfectly safe but not live.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "deadlock",
+      "term": "Deadlock",
+      "category": "systems-correctness",
+      "aliases": [
+        "deadlock freedom",
+        "deadly embrace"
+      ],
+      "short": "Two or more parts each waiting for the other, so nothing ever moves.",
+      "definition": "Thread A holds lock 1 and waits for lock 2; thread B holds lock 2 and waits for lock 1. Neither can continue, forever. Deadlock freedom means proving this cannot happen, usually by always taking locks in the same global order or by never holding one lock while waiting for another.",
+      "doodle": "deadlock.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "livelock",
+      "term": "Livelock",
+      "category": "systems-correctness",
+      "short": "Parts keep reacting to each other but nobody makes progress.",
+      "definition": "Unlike deadlock, everyone is busy, just uselessly. Think of two people in a corridor who both step aside the same way, again and again. In software it often comes from retry logic where all parties back off and retry in sync; adding randomness to the retry delay usually fixes it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "starvation",
+      "term": "Starvation",
+      "category": "systems-correctness",
+      "aliases": [
+        "resource starvation"
+      ],
+      "short": "One task never gets its turn because others always win.",
+      "definition": "The system as a whole makes progress, but a particular thread, request or player keeps losing out. A scheduler that always picks the highest-priority job can starve low-priority ones forever. Fair queues and ageing (raising priority the longer something waits) prevent it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "race-condition",
+      "term": "Race condition",
+      "category": "systems-correctness",
+      "aliases": [
+        "data race",
+        "race"
+      ],
+      "short": "The result depends on which of two things happens first.",
+      "definition": "Two threads read a counter that says 5, both add one and both write 6: one increment is lost. The bug appears only with unlucky timing, so it can hide for months and vanish under a debugger. Locks, atomic operations or avoiding shared mutable data prevent it.",
+      "doodle": "race-condition.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "linearizability",
+      "term": "Linearizability",
+      "category": "systems-correctness",
+      "aliases": [
+        "atomic consistency",
+        "strong consistency"
+      ],
+      "short": "Every operation appears to happen instantly, at one point, in real-time order.",
+      "definition": "The strongest common guarantee for shared data. Even though operations take time and run on several machines, the result looks as if each one happened at a single instant between its start and end, and once a write is seen, everyone sees it. It makes reasoning easy but is expensive in distributed systems.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "serializability",
+      "term": "Serializability",
+      "category": "systems-correctness",
+      "short": "Running transactions together gives the same result as running them one by one.",
+      "definition": "A database guarantee: concurrent transactions may overlap in time, but the outcome equals some order in which they ran one after another. It prevents anomalies like two people booking the last seat. Unlike linearizability it is about groups of operations and does not promise real-time order.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "eventual-consistency",
+      "term": "Eventual consistency",
+      "category": "systems-correctness",
+      "short": "Copies may disagree for a while but will agree once updates stop.",
+      "definition": "A guarantee used by many distributed systems: after a write, some replicas may still show old data, but if no new writes arrive they all converge. A friend count that is off by one for a few seconds is fine; a bank balance usually is not. It trades immediate correctness for availability and speed.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "idempotency",
+      "term": "Idempotency",
+      "category": "systems-correctness",
+      "aliases": [
+        "idempotent",
+        "idempotence"
+      ],
+      "short": "Doing it twice has the same effect as doing it once.",
+      "definition": "An operation is idempotent if repeating it changes nothing after the first time. \"Set volume to 50\" is idempotent; \"raise volume by 10\" is not. It matters because networks retry: if a purchase request carries a unique ID, the server can safely ignore a duplicate instead of charging twice.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "atomicity",
+      "term": "Atomicity",
+      "category": "systems-correctness",
+      "aliases": [
+        "atomic operation",
+        "all or nothing"
+      ],
+      "short": "An operation happens completely or not at all, never halfway.",
+      "definition": "If a trade moves an item from one player to another, atomicity guarantees there is no moment, even after a crash, where both or neither have it. Databases provide it with transactions; CPUs provide small atomic instructions for shared memory. It is the A in ACID.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "determinism",
+      "term": "Determinism",
+      "category": "systems-correctness",
+      "aliases": [
+        "deterministic simulation"
+      ],
+      "short": "Same inputs, same outputs, every time.",
+      "definition": "A deterministic program given the same starting state and inputs always produces exactly the same result. It is what makes replays, lockstep multiplayer and rollback netcode possible, and makes bugs reproducible. Hidden sources of difference include random seeds, timing, thread scheduling, iteration order of hash maps and floating-point maths.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fixed-timestep",
+      "term": "Fixed timestep",
+      "category": "systems-correctness",
+      "aliases": [
+        "fixed update",
+        "fixed delta time"
+      ],
+      "short": "Advancing the simulation in equal steps regardless of frame rate.",
+      "definition": "Physics and game logic run in constant increments, for example exactly 1/60 s, while rendering runs as fast as it can and interpolates between steps. Variable steps make physics behave differently on fast and slow machines: jumps go higher, objects tunnel through walls. A fixed step makes results stable and is a prerequisite for determinism.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "floating-point-determinism",
+      "term": "Floating-point determinism",
+      "category": "systems-correctness",
+      "aliases": [
+        "cross-platform determinism",
+        "float determinism"
+      ],
+      "short": "Getting bit-identical float results on different machines and builds.",
+      "definition": "Floating-point maths is deterministic on one machine, but different compilers, CPU instructions (fused multiply-add, SIMD), optimisation flags or library functions can change the last bits of a result. In a lockstep game, those tiny differences grow until two players see different worlds. Teams fix compiler settings, avoid some functions, or use fixed-point maths instead.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "origin-rebasing",
+      "term": "Origin rebasing",
+      "category": "systems-correctness",
+      "aliases": [
+        "large-world coordinates",
+        "floating origin",
+        "origin shifting"
+      ],
+      "short": "Keeping coordinates small by moving the world's origin with the player.",
+      "definition": "A 32-bit float has about seven significant digits, so far from the origin positions get coarse and objects start to jitter. Origin rebasing periodically shifts everything so the player is back near zero. The alternative, large-world coordinates, stores positions in 64-bit doubles, as Unreal Engine 5 does.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "invariant",
+      "term": "Invariant",
+      "category": "systems-correctness",
+      "aliases": [
+        "class invariant",
+        "loop invariant"
+      ],
+      "short": "A condition that must always be true while the program runs.",
+      "definition": "A rule the code promises to keep, such as \"health is between 0 and max\" or \"every item has exactly one owner\". Writing invariants down, and checking them with asserts, catches bugs at the moment they break the rule instead of far later. They are also the backbone of formal proofs.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "vacuously-true",
+      "term": "Vacuously true",
+      "category": "systems-correctness",
+      "aliases": [
+        "vacuous truth"
+      ],
+      "short": "A statement about all members of an empty set is automatically true.",
+      "definition": "\"All dragons in this room are purple\" is true if there are no dragons. In code, a check like \"every enemy is dead\" returns true on an empty list, which may or may not be what you meant. It is a common source of tests that pass because they checked nothing.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fuzzing",
+      "term": "Fuzzing",
+      "category": "systems-correctness",
+      "aliases": [
+        "fuzz testing",
+        "fuzzer"
+      ],
+      "short": "Throwing huge amounts of random or malformed input at a program to find crashes.",
+      "definition": "A fuzzer generates inputs automatically, often mutating valid examples, and watches for crashes, hangs or failed checks. Modern fuzzers track which code each input reaches and focus on new paths. It is very effective at finding bugs in parsers, save-file loaders and network code.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "property-based-testing",
+      "term": "Property-based testing",
+      "category": "systems-correctness",
+      "aliases": [
+        "property testing",
+        "QuickCheck",
+        "generative testing"
+      ],
+      "short": "Testing rules that must hold for any input, using many generated cases.",
+      "definition": "Instead of writing individual examples, you state a property, such as \"saving then loading returns the same state\", and the framework tries hundreds of random inputs. When it finds a failure it shrinks the input to the smallest case that still breaks. It finds edge cases people would not think to write.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "snapshot-test",
+      "term": "Snapshot test",
+      "category": "systems-correctness",
+      "aliases": [
+        "golden test",
+        "golden master",
+        "approval test",
+        "golden file"
+      ],
+      "short": "Comparing output with a saved, approved copy to catch unintended changes.",
+      "definition": "The test records the output once (a rendered image, a JSON file, a log) and later runs compare against that \"golden\" copy. Any difference fails the test until someone reviews it and approves the new version. It is cheap to write for complex outputs, but easy to approve blindly.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "regression-gate",
+      "term": "Regression gate",
+      "category": "systems-correctness",
+      "aliases": [
+        "quality gate",
+        "CI gate",
+        "regression test"
+      ],
+      "short": "An automated check that blocks changes which make things worse.",
+      "definition": "A step in the build or merge process that fails when a metric gets worse than a set threshold: tests that used to pass, a frame time over budget, memory over a limit, load time up by 10%. Because it runs on every change, regressions are caught when they are introduced, not weeks later.",
+      "added": "2026-12-05"
     }
   ]
 }
