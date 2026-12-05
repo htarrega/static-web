@@ -61,6 +61,7 @@
   }
 
   var HOME_CATS = 8; // how many category pills the home page shows before "All N categories"
+  var homeCats; // the random pick of categories for the home page, made on first visit
   function pill(cat, href) {
     var a = href ? link(href, 'pill press') : el('button', 'pill press');
     if (!href) a.type = 'button';
@@ -114,13 +115,20 @@
       $('.today-term', t).textContent = c.term;
     } else t.remove(); // no concepts yet
 
-    // Categories as compact pills, biggest first. Past HOME_CATS, a last pill links to the full list.
+    // Categories as compact pills: a random HOME_CATS of them, drawn once per page load (so a reload
+    // shows others, but going back home inside the app keeps the same set). A last pill links to the full list.
     var box = slot(f, 'cats');
-    var sorted = data.categories.slice().sort(function (a, b) { return inCat(b.id).length - inCat(a.id).length; });
-    sorted.slice(0, HOME_CATS).forEach(function (cat) { box.append(pill(cat, '#/category/' + cat.id)); });
-    if (sorted.length > HOME_CATS) {
+    if (!homeCats) {
+      homeCats = data.categories.slice();
+      for (var k = homeCats.length - 1; k > 0; k--) { // Fisher–Yates
+        var r = Math.floor(Math.random() * (k + 1)), tmp = homeCats[k]; homeCats[k] = homeCats[r]; homeCats[r] = tmp;
+      }
+      homeCats = homeCats.slice(0, HOME_CATS);
+    }
+    homeCats.forEach(function (cat) { box.append(pill(cat, '#/category/' + cat.id)); });
+    if (data.categories.length > HOME_CATS) {
       var all = link('#/categories', 'pill press all');
-      all.append(el('b', null, 'All ' + sorted.length + ' categories →'));
+      all.append(el('b', null, 'All ' + data.categories.length + ' categories →'));
       box.append(all);
     }
     mount(f, '', 'home');
