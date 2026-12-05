@@ -61,7 +61,7 @@ the file is left untouched.
 ## Suggestions
 
 The "Suggest a word" form has no backend: sending it opens the visitor's email
-app with a message to hugots363@gmail.com (`MAIL` in `app.js`), subject
+app with a message to hugo@htarrega.me (`MAIL` in `app.js`), subject
 `Conceptos: <word>`. Read it, and add the word with `concepts.mjs add` if it
 belongs.
 

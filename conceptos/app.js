@@ -12,7 +12,7 @@
 */
 (function () {
   'use strict';
-  var MAIL = 'hugots363@gmail.com'; // suggestions arrive as a pre-filled email: no backend
+  var MAIL = 'hugo@htarrega.me'; // suggestions arrive as a pre-filled email: no backend
   var view = document.getElementById('view');
   var data, byId = {}, cats = {}, order = [];
 
