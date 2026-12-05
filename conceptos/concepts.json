@@ -1,179 +1,59 @@
 {
   "categories": [
     {
-      "id": "narrative",
-      "name": "Narrative",
-      "blurb": "How a story is built",
+      "id": "game-feel",
+      "name": "Game feel",
+      "blurb": "How controls and motion feel in the hands",
       "slot": 1
     },
     {
-      "id": "camera",
-      "name": "Camera & shot",
-      "blurb": "Where we look at the scene from",
+      "id": "fun-motivation",
+      "name": "Fun & motivation",
+      "blurb": "Why players keep playing",
       "slot": 2
     },
     {
-      "id": "design",
-      "name": "Visual design",
-      "blurb": "How what we see is arranged",
+      "id": "responsiveness",
+      "name": "Responsiveness",
+      "blurb": "Making software feel fast",
       "slot": 3
+    },
+    {
+      "id": "interface",
+      "name": "Interface",
+      "blurb": "How players read and use the UI",
+      "slot": 4
+    },
+    {
+      "id": "multiplayer",
+      "name": "Multiplayer & netcode",
+      "blurb": "Keeping many players in sync",
+      "slot": 1
+    },
+    {
+      "id": "systems-correctness",
+      "name": "Systems correctness",
+      "blurb": "Making sure the system does the right thing",
+      "slot": 2
+    },
+    {
+      "id": "performance",
+      "name": "Performance",
+      "blurb": "Fitting a frame into its budget",
+      "slot": 3
+    },
+    {
+      "id": "light",
+      "name": "Light",
+      "blurb": "How light is rendered",
+      "slot": 4
+    },
+    {
+      "id": "software-architecture",
+      "name": "Software architecture",
+      "blurb": "How code is organised so it can grow",
+      "slot": 1
     }
   ],
-  "concepts": [
-    {
-      "id": "chekhovs-gun",
-      "term": "Chekhov's gun",
-      "category": "narrative",
-      "aliases": [
-        "pistola de Chéjov",
-        "chekov",
-        "chejov"
-      ],
-      "short": "If something shows up, it has to matter.",
-      "definition": "The principle that every element introduced in a story should pay off later. If there is a gun hanging on the wall in the first act, it has to go off by the third.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "in-medias-res",
-      "term": "In medias res",
-      "category": "narrative",
-      "aliases": [
-        "in the middle of things",
-        "en mitad de la acción"
-      ],
-      "short": "Starting the story already in motion.",
-      "definition": "Opening the narrative in the middle of the action, with no introductions, and filling in what happened before later on, bit by bit or through flashbacks.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "unreliable-narrator",
-      "term": "Unreliable narrator",
-      "category": "narrative",
-      "aliases": [
-        "narrador no fiable",
-        "narrador poco fiable"
-      ],
-      "short": "Whoever tells the story isn't telling you the whole truth.",
-      "definition": "A narrator whose account we can't fully trust: they lie, fool themselves, misremember or don't understand what they see. The reader ends up reading between the lines.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "macguffin",
-      "term": "MacGuffin",
-      "category": "narrative",
-      "aliases": [
-        "mcguffin"
-      ],
-      "short": "The thing everyone chases, which doesn't really matter.",
-      "definition": "An object, secret or goal that drives the characters and sets the plot in motion, even though what it actually is hardly matters. What counts is what people do to get it.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "low-angle-shot",
-      "term": "Low-angle shot",
-      "category": "camera",
-      "aliases": [
-        "low angle",
-        "contrapicado",
-        "plano contrapicado"
-      ],
-      "short": "The camera looks up from below.",
-      "definition": "A shot taken from a point lower than the subject, with the camera pointing up. It makes the character look bigger, more powerful or more threatening. Its opposite is the high-angle shot.",
-      "doodle": "low-angle-shot.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "dutch-angle",
-      "term": "Dutch angle",
-      "category": "camera",
-      "aliases": [
-        "dutch tilt",
-        "canted angle",
-        "plano holandés",
-        "plano aberrante"
-      ],
-      "short": "A tilted horizon: something is wrong.",
-      "definition": "A shot where the camera is rolled on its axis, so the horizon runs diagonally across the frame. It conveys unease, imbalance or madness.",
-      "doodle": "dutch-angle.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "depth-of-field",
-      "term": "Depth of field",
-      "category": "camera",
-      "aliases": [
-        "dof",
-        "bokeh",
-        "shallow focus",
-        "profundidad de campo"
-      ],
-      "short": "Which part of the image is in focus.",
-      "definition": "The zone of the image, from near to far, that looks sharp. With a shallow depth of field only the subject is in focus and the background blurs; with a deep one, everything is sharp.",
-      "doodle": "depth-of-field.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "long-take",
-      "term": "Long take",
-      "category": "camera",
-      "aliases": [
-        "oner",
-        "single take",
-        "plano secuencia"
-      ],
-      "short": "A whole scene with no cuts.",
-      "definition": "A scene shot in one continuous take, with no editing cuts: the camera follows the action from start to finish. It feels like real time and pulls the viewer in.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "rule-of-thirds",
-      "term": "Rule of thirds",
-      "category": "design",
-      "aliases": [
-        "thirds",
-        "regla de los tercios"
-      ],
-      "short": "Don't put the important thing dead centre.",
-      "definition": "Split the image into nine equal parts with two horizontal and two vertical lines. Placing the main element on one of those lines or where they cross usually gives a livelier composition than centring it.",
-      "doodle": "rule-of-thirds.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "kerning",
-      "term": "Kerning",
-      "category": "design",
-      "aliases": [
-        "letter spacing",
-        "interletraje"
-      ],
-      "short": "The space between two specific letters.",
-      "definition": "Adjusting the space between specific pairs of letters so the text looks even. In \"AV\", for example, the letters are pulled closer together, because otherwise there seems to be a gap.",
-      "doodle": "kerning.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "negative-space",
-      "term": "Negative space",
-      "category": "design",
-      "aliases": [
-        "white space",
-        "espacio negativo"
-      ],
-      "short": "Empty space is part of the design too.",
-      "definition": "The empty space around the elements of a composition. Used on purpose, it gives room to breathe, guides the eye and can even draw shapes of its own.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "complementary-colours",
-      "term": "Complementary colours",
-      "category": "design",
-      "aliases": [
-        "complementary colors",
-        "colores complementarios"
-      ],
-      "short": "Colours opposite each other on the colour wheel.",
-      "definition": "Pairs of colours on opposite sides of the colour wheel, such as blue and orange or red and green. Together they create the strongest contrast and make each other stand out.",
-      "added": "2026-12-05"
-    }
-  ]
+  "concepts": []
 }

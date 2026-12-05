@@ -110,9 +110,11 @@
     // concept of the day: same for everyone on a given day, cycling through all of them
     var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
     var c = byId[order[day % order.length]], t = slot(f, 'today');
-    $('.today-in', t).href = '#/c/' + c.id;
-    $('.today-term', t).textContent = c.term;
-    $('.today-short', t).textContent = c.short;
+    if (c) {
+      $('.today-in', t).href = '#/c/' + c.id;
+      $('.today-term', t).textContent = c.term;
+      $('.today-short', t).textContent = c.short;
+    } else t.remove(); // no concepts yet
 
     // Categories as compact pills, biggest first. Past HOME_CATS, a last pill links to the full list.
     var box = slot(f, 'cats');
@@ -277,6 +279,7 @@
   function random() {
     var cur = (location.hash.match(/^#\/c\/(.+)$/) || [])[1];
     var pool = order.filter(function (id) { return id !== cur; });
+    if (!pool.length) return;
     location.hash = '/c/' + pool[Math.floor(Math.random() * pool.length)];
   }
 
