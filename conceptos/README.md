@@ -43,7 +43,7 @@ not work from `file://`. Proposals are only received while `server.mjs` runs.
 }
 ```
 
-Category colours: `red`, `blue`, `green`, `yellow`.
+Each category has a `slot` (1–4): which of the theme's four category colours it uses.
 
 ## Adding a word (you or an agent)
 
@@ -80,6 +80,22 @@ Narrative concepts are explained fine in words. Style:
 - At most one or two fills from the palette (`#FFEB3B`, `#FF5252`, `#2196F3`, `#4CAF50`).
 - A `<title>` describing the drawing in one sentence (accessibility).
 - Simple, hand-drawn-looking shapes: stick figures, no detail.
+
+## Themes
+
+Colours are semantic tokens in `tokens.css` (default = the workshop palette).
+A theme is one file in `themes/` that redefines them, loaded with `?theme=<name>`:
+
+- http://localhost:8787/?theme=adobe — Hugo's Adobe Color palette
+- http://localhost:8787/?theme=darkroom — dark, safelight-red shadows
+- http://localhost:8787/?theme=cobalt — editorial cobalt + tangerine
+
+Every fill role has its own text colour (`--top` / `--on-top`, `--cat1` /
+`--on-cat1`…), so dark palettes work. Keep each pair at WCAG AA (≥ 4.5:1).
+`--theme-name` and `--swatches` feed the small credit strip in the footer.
+Doodles are inlined by `app.js` so their fills (`--d0`…`--d4`) and strokes
+follow the theme; when opened standalone they fall back to the workshop colours.
+To make one theme the default, copy its values into `tokens.css`.
 
 ## Not done yet
 

@@ -1,12 +1,46 @@
-/* Design tokens, copied from ai-and-narrative/site/tokens.css (same visual system as the workshop) */
+/* Design tokens. Structure (borders, shadows, type) comes from the ai-and-narrative
+   workshop; colours are semantic roles so a theme only has to redefine them.
+   Default values = the workshop palette. Themes live in themes/*.css and are
+   loaded with ?theme=<name> (see the <head> of index.html). */
 :root{
-  /* Layout: neo-brutalist. Grid of blocks with black borders and solid offset shadows; tiled home, one section at a time */
-  --bg:#F5F0E6; --paper:#FFFFFF; --ink:#000000; --muted:#2b2b2b;
-  --yellow:#FFEB3B; --red:#FF5252; --blue:#2196F3; --green:#4CAF50;
-  --bw:3px; --sh-sm:3px 3px 0 var(--ink); --sh:5px 5px 0 var(--ink); --sh-lg:8px 8px 0 var(--ink); --r:0;
-  /* Shadow tiers (as neubrutalism.com): sm = static panels and badges, base = anything you can press, lg = hover lift and overlays */
+  /* Structure: neo-brutalist. Solid borders, hard offset shadows, no radius.
+     Shadow tiers: sm = static panels, base = anything you can press, lg = hover lift and overlays */
+  --bw:3px; --r:0;
+  --sh-sm:3px 3px 0 var(--shadow); --sh:5px 5px 0 var(--shadow); --sh-lg:8px 8px 0 var(--shadow);
   --display:"Archivo Black","Arial Black",Impact,sans-serif;
   --body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
   --mono:"Space Mono",ui-monospace,Menlo,Consolas,monospace;
+
+  /* Surfaces and text */
+  --bg:#F5F0E6;        /* page */
+  --paper:#FFFFFF;     /* cards, inputs, dialog */
+  --ink:#000000;       /* text and every border */
+  --muted:#2b2b2b;     /* secondary text on bg/paper */
+  --shadow:#000000;    /* hard offset shadows */
+  --focus:#2196F3;
+  --backdrop:rgba(245,240,230,.85);
+
+  /* Roles: each fill comes with the text colour that goes on it */
+  --top:#FFEB3B;    --on-top:#000;     /* top bar */
+  --tag:#FFEB3B;    --on-tag:#000;     /* slogan label under the title */
+  --today:#FFEB3B;  --on-today:#000;   /* concept of the day */
+  --action:#2196F3; --on-action:#000;  /* primary buttons (random, another) */
+  --alt:#FFEB3B;    --on-alt:#000;     /* secondary buttons (copy, sign up) */
+  --daily:#2196F3;  --on-daily:#000;   /* daily email panel */
+  --chip-on:#000;   --on-chip-on:#fff; /* active filter */
+  --hl:#FFEB3B;     --on-hl:#000;      /* search match */
+  --ok:#4CAF50;     --on-ok:#000;      /* success toast, send button */
+  --err:#FF5252;    --on-err:#000;
+
+  /* Category slots 1-4 ("slot" in concepts.json) */
+  --cat1:#FF5252; --on-cat1:#000;
+  --cat2:#2196F3; --on-cat2:#000;
+  --cat3:#4CAF50; --on-cat3:#000;
+  --cat4:#FFEB3B; --on-cat4:#000;
+
+  /* Doodles: strokes use --ink; fills d0 (paper) and d1-d4 */
+  --doodle-bg:var(--bg);
+  --d0:#FFFFFF; --d1:#FFEB3B; --d2:#FF5252; --d3:#2196F3; --d4:#4CAF50;
+
   color-scheme:light;
 }

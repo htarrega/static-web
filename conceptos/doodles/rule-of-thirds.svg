@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <title>A frame split into nine parts with the lighthouse on the right-hand line</title>
-  <rect x="24" y="14" width="192" height="132" fill="#fff"/>
+  <style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#FFEB3B)}.f2{fill:var(--d2,#FF5252)}.f3{fill:var(--d3,#2196F3)}.f4{fill:var(--d4,#4CAF50)}.s3{stroke:var(--d3,#2196F3)}.s4{stroke:var(--d4,#4CAF50)}</style>
+  <rect x="24" y="14" width="192" height="132" class="f0"/>
   <!-- sea -->
   <path d="M24 102 Q50 97 76 102 T128 102 T180 102 T216 101" />
   <path d="M40 120 Q48 116 56 120 M96 128 Q104 124 112 128 M60 136 Q68 132 76 136" stroke-width="2"/>
   <!-- lighthouse on the right third -->
-  <path d="M148 102 L154 50 L166 50 L172 102 Z" fill="#FF5252"/>
+  <path d="M148 102 L154 50 L166 50 L172 102 Z" class="f2"/>
   <path d="M151 76 L169 76" />
-  <path d="M152 50 L152 40 L168 40 L168 50" fill="#FFEB3B"/>
+  <path d="M152 50 L152 40 L168 40 L168 50" class="f1"/>
   <path d="M160 40 L160 32"/>
   <path d="M170 44 L196 36 M170 46 L196 54" stroke-width="2"/>
   <!-- thirds grid on top -->
-  <path d="M88 14 L88 146 M152 14 L152 146 M24 58 L216 58 M24 102 L216 102" stroke="#2196F3" stroke-width="2" stroke-dasharray="5 6"/>
-  <circle cx="152" cy="58" r="6" fill="#2196F3" stroke="#000" stroke-width="2"/>
+  <path d="M88 14 L88 146 M152 14 L152 146 M24 58 L216 58 M24 102 L216 102" class="s3" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle cx="152" cy="58" r="6" class="f3" stroke="currentColor" stroke-width="2"/>
 </svg>

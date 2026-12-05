@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Manage conceptos/concepts.json from the terminal (for you or an agent).
 // Run with no arguments for help.
-import { load, save, validate, slug, loadPending, savePending, COLORS } from './lib.mjs';
+import { load, save, validate, slug, loadPending, savePending, SLOTS } from './lib.mjs';
 
 const HELP = `
 Usage: node conceptos/concepts.mjs <command> [options]
@@ -12,7 +12,7 @@ Usage: node conceptos/concepts.mjs <command> [options]
       [--ask A] [--aliases "a, b"] [--doodle file.svg] [--id slug]
                                Add a concept (id is derived from the term if omitted)
   remove <id>                  Remove a concept
-  category --id ID --name N --blurb B --color ${COLORS.join('|')}
+  category --id ID --name N --blurb B --slot ${SLOTS.join('|')}
                                Add a category
 
   pending                      Show proposals sent from the site
@@ -80,7 +80,7 @@ try {
     }
     case 'category': {
       const d = await load();
-      d.categories.push({ id: opt.id || slug(opt.name || ''), name: opt.name, blurb: opt.blurb || '', color: opt.color });
+      d.categories.push({ id: opt.id || slug(opt.name || ''), name: opt.name, blurb: opt.blurb || '', slot: Number(opt.slot) });
       await save(d); console.log(`✓ added category "${opt.name}"`);
       break;
     }

@@ -4,19 +4,19 @@
       "id": "narrative",
       "name": "Narrative",
       "blurb": "How a story is built",
-      "color": "red"
+      "slot": 1
     },
     {
       "id": "camera",
       "name": "Camera & shot",
       "blurb": "Where we look at the scene from",
-      "color": "blue"
+      "slot": 2
     },
     {
       "id": "design",
       "name": "Visual design",
       "blurb": "How what we see is arranged",
-      "color": "green"
+      "slot": 3
     }
   ],
   "concepts": [
@@ -24,7 +24,11 @@
       "id": "chekhovs-gun",
       "term": "Chekhov's gun",
       "category": "narrative",
-      "aliases": ["pistola de Chéjov", "chekov", "chejov"],
+      "aliases": [
+        "pistola de Chéjov",
+        "chekov",
+        "chejov"
+      ],
       "short": "If something shows up, it has to matter.",
       "definition": "The principle that every element introduced in a story should pay off later. If there is a gun hanging on the wall in the first act, it has to go off by the third.",
       "ask": "Go through my chapter and point out the objects or details I set up and never use, as if you were applying Chekhov's gun.",
@@ -34,7 +38,10 @@
       "id": "in-medias-res",
       "term": "In medias res",
       "category": "narrative",
-      "aliases": ["in the middle of things", "en mitad de la acción"],
+      "aliases": [
+        "in the middle of things",
+        "en mitad de la acción"
+      ],
       "short": "Starting the story already in motion.",
       "definition": "Opening the narrative in the middle of the action, with no introductions, and filling in what happened before later on, bit by bit or through flashbacks.",
       "ask": "Rewrite this opening in medias res: drop the reader into the middle of the argument and let them work out the context afterwards.",
@@ -44,7 +51,10 @@
       "id": "unreliable-narrator",
       "term": "Unreliable narrator",
       "category": "narrative",
-      "aliases": ["narrador no fiable", "narrador poco fiable"],
+      "aliases": [
+        "narrador no fiable",
+        "narrador poco fiable"
+      ],
       "short": "Whoever tells the story isn't telling you the whole truth.",
       "definition": "A narrator whose account we can't fully trust: they lie, fool themselves, misremember or don't understand what they see. The reader ends up reading between the lines.",
       "ask": "Tell this scene through an unreliable narrator who keeps justifying themselves; leave clues so the reader grows suspicious.",
@@ -54,7 +64,9 @@
       "id": "macguffin",
       "term": "MacGuffin",
       "category": "narrative",
-      "aliases": ["mcguffin"],
+      "aliases": [
+        "mcguffin"
+      ],
       "short": "The thing everyone chases, which doesn't really matter.",
       "definition": "An object, secret or goal that drives the characters and sets the plot in motion, even though what it actually is hardly matters. What counts is what people do to get it.",
       "ask": "Suggest three MacGuffins for a rural thriller and explain what conflict each one creates.",
@@ -64,7 +76,11 @@
       "id": "low-angle-shot",
       "term": "Low-angle shot",
       "category": "camera",
-      "aliases": ["low angle", "contrapicado", "plano contrapicado"],
+      "aliases": [
+        "low angle",
+        "contrapicado",
+        "plano contrapicado"
+      ],
       "short": "The camera looks up from below.",
       "definition": "A shot taken from a point lower than the subject, with the camera pointing up. It makes the character look bigger, more powerful or more threatening. Its opposite is the high-angle shot.",
       "ask": "Generate an image of the librarian from a low-angle shot, with towering bookshelves behind her, so she looks imposing.",
@@ -75,7 +91,12 @@
       "id": "dutch-angle",
       "term": "Dutch angle",
       "category": "camera",
-      "aliases": ["dutch tilt", "canted angle", "plano holandés", "plano aberrante"],
+      "aliases": [
+        "dutch tilt",
+        "canted angle",
+        "plano holandés",
+        "plano aberrante"
+      ],
       "short": "A tilted horizon: something is wrong.",
       "definition": "A shot where the camera is rolled on its axis, so the horizon runs diagonally across the frame. It conveys unease, imbalance or madness.",
       "ask": "Describe the basement scene as if you were shooting it with a Dutch angle: everything slightly askew.",
@@ -86,7 +107,12 @@
       "id": "depth-of-field",
       "term": "Depth of field",
       "category": "camera",
-      "aliases": ["dof", "bokeh", "shallow focus", "profundidad de campo"],
+      "aliases": [
+        "dof",
+        "bokeh",
+        "shallow focus",
+        "profundidad de campo"
+      ],
       "short": "Which part of the image is in focus.",
       "definition": "The zone of the image, from near to far, that looks sharp. With a shallow depth of field only the subject is in focus and the background blurs; with a deep one, everything is sharp.",
       "ask": "Portrait of an old man reading, with a shallow depth of field: his face sharp and the café behind him out of focus.",
@@ -97,7 +123,11 @@
       "id": "long-take",
       "term": "Long take",
       "category": "camera",
-      "aliases": ["oner", "single take", "plano secuencia"],
+      "aliases": [
+        "oner",
+        "single take",
+        "plano secuencia"
+      ],
       "short": "A whole scene with no cuts.",
       "definition": "A scene shot in one continuous take, with no editing cuts: the camera follows the action from start to finish. It feels like real time and pulls the viewer in.",
       "ask": "Write this chase as if it were a long take: no jumps, following the protagonist step by step.",
@@ -107,7 +137,10 @@
       "id": "rule-of-thirds",
       "term": "Rule of thirds",
       "category": "design",
-      "aliases": ["thirds", "regla de los tercios"],
+      "aliases": [
+        "thirds",
+        "regla de los tercios"
+      ],
       "short": "Don't put the important thing dead centre.",
       "definition": "Split the image into nine equal parts with two horizontal and two vertical lines. Placing the main element on one of those lines or where they cross usually gives a livelier composition than centring it.",
       "ask": "Poster with the lighthouse on the right third and the sea filling the rest, following the rule of thirds.",
@@ -118,7 +151,10 @@
       "id": "kerning",
       "term": "Kerning",
       "category": "design",
-      "aliases": ["letter spacing", "interletraje"],
+      "aliases": [
+        "letter spacing",
+        "interletraje"
+      ],
       "short": "The space between two specific letters.",
       "definition": "Adjusting the space between specific pairs of letters so the text looks even. In \"AV\", for example, the letters are pulled closer together, because otherwise there seems to be a gap.",
       "ask": "Check the kerning of the cover title: \"AVENTURA\" has gaps between the A and the V.",
@@ -129,7 +165,10 @@
       "id": "negative-space",
       "term": "Negative space",
       "category": "design",
-      "aliases": ["white space", "espacio negativo"],
+      "aliases": [
+        "white space",
+        "espacio negativo"
+      ],
       "short": "Empty space is part of the design too.",
       "definition": "The empty space around the elements of a composition. Used on purpose, it gives room to breathe, guides the eye and can even draw shapes of its own.",
       "ask": "Design a minimalist cover with lots of negative space: one small figure at the bottom and the rest empty.",
@@ -139,7 +178,10 @@
       "id": "complementary-colours",
       "term": "Complementary colours",
       "category": "design",
-      "aliases": ["complementary colors", "colores complementarios"],
+      "aliases": [
+        "complementary colors",
+        "colores complementarios"
+      ],
       "short": "Colours opposite each other on the colour wheel.",
       "definition": "Pairs of colours on opposite sides of the colour wheel, such as blue and orange or red and green. Together they create the strongest contrast and make each other stand out.",
       "ask": "Night-time illustration with a complementary colour palette: cold blues and a single orange window.",

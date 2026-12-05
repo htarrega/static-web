@@ -47,11 +47,11 @@
       if (!items.length) return;
       shown += items.length;
       var sec = el('section', 'cat'), head = el('div', 'cat-head'), grid = el('div', 'grid');
-      head.append(el('span', 'sw c-' + cat.color), el('h2', null, cat.name), el('small', null, cat.blurb));
+      head.append(el('span', 'sw c-' + cat.slot), el('h2', null, cat.name), el('small', null, cat.blurb));
       items.forEach(function (x) {
         var c = x.c, a = el('a', 'tile press');
         a.href = '#c/' + c.id;
-        a.append(highlight(el('span', 'k c-' + cat.color), c.term, q), el('span', 's', c.short));
+        a.append(highlight(el('span', 'k c-' + cat.slot), c.term, q), el('span', 's', c.short));
         if (c.doodle) a.append(el('span', 'pic', '✎ with drawing'));
         grid.append(a);
       });
@@ -75,18 +75,31 @@
     var c = byId[id]; if (!c) return;
     var cat = cats[c.category], dlg = $('#card');
     current = c;
-    $('#c-cat').textContent = cat.name; $('#c-cat').className = 'badge c-' + cat.color;
+    $('#c-cat').textContent = cat.name; $('#c-cat').className = 'badge c-' + cat.slot;
     $('#c-term').textContent = c.term;
     $('#c-aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
     $('#c-def').textContent = c.definition;
-    $('#c-fig').hidden = !c.doodle;
-    if (c.doodle) { $('#c-img').src = 'doodles/' + c.doodle; $('#c-img').alt = 'Drawing: ' + c.term; }
+    showDoodle(c);
     $('#c-ask-box').hidden = !c.ask;
     $('#c-ask').textContent = c.ask ? '“' + c.ask + '”' : '';
     $('#c-copy').textContent = 'Copy';
     document.title = c.term + ' · Conceptos';
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
+  }
+  // Doodles are inlined (not <img>) so their strokes and fills follow the theme's CSS variables.
+  var svgCache = {};
+  function showDoodle(c) {
+    var fig = $('#c-fig');
+    fig.hidden = !c.doodle; fig.textContent = '';
+    if (!c.doodle) return;
+    (svgCache[c.doodle] = svgCache[c.doodle] || fetch('doodles/' + c.doodle).then(function (r) { return r.text(); }))
+      .then(function (txt) {
+        if (current !== c) return; // the user moved on meanwhile
+        fig.innerHTML = txt; // local, trusted files from doodles/
+        var svg = fig.querySelector('svg');
+        svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Drawing: ' + c.term);
+      });
   }
   function close() {
     var dlg = $('#card'); if (dlg.open) dlg.close();
@@ -161,6 +174,17 @@
     });
   }
 
+  // ---------- theme credit (only with ?theme=, to compare palettes side by side) ----------
+  function themeBar() {
+    var t = document.documentElement.dataset.theme; if (!t) return;
+    var cs = getComputedStyle(document.documentElement), bar = el('div', 'themebar'), sws = el('span', 'sws');
+    (cs.getPropertyValue('--swatches') || '').trim().split(/\s+/).filter(Boolean).forEach(function (v) {
+      var i = el('i'); i.style.background = v; i.title = v; sws.append(i);
+    });
+    bar.append(el('span', null, '[theme: ' + (cs.getPropertyValue('--theme-name').trim().replace(/^"|"$/g, '') || t) + ']'), sws);
+    document.querySelector('footer').append(bar);
+  }
+
   // ---------- boot ----------
   fetch('concepts.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     data = d;
@@ -173,7 +197,7 @@
         .map(function (c) { return c.id; });
     });
     $('#eyebrow').textContent = '[glossary] · [' + order.length + ' concepts] · [' + d.categories.length + ' categories]';
-    chips(); setupForms(); today(); render(); route();
+    chips(); setupForms(); today(); render(); route(); themeBar();
 
     $('#q').addEventListener('input', render);
     document.querySelectorAll('[data-random]').forEach(function (b) { b.onclick = random; });

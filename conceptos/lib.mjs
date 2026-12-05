@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 export const ROOT = dirname(fileURLToPath(import.meta.url));
 export const DATA = join(ROOT, 'concepts.json');
 export const INBOX = join(ROOT, 'inbox', 'pending.json');
-export const COLORS = ['red', 'blue', 'green', 'yellow'];
+export const SLOTS = [1, 2, 3, 4];
 
 export const slug = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -25,7 +25,7 @@ export async function validate(data) {
   for (const c of data.categories || []) {
     if (!c.id || !c.name) errs.push(`category without id or name: ${JSON.stringify(c)}`);
     if (catIds.has(c.id)) errs.push(`duplicate category: ${c.id}`);
-    if (!COLORS.includes(c.color)) errs.push(`category ${c.id}: color must be one of ${COLORS.join(', ')}`);
+    if (!SLOTS.includes(c.slot)) errs.push(`category ${c.id}: slot must be one of ${SLOTS.join(', ')} (the theme's category colour)`);
     catIds.add(c.id);
   }
   for (const c of data.concepts || []) {

@@ -9,6 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>
+/* Optional colour theme: ?theme=adobe|darkroom|cobalt loads themes/<name>.css on top of tokens.css. */
+(function(){var t=new URLSearchParams(location.search).get('theme');
+if(!t||!/^[a-z-]+$/.test(t))return;
+document.documentElement.dataset.theme=t;
+document.write('<link rel="stylesheet" href="themes/'+t+'.css">');})();
+</script>
 </head>
 <body>
 <header class="topbar"><div class="in">
@@ -96,7 +103,7 @@
   <h2 id="c-term"></h2>
   <p class="aka" id="c-aka"></p>
   <p class="def" id="c-def"></p>
-  <figure class="doodle" id="c-fig" hidden><img id="c-img" alt=""></figure>
+  <figure class="doodle" id="c-fig" hidden></figure>
   <div class="ask" id="c-ask-box">
     <div class="ask-head"><b>Ask it like this</b><button type="button" class="press btn sm yellow" id="c-copy">Copy</button></div>
     <p id="c-ask"></p>

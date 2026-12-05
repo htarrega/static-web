@@ -14,7 +14,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT) || 8787;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 // Only these are served: tooling, the inbox and the README stay private.
-const PUBLIC = /^\/(index\.html|styles\.css|tokens\.css|app\.js|concepts\.json|doodles\/[\w.-]+\.(svg|png|jpg|webp))$/;
+const PUBLIC = /^\/(index\.html|styles\.css|tokens\.css|app\.js|concepts\.json|themes\/[\w-]+\.css|doodles\/[\w.-]+\.(svg|png|jpg|webp))$/;
 
 const lastHit = new Map(); // ip -> timestamp, crude anti-flood
 
