@@ -1,9 +1,9 @@
 # conceptos
 
-The **Conceptos** site ("No puedes pedirle a tu IA lo que no conoces"): a visual
-glossary of words worth knowing in order to ask an AI for things. The site is
-in Spanish; everything else in this folder (code, tooling, docs, ids) is in
-English. It uses the same visual system as the `ai-and-narrative` workshop
+The **Conceptos** site ("You can't ask your AI for what you don't know"): a
+visual glossary of words worth knowing in order to ask an AI for things.
+Everything is in English (page, concepts, code, docs); only the name stays
+Spanish. Spanish terms are kept as aliases so they still match in search. It uses the same visual system as the `ai-and-narrative` workshop
 (`tokens.css` is a copy of its tokens).
 
 ## Run locally
@@ -31,14 +31,14 @@ not work from `file://`. Proposals are only received while `server.mjs` runs.
 
 ```jsonc
 {
-  "id": "contrapicado",               // unique slug; used in the URL: #c/contrapicado
-  "term": "Contrapicado",             // shown on the site → Spanish
+  "id": "low-angle-shot",             // unique slug; used in the URL: #c/low-angle-shot
+  "term": "Low-angle shot",
   "category": "camera",               // id of an existing category
-  "aliases": ["low angle"],           // optional; also searched
-  "short": "La cámara mira desde abajo hacia arriba.",   // ≤ 90 chars, shown on the tile
+  "aliases": ["contrapicado"],        // optional; also searched
+  "short": "The camera looks up from below.",   // ≤ 90 chars, shown on the tile
   "definition": "Two or three sentences.",
-  "ask": "Example request to an AI using the word.",     // optional, "Pídeselo así"
-  "doodle": "contrapicado.svg",       // optional, in doodles/
+  "ask": "Example request to an AI using the word.",     // optional, "Ask it like this"
+  "doodle": "low-angle-shot.svg",       // optional, in doodles/
   "added": "2026-12-05"
 }
 ```
@@ -47,11 +47,11 @@ Category colours: `red`, `blue`, `green`, `yellow`.
 
 ## Adding a word (you or an agent)
 
-    node conceptos/concepts.mjs add --term "Plano cenital" --category camera \
-      --short "La cámara mira desde justo encima." \
-      --definition "Plano tomado en vertical, desde arriba…" \
-      --ask "Ilustra la mesa de trabajo en plano cenital." \
-      --aliases "top shot, vista de pájaro"
+    node conceptos/concepts.mjs add --term "Overhead shot" --category camera \
+      --short "The camera looks straight down." \
+      --definition "A shot taken vertically, from directly above…" \
+      --ask "Illustrate the desk from an overhead shot." \
+      --aliases "top shot, bird's-eye view, plano cenital"
 
 Or edit `concepts.json` by hand and run:
 
@@ -62,7 +62,7 @@ the file is left untouched.
 
 ## Reviewing proposals
 
-The "¿Echas en falta una palabra?" form writes to `inbox/pending.json`.
+The "Missing a word?" form writes to `inbox/pending.json`.
 Nothing is published automatically:
 
     node conceptos/concepts.mjs pending
@@ -78,7 +78,7 @@ Narrative concepts are explained fine in words. Style:
 
 - SVG, `viewBox="0 0 240 160"`, black stroke, `stroke-width="3"`, round caps and joins.
 - At most one or two fills from the palette (`#FFEB3B`, `#FF5252`, `#2196F3`, `#4CAF50`).
-- A `<title>` describing the drawing in one sentence (accessibility; Spanish, it is page content).
+- A `<title>` describing the drawing in one sentence (accessibility).
 - Simple, hand-drawn-looking shapes: stick figures, no detail.
 
 ## Not done yet

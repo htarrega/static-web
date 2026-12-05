@@ -20,7 +20,6 @@ Usage: node conceptos/concepts.mjs <command> [options]
                                Publish proposal n (fill in what is missing) and drop it from the inbox
   reject <n>                   Discard proposal n
 
-Concept text (term, short, definition, ask) is shown on the site, so write it in Spanish.
 `;
 
 function parse(argv) {

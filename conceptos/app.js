@@ -43,7 +43,7 @@
         .filter(function (c) { return c.category === cat.id; })
         .map(function (c) { return { c: c, s: score(c, q) }; })
         .filter(function (x) { return x.s > 0; })
-        .sort(function (a, b) { return b.s - a.s || a.c.term.localeCompare(b.c.term, 'es'); });
+        .sort(function (a, b) { return b.s - a.s || a.c.term.localeCompare(b.c.term, 'en'); });
       if (!items.length) return;
       shown += items.length;
       var sec = el('section', 'cat'), head = el('div', 'cat-head'), grid = el('div', 'grid');
@@ -52,7 +52,7 @@
         var c = x.c, a = el('a', 'tile press');
         a.href = '#c/' + c.id;
         a.append(highlight(el('span', 'k c-' + cat.color), c.term, q), el('span', 's', c.short));
-        if (c.doodle) a.append(el('span', 'pic', '✎ con dibujo'));
+        if (c.doodle) a.append(el('span', 'pic', '✎ with drawing'));
         grid.append(a);
       });
       sec.append(head, grid); list.append(sec);
@@ -63,8 +63,8 @@
     if (!shown) {
       var raw = $('#q').value.trim();
       empty.textContent = '';
-      empty.append('No tenemos «' + raw + '» todavía. ');
-      var b = el('a', null, '¿Lo propones?'); b.href = '#proponer';
+      empty.append('We don\'t have "' + raw + '" yet. ');
+      var b = el('a', null, 'Want to suggest it?'); b.href = '#propose';
       b.onclick = function () { $('#p-term').value = raw; setTimeout(function () { $('#p-def').focus(); }, 300); };
       empty.append(b);
     }
@@ -77,13 +77,13 @@
     current = c;
     $('#c-cat').textContent = cat.name; $('#c-cat').className = 'badge c-' + cat.color;
     $('#c-term').textContent = c.term;
-    $('#c-aka').textContent = (c.aliases || []).length ? 'También: ' + c.aliases.join(' · ') : '';
+    $('#c-aka').textContent = (c.aliases || []).length ? 'Also: ' + c.aliases.join(' · ') : '';
     $('#c-def').textContent = c.definition;
     $('#c-fig').hidden = !c.doodle;
-    if (c.doodle) { $('#c-img').src = 'doodles/' + c.doodle; $('#c-img').alt = 'Dibujo: ' + c.term; }
+    if (c.doodle) { $('#c-img').src = 'doodles/' + c.doodle; $('#c-img').alt = 'Drawing: ' + c.term; }
     $('#c-ask-box').hidden = !c.ask;
-    $('#c-ask').textContent = c.ask ? '«' + c.ask + '»' : '';
-    $('#c-copy').textContent = 'Copiar';
+    $('#c-ask').textContent = c.ask ? '“' + c.ask + '”' : '';
+    $('#c-copy').textContent = 'Copy';
     document.title = c.term + ' · Conceptos';
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
@@ -123,33 +123,33 @@
   function setupForms() {
     var sel = $('#p-cat');
     data.categories.forEach(function (c) { var o = el('option', null, c.name); o.value = c.id; sel.append(o); });
-    var o = el('option', null, 'Otra / no sé'); o.value = ''; sel.append(o);
+    var o = el('option', null, 'Other / not sure'); o.value = ''; sel.append(o);
 
     $('#daily-form').onsubmit = function (e) {
       e.preventDefault();
-      toast('¡Gracias! Esto aún no funciona: pronto podrás apuntarte.');
+      toast('Thanks! This doesn\'t work yet: you\'ll be able to sign up soon.');
     };
 
     $('#propose-form').onsubmit = function (e) {
       e.preventDefault();
       var f = e.target, term = f.term.value.trim();
-      if (!term) { toast('Escribe al menos el concepto.', true); f.term.focus(); return; }
+      if (!term) { toast('Please write at least the concept.', true); f.term.focus(); return; }
       var btn = f.querySelector('button'); btn.disabled = true;
       fetch(API + '/propose', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ term: term, definition: f.definition.value.trim(), category: f.category.value, name: f.name.value.trim(), website: f.website.value })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        f.reset(); toast('¡Recibido! Lo revisaremos antes de publicarlo.');
+        f.reset(); toast('Got it! We\'ll review it before publishing.');
       }).catch(function () {
-        toast('No se ha podido enviar ahora mismo. Prueba más tarde.', true);
+        toast('Couldn\'t send it right now. Please try again later.', true);
       }).then(function () { btn.disabled = false; });
     };
   }
 
   function chips() {
     var box = $('#chips');
-    [{ id: 'all', name: 'Todas' }].concat(data.categories).forEach(function (c) {
+    [{ id: 'all', name: 'All' }].concat(data.categories).forEach(function (c) {
       var b = el('button', 'chip press', c.name); b.type = 'button';
       b.setAttribute('aria-pressed', c.id === activeCat);
       b.onclick = function () {
@@ -169,10 +169,10 @@
     // Stable order: by category as listed, then alphabetically. Used by prev/next and the daily pick.
     order = d.categories.flatMap(function (cat) {
       return d.concepts.filter(function (c) { return c.category === cat.id; })
-        .sort(function (a, b) { return a.term.localeCompare(b.term, 'es'); })
+        .sort(function (a, b) { return a.term.localeCompare(b.term, 'en'); })
         .map(function (c) { return c.id; });
     });
-    $('#eyebrow').textContent = '[glosario] · [' + order.length + ' conceptos] · [' + d.categories.length + ' categorías]';
+    $('#eyebrow').textContent = '[glossary] · [' + order.length + ' concepts] · [' + d.categories.length + ' categories]';
     chips(); setupForms(); today(); render(); route();
 
     $('#q').addEventListener('input', render);
@@ -186,7 +186,7 @@
       if (e.target === this && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) close();
     });
     $('#c-copy').onclick = function () {
-      navigator.clipboard.writeText(current.ask).then(function () { $('#c-copy').textContent = '¡Copiado!'; });
+      navigator.clipboard.writeText(current.ask).then(function () { $('#c-copy').textContent = 'Copied!'; });
     };
     window.addEventListener('hashchange', route);
     document.addEventListener('keydown', function (e) {
@@ -195,6 +195,6 @@
       }
     });
   }).catch(function () {
-    $('#list').textContent = 'No se han podido cargar los conceptos. Si abriste el archivo directamente, arranca el servidor: node conceptos/server.mjs';
+    $('#list').textContent = 'Could not load the concepts. If you opened the file directly, start the server: node conceptos/server.mjs';
   });
 })();

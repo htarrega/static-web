@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <title>El encuadre está inclinado, así que el horizonte y la casa quedan torcidos</title>
+  <title>The frame is tilted, so the horizon and the house are askew</title>
   <!-- straight frame for reference -->
   <rect x="34" y="22" width="172" height="116" stroke-dasharray="4 7" stroke-width="2"/>
   <g transform="rotate(-14 120 80)">

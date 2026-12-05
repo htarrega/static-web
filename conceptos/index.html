@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conceptos</title>
-<meta name="description" content="Conceptos de narrativa, cámara y diseño explicados en dos frases, para saber qué pedirle a una IA.">
+<meta name="description" content="Narrative, camera and design concepts explained in two sentences, so you know what to ask an AI for.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -13,30 +13,30 @@
 <body>
 <header class="topbar"><div class="in">
   <a class="brand" href="./">[conceptos]</a>
-  <button type="button" class="press rnd" data-random>🎲 Al azar</button>
+  <button type="button" class="press rnd" data-random>🎲 Random</button>
 </div></header>
 
 <main>
   <div class="hero">
-    <div class="eyebrow" id="eyebrow">[glosario]</div>
+    <div class="eyebrow" id="eyebrow">[glossary]</div>
     <h1>Conceptos</h1>
-    <p class="tag">No puedes pedirle a tu IA lo que no conoces.</p>
-    <p class="lead">Una IA hace mucho mejor lo que le pides cuando sabes cómo se llama. Aquí tienes esas palabras, explicadas en dos frases y con un ejemplo de cómo usarlas.</p>
+    <p class="tag">You can't ask your AI for what you don't know.</p>
+    <p class="lead">An AI does a much better job when you know what the thing you want is called. Here are those words, explained in two sentences, each with an example of how to use it.</p>
   </div>
 
   <div class="finder">
     <label class="search press" for="q">
-      <span class="sr">Buscar un concepto</span>
+      <span class="sr">Search for a concept</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-      <input id="q" type="search" placeholder="Busca: contrapicado, kerning, narrador…" autocomplete="off" spellcheck="false">
+      <input id="q" type="search" placeholder="Search: low angle, kerning, narrator…" autocomplete="off" spellcheck="false">
     </label>
-    <button type="button" class="press btn big blue" data-random>🎲 Un concepto al azar</button>
+    <button type="button" class="press btn big blue" data-random>🎲 A random concept</button>
   </div>
 
-  <div class="chips" role="group" aria-label="Filtrar por categoría" id="chips"></div>
+  <div class="chips" role="group" aria-label="Filter by category" id="chips"></div>
 
   <section class="today" id="today" hidden>
-    <b class="t">Concepto del día</b>
+    <b class="t">Concept of the day</b>
     <a class="today-in" id="today-link" href="#">
       <span class="today-term" id="today-term"></span>
       <span class="today-short" id="today-short"></span>
@@ -47,41 +47,41 @@
   <p class="empty" id="empty" hidden></p>
 
   <section class="panel daily" id="daily">
-    <div class="sec-head"><span class="num">@</span><h2>Un concepto al día en tu correo</h2></div>
-    <p>Cada mañana, una palabra nueva con su definición y un ejemplo para usarla con tu IA. Nada más.</p>
+    <div class="sec-head"><span class="num">@</span><h2>One concept a day in your inbox</h2></div>
+    <p>Every morning, a new word with its definition and an example of how to use it with your AI. That's all.</p>
     <form id="daily-form" class="row" novalidate>
-      <label class="sr" for="daily-email">Tu correo</label>
-      <input id="daily-email" type="email" placeholder="tu@correo.com" autocomplete="email" required>
-      <button class="press btn yellow" type="submit">Apuntarme</button>
+      <label class="sr" for="daily-email">Your email</label>
+      <input id="daily-email" type="email" placeholder="you@email.com" autocomplete="email" required>
+      <button class="press btn yellow" type="submit">Sign me up</button>
     </form>
-    <p class="fine">Aún no está activo: de momento no guardamos ningún correo.</p>
+    <p class="fine">Not active yet: for now no email address is stored.</p>
   </section>
 
-  <section class="panel propose" id="proponer">
-    <div class="sec-head"><span class="num">+</span><h2>¿Echas en falta una palabra?</h2></div>
-    <p>Proponla. La revisamos a mano antes de publicarla, así que no aparecerá al momento.</p>
+  <section class="panel propose" id="propose">
+    <div class="sec-head"><span class="num">+</span><h2>Missing a word?</h2></div>
+    <p>Suggest it. Every suggestion is reviewed by hand before it goes up, so it won't appear straight away.</p>
     <form id="propose-form" novalidate>
       <div class="field">
-        <label for="p-term">Concepto</label>
-        <input id="p-term" name="term" required maxlength="80" placeholder="Por ejemplo: plano cenital">
+        <label for="p-term">Concept</label>
+        <input id="p-term" name="term" required maxlength="80" placeholder="For example: overhead shot">
       </div>
       <div class="field">
-        <label for="p-def">¿Qué significa? <small>(con tus palabras, aunque no estés seguro)</small></label>
+        <label for="p-def">What does it mean? <small>(in your own words, even if you're not sure)</small></label>
         <textarea id="p-def" name="definition" rows="3" maxlength="800"></textarea>
       </div>
       <div class="field two">
         <div>
-          <label for="p-cat">Categoría</label>
+          <label for="p-cat">Category</label>
           <select id="p-cat" name="category"></select>
         </div>
         <div>
-          <label for="p-name">Tu nombre <small>(opcional)</small></label>
+          <label for="p-name">Your name <small>(optional)</small></label>
           <input id="p-name" name="name" maxlength="60" autocomplete="name">
         </div>
       </div>
       <!-- honeypot: humans don't see it, bots fill it -->
-      <div class="hp" aria-hidden="true"><label>Web <input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="press btn green" type="submit">Enviar propuesta</button>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="press btn green" type="submit">Send suggestion</button>
     </form>
   </section>
 
@@ -91,20 +91,20 @@
 <dialog id="card" aria-labelledby="c-term">
   <div class="c-top">
     <span class="badge" id="c-cat"></span>
-    <button type="button" class="press x" id="c-close" aria-label="Cerrar">✕</button>
+    <button type="button" class="press x" id="c-close" aria-label="Close">✕</button>
   </div>
   <h2 id="c-term"></h2>
   <p class="aka" id="c-aka"></p>
   <p class="def" id="c-def"></p>
   <figure class="doodle" id="c-fig" hidden><img id="c-img" alt=""></figure>
   <div class="ask" id="c-ask-box">
-    <div class="ask-head"><b>Pídeselo así</b><button type="button" class="press btn sm yellow" id="c-copy">Copiar</button></div>
+    <div class="ask-head"><b>Ask it like this</b><button type="button" class="press btn sm yellow" id="c-copy">Copy</button></div>
     <p id="c-ask"></p>
   </div>
   <div class="c-nav">
-    <button type="button" class="press btn" id="c-prev" aria-label="Anterior">←<span class="w"> Anterior</span></button>
-    <button type="button" class="press btn blue" data-random>🎲 Otro</button>
-    <button type="button" class="press btn" id="c-next" aria-label="Siguiente"><span class="w">Siguiente </span>→</button>
+    <button type="button" class="press btn" id="c-prev" aria-label="Previous">←<span class="w"> Previous</span></button>
+    <button type="button" class="press btn blue" data-random>🎲 Another</button>
+    <button type="button" class="press btn" id="c-next" aria-label="Next"><span class="w">Next </span>→</button>
   </div>
 </dialog>
 

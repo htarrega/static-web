@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <title>Un encuadre dividido en nueve partes con el faro sobre la línea de la derecha</title>
+  <title>A frame split into nine parts with the lighthouse on the right-hand line</title>
   <rect x="24" y="14" width="192" height="132" fill="#fff"/>
   <!-- sea -->
   <path d="M24 102 Q50 97 76 102 T128 102 T180 102 T216 101" />

@@ -2,192 +2,147 @@
   "categories": [
     {
       "id": "narrative",
-      "name": "Narrativa",
-      "blurb": "Cómo se construye una historia",
+      "name": "Narrative",
+      "blurb": "How a story is built",
       "color": "red"
     },
     {
       "id": "camera",
-      "name": "Cámara y plano",
-      "blurb": "Desde dónde miramos la escena",
+      "name": "Camera & shot",
+      "blurb": "Where we look at the scene from",
       "color": "blue"
     },
     {
       "id": "design",
-      "name": "Diseño visual",
-      "blurb": "Cómo se ordena lo que se ve",
+      "name": "Visual design",
+      "blurb": "How what we see is arranged",
       "color": "green"
     }
   ],
   "concepts": [
     {
-      "id": "pistola-de-chejov",
-      "term": "Pistola de Chéjov",
+      "id": "chekhovs-gun",
+      "term": "Chekhov's gun",
       "category": "narrative",
-      "aliases": [
-        "Chekhov's gun",
-        "chejov",
-        "chekhov"
-      ],
-      "short": "Si algo aparece, tiene que servir para algo.",
-      "definition": "Principio según el cual cada elemento que se presenta en una historia debe tener una función más adelante. Si en el primer acto hay una pistola colgada en la pared, en el tercero tiene que dispararse.",
-      "ask": "Revisa mi capítulo y señala qué objetos o detalles planto que luego no uso, como si aplicaras la pistola de Chéjov.",
+      "aliases": ["pistola de Chéjov", "chekov", "chejov"],
+      "short": "If something shows up, it has to matter.",
+      "definition": "The principle that every element introduced in a story should pay off later. If there is a gun hanging on the wall in the first act, it has to go off by the third.",
+      "ask": "Go through my chapter and point out the objects or details I set up and never use, as if you were applying Chekhov's gun.",
       "added": "2026-12-05"
     },
     {
       "id": "in-medias-res",
       "term": "In medias res",
       "category": "narrative",
-      "aliases": [
-        "en mitad de la acción"
-      ],
-      "short": "Empezar la historia ya en marcha.",
-      "definition": "Arrancar la narración en mitad de la acción, sin presentaciones, y contar lo que pasó antes más tarde, poco a poco o con saltos atrás.",
-      "ask": "Reescribe este comienzo in medias res: que el lector entre en plena discusión y descubra el contexto después.",
+      "aliases": ["in the middle of things", "en mitad de la acción"],
+      "short": "Starting the story already in motion.",
+      "definition": "Opening the narrative in the middle of the action, with no introductions, and filling in what happened before later on, bit by bit or through flashbacks.",
+      "ask": "Rewrite this opening in medias res: drop the reader into the middle of the argument and let them work out the context afterwards.",
       "added": "2026-12-05"
     },
     {
-      "id": "narrador-no-fiable",
-      "term": "Narrador no fiable",
+      "id": "unreliable-narrator",
+      "term": "Unreliable narrator",
       "category": "narrative",
-      "aliases": [
-        "unreliable narrator",
-        "narrador poco fiable"
-      ],
-      "short": "Quien cuenta la historia no te dice toda la verdad.",
-      "definition": "Narrador cuya versión de los hechos no podemos creer del todo: miente, se engaña, recuerda mal o no entiende lo que ve. El lector acaba leyendo entre líneas.",
-      "ask": "Cuenta esta escena con un narrador no fiable que se justifica a sí mismo; deja pistas para que el lector sospeche.",
+      "aliases": ["narrador no fiable", "narrador poco fiable"],
+      "short": "Whoever tells the story isn't telling you the whole truth.",
+      "definition": "A narrator whose account we can't fully trust: they lie, fool themselves, misremember or don't understand what they see. The reader ends up reading between the lines.",
+      "ask": "Tell this scene through an unreliable narrator who keeps justifying themselves; leave clues so the reader grows suspicious.",
       "added": "2026-12-05"
     },
     {
       "id": "macguffin",
       "term": "MacGuffin",
       "category": "narrative",
-      "aliases": [
-        "mcguffin",
-        "macgufin"
-      ],
-      "short": "El objeto que todos persiguen y que en el fondo da igual.",
-      "definition": "Objeto, secreto u objetivo que mueve a los personajes y pone en marcha la trama, aunque su naturaleza concreta importa poco. Lo que cuenta es lo que la gente hace por conseguirlo.",
-      "ask": "Propón tres MacGuffins para un thriller rural y explica qué conflicto genera cada uno.",
+      "aliases": ["mcguffin"],
+      "short": "The thing everyone chases, which doesn't really matter.",
+      "definition": "An object, secret or goal that drives the characters and sets the plot in motion, even though what it actually is hardly matters. What counts is what people do to get it.",
+      "ask": "Suggest three MacGuffins for a rural thriller and explain what conflict each one creates.",
       "added": "2026-12-05"
     },
     {
-      "id": "contrapicado",
-      "term": "Contrapicado",
+      "id": "low-angle-shot",
+      "term": "Low-angle shot",
       "category": "camera",
-      "aliases": [
-        "low angle",
-        "low-angle shot",
-        "plano contrapicado"
-      ],
-      "short": "La cámara mira desde abajo hacia arriba.",
-      "definition": "Plano tomado desde un punto más bajo que el sujeto, con la cámara apuntando hacia arriba. Hace que el personaje parezca más grande, poderoso o amenazante. Su contrario es el picado.",
-      "ask": "Genera una imagen de la bibliotecaria en contrapicado, con el techo de estanterías detrás, para que imponga.",
-      "doodle": "contrapicado.svg",
+      "aliases": ["low angle", "contrapicado", "plano contrapicado"],
+      "short": "The camera looks up from below.",
+      "definition": "A shot taken from a point lower than the subject, with the camera pointing up. It makes the character look bigger, more powerful or more threatening. Its opposite is the high-angle shot.",
+      "ask": "Generate an image of the librarian from a low-angle shot, with towering bookshelves behind her, so she looks imposing.",
+      "doodle": "low-angle-shot.svg",
       "added": "2026-12-05"
     },
     {
-      "id": "plano-holandes",
-      "term": "Plano holandés",
+      "id": "dutch-angle",
+      "term": "Dutch angle",
       "category": "camera",
-      "aliases": [
-        "dutch angle",
-        "dutch tilt",
-        "plano aberrante",
-        "plano inclinado"
-      ],
-      "short": "El horizonte torcido: algo no va bien.",
-      "definition": "Plano en el que la cámara se inclina sobre su eje, de modo que el horizonte queda en diagonal. Transmite inquietud, desequilibrio o locura.",
-      "ask": "Describe la escena del sótano como si la rodaras en plano holandés: todo ligeramente torcido.",
-      "doodle": "plano-holandes.svg",
+      "aliases": ["dutch tilt", "canted angle", "plano holandés", "plano aberrante"],
+      "short": "A tilted horizon: something is wrong.",
+      "definition": "A shot where the camera is rolled on its axis, so the horizon runs diagonally across the frame. It conveys unease, imbalance or madness.",
+      "ask": "Describe the basement scene as if you were shooting it with a Dutch angle: everything slightly askew.",
+      "doodle": "dutch-angle.svg",
       "added": "2026-12-05"
     },
     {
-      "id": "profundidad-de-campo",
-      "term": "Profundidad de campo",
+      "id": "depth-of-field",
+      "term": "Depth of field",
       "category": "camera",
-      "aliases": [
-        "depth of field",
-        "bokeh",
-        "fondo desenfocado",
-        "dof"
-      ],
-      "short": "Qué parte de la imagen está enfocada.",
-      "definition": "Zona de la imagen, de cerca a lejos, que aparece nítida. Con poca profundidad de campo solo el sujeto está enfocado y el fondo se difumina; con mucha, todo se ve nítido.",
-      "ask": "Retrato de un anciano leyendo, con poca profundidad de campo: el rostro nítido y la cafetería del fondo desenfocada.",
-      "doodle": "profundidad-de-campo.svg",
+      "aliases": ["dof", "bokeh", "shallow focus", "profundidad de campo"],
+      "short": "Which part of the image is in focus.",
+      "definition": "The zone of the image, from near to far, that looks sharp. With a shallow depth of field only the subject is in focus and the background blurs; with a deep one, everything is sharp.",
+      "ask": "Portrait of an old man reading, with a shallow depth of field: his face sharp and the café behind him out of focus.",
+      "doodle": "depth-of-field.svg",
       "added": "2026-12-05"
     },
     {
-      "id": "plano-secuencia",
-      "term": "Plano secuencia",
+      "id": "long-take",
+      "term": "Long take",
       "category": "camera",
-      "aliases": [
-        "long take",
-        "oner",
-        "toma larga"
-      ],
-      "short": "Toda una escena sin cortes.",
-      "definition": "Escena rodada en una sola toma continua, sin cortes de montaje: la cámara acompaña la acción de principio a fin. Da sensación de tiempo real y de inmersión.",
-      "ask": "Escribe esta persecución como si fuera un plano secuencia: sin saltos, siguiendo a la protagonista paso a paso.",
+      "aliases": ["oner", "single take", "plano secuencia"],
+      "short": "A whole scene with no cuts.",
+      "definition": "A scene shot in one continuous take, with no editing cuts: the camera follows the action from start to finish. It feels like real time and pulls the viewer in.",
+      "ask": "Write this chase as if it were a long take: no jumps, following the protagonist step by step.",
       "added": "2026-12-05"
     },
     {
-      "id": "regla-de-los-tercios",
-      "term": "Regla de los tercios",
+      "id": "rule-of-thirds",
+      "term": "Rule of thirds",
       "category": "design",
-      "aliases": [
-        "rule of thirds",
-        "tercios"
-      ],
-      "short": "No pongas lo importante justo en el centro.",
-      "definition": "Divide la imagen con dos líneas horizontales y dos verticales en nueve partes iguales. Colocar el elemento principal sobre una de esas líneas o en sus cruces suele dar una composición más viva que centrarlo.",
-      "ask": "Cartel con el faro en el tercio derecho y el mar ocupando el resto, siguiendo la regla de los tercios.",
-      "doodle": "regla-de-los-tercios.svg",
+      "aliases": ["thirds", "regla de los tercios"],
+      "short": "Don't put the important thing dead centre.",
+      "definition": "Split the image into nine equal parts with two horizontal and two vertical lines. Placing the main element on one of those lines or where they cross usually gives a livelier composition than centring it.",
+      "ask": "Poster with the lighthouse on the right third and the sea filling the rest, following the rule of thirds.",
+      "doodle": "rule-of-thirds.svg",
       "added": "2026-12-05"
     },
     {
       "id": "kerning",
       "term": "Kerning",
       "category": "design",
-      "aliases": [
-        "interletraje",
-        "espaciado entre letras",
-        "interletrado"
-      ],
-      "short": "El espacio entre dos letras concretas.",
-      "definition": "Ajuste del espacio entre pares de letras específicos para que el texto se vea uniforme. Por ejemplo, en «AV» las letras se acercan porque, si no, parece que hay un hueco.",
-      "ask": "Revisa el kerning del título de la portada: «AVENTURA» tiene huecos entre la A y la V.",
+      "aliases": ["letter spacing", "interletraje"],
+      "short": "The space between two specific letters.",
+      "definition": "Adjusting the space between specific pairs of letters so the text looks even. In \"AV\", for example, the letters are pulled closer together, because otherwise there seems to be a gap.",
+      "ask": "Check the kerning of the cover title: \"AVENTURA\" has gaps between the A and the V.",
       "doodle": "kerning.svg",
       "added": "2026-12-05"
     },
     {
-      "id": "espacio-negativo",
-      "term": "Espacio negativo",
+      "id": "negative-space",
+      "term": "Negative space",
       "category": "design",
-      "aliases": [
-        "negative space",
-        "espacio en blanco",
-        "white space"
-      ],
-      "short": "El vacío también es parte del diseño.",
-      "definition": "Espacio vacío que rodea a los elementos de una composición. Usado a propósito, da aire, dirige la mirada e incluso puede dibujar formas por sí mismo.",
-      "ask": "Diseña una portada minimalista con mucho espacio negativo: una sola figura pequeña abajo y el resto vacío.",
+      "aliases": ["white space", "espacio negativo"],
+      "short": "Empty space is part of the design too.",
+      "definition": "The empty space around the elements of a composition. Used on purpose, it gives room to breathe, guides the eye and can even draw shapes of its own.",
+      "ask": "Design a minimalist cover with lots of negative space: one small figure at the bottom and the rest empty.",
       "added": "2026-12-05"
     },
     {
-      "id": "colores-complementarios",
-      "term": "Colores complementarios",
+      "id": "complementary-colours",
+      "term": "Complementary colours",
       "category": "design",
-      "aliases": [
-        "complementary colors",
-        "paleta complementaria",
-        "complementarios"
-      ],
-      "short": "Los colores opuestos en el círculo cromático.",
-      "definition": "Pares de colores situados en lados opuestos del círculo cromático, como azul y naranja o rojo y verde. Juntos crean el máximo contraste y hacen que cada uno resalte más.",
-      "ask": "Ilustración nocturna con paleta de colores complementarios: azules fríos y una única ventana naranja.",
+      "aliases": ["complementary colors", "colores complementarios"],
+      "short": "Colours opposite each other on the colour wheel.",
+      "definition": "Pairs of colours on opposite sides of the colour wheel, such as blue and orange or red and green. Together they create the strongest contrast and make each other stand out.",
+      "ask": "Night-time illustration with a complementary colour palette: cold blues and a single orange window.",
       "added": "2026-12-05"
     }
   ]

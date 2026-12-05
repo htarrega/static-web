@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-  <title>La figura de delante está nítida y las del fondo, borrosas</title>
+  <title>The figure in front is sharp and the ones in the background are blurred</title>
   <defs><filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2"/></filter></defs>
   <!-- background: blurred -->
   <g filter="url(#b)" stroke="#555">
