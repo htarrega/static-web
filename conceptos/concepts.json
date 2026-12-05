@@ -64,6 +64,26 @@
       "id": "simulation-rendering",
       "name": "Simulation & rendering",
       "slot": 1
+    },
+    {
+      "id": "narrator-voice",
+      "name": "Narrator & voice",
+      "slot": 1
+    },
+    {
+      "id": "time-structure",
+      "name": "Time & structure",
+      "slot": 2
+    },
+    {
+      "id": "figures-of-speech",
+      "name": "Figures of speech",
+      "slot": 3
+    },
+    {
+      "id": "theory-effect",
+      "name": "How texts work",
+      "slot": 4
     }
   ],
   "concepts": [
@@ -1335,6 +1355,207 @@
       "category": "simulation-rendering",
       "short": "Rules for how characters walk up, down and slide on inclined ground.",
       "definition": "Decides what happens on slopes: the maximum angle you can walk up, whether speed changes uphill and downhill, whether you slide on steep ground, and how to stay glued to the floor when running down so the character does not bounce off. Small mistakes here are very visible, like a character briefly flying off every downhill.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "unreliable-narrator",
+      "term": "Unreliable narrator",
+      "category": "narrator-voice",
+      "aliases": [
+        "fallible narrator"
+      ],
+      "short": "The person telling the story can't be fully trusted.",
+      "definition": "A narrator whose account the reader learns to doubt, because they lie, misunderstand, forget or flatter themselves. The story is read twice at once: what the narrator says, and what the reader works out is really happening in the gaps. Wayne Booth named it in The Rhetoric of Fiction (1961).",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "focalization",
+      "term": "Focalization",
+      "category": "narrator-voice",
+      "aliases": [
+        "point of view",
+        "focalizer"
+      ],
+      "short": "Whose eyes the story sees through, which isn't always who tells it.",
+      "definition": "Gérard Genette's split of \"point of view\" into two questions: who speaks (the narrator) and who sees (the focalizer). An older narrator can tell a story through what their child self noticed; a story can also switch focalizers chapter by chapter, or refuse to enter anyone's head at all.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "stream-of-consciousness",
+      "term": "Stream of consciousness",
+      "category": "narrator-voice",
+      "aliases": [
+        "interior monologue"
+      ],
+      "short": "Thought written as it comes: unordered, associative, unfinished.",
+      "definition": "A way of rendering a mind from the inside, with memories, sensations and half-sentences tumbling over each other and little or no narrator tidying them up. The phrase comes from the psychologist William James; the modernists turned it into a technique.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "polyphony",
+      "term": "Polyphony",
+      "category": "narrator-voice",
+      "aliases": [
+        "polyphonic novel"
+      ],
+      "short": "Many independent voices, none of them overruled by the author's.",
+      "definition": "Mikhail Bakhtin's term for novels where characters hold their own worldviews at full strength and the author doesn't settle the argument for them. The book becomes a conversation between equals rather than a lecture with illustrations.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "paralipsis",
+      "term": "Paralipsis",
+      "category": "narrator-voice",
+      "aliases": [
+        "narrative withholding"
+      ],
+      "short": "The narrator leaves out something they obviously know.",
+      "definition": "In Genette's narratology, an omission that breaks the story's own rules: we're inside a character's head, yet the one thing they are thinking about is never mentioned. It's the engine of many twist endings, and fair or unfair depending on how well it is hidden.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "in-medias-res",
+      "term": "In medias res",
+      "category": "time-structure",
+      "aliases": [
+        "into the middle of things"
+      ],
+      "short": "The story starts in the middle of the action.",
+      "definition": "Opening at a moment that's already under way and filling in how we got there later. Horace praised Homer for it. It trades orientation for momentum: the reader is confused for a while, on purpose, and reads on to find out.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "frame-story",
+      "term": "Frame story",
+      "category": "time-structure",
+      "aliases": [
+        "frame narrative",
+        "story within a story"
+      ],
+      "short": "An outer story whose characters tell the inner stories.",
+      "definition": "A narrative that exists to contain other narratives: travellers swapping tales, a prisoner talking for her life. The frame gives the inner stories a reason to be told and lets each one comment on the others.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "mise-en-abyme",
+      "term": "Mise en abyme",
+      "category": "time-structure",
+      "aliases": [
+        "play within a play"
+      ],
+      "short": "A smaller copy of the work, placed inside the work.",
+      "definition": "A story, picture or play inside the work that mirrors the work itself, like a shield painted with a smaller shield. André Gide borrowed the term from heraldry. It makes a text reflect on what it is doing, sometimes to vertiginous effect.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "kishotenketsu",
+      "term": "Kishōtenketsu",
+      "category": "time-structure",
+      "aliases": [
+        "four-act structure"
+      ],
+      "short": "A four-part structure built on a twist, not on conflict.",
+      "definition": "The classic structure of Chinese, Korean and Japanese narrative: introduction, development, twist, reconciliation. The third part brings in something unexpected and the fourth shows how it fits with the rest. Conflict can appear, but it isn't what drives the story.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "chekhovs-gun",
+      "term": "Chekhov's gun",
+      "category": "time-structure",
+      "aliases": [
+        "setup and payoff"
+      ],
+      "short": "If a story shows a gun, it should go off.",
+      "definition": "Chekhov's advice that every element in a story should earn its place: don't promise what you won't deliver. It's about relevance rather than foreshadowing; the payoff can be quiet, and plenty of writers break the rule on purpose.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "red-herring",
+      "term": "Red herring",
+      "category": "time-structure",
+      "aliases": [
+        "false clue"
+      ],
+      "short": "A clue planted to send the reader the wrong way.",
+      "definition": "A detail, suspect or theory that looks important and turns out not to be. Good red herrings are fair: on a second reading they still make sense, and the real answer was visible all along.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "chronotope",
+      "term": "Chronotope",
+      "category": "time-structure",
+      "aliases": [
+        "time-space"
+      ],
+      "short": "The way a genre fuses its time and its place.",
+      "definition": "Bakhtin's word for how time and space come bundled together in a story: the road where chance meetings happen, the castle thick with the past, the provincial town where days repeat. Each genre has its own, and changing it changes what can happen.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "zeugma",
+      "term": "Zeugma",
+      "category": "figures-of-speech",
+      "aliases": [
+        "syllepsis"
+      ],
+      "short": "One word doing two jobs, often in two different senses.",
+      "definition": "A single verb or adjective governs two words that need it in different ways, so the sentence trips and the reader smiles. Mostly comic, sometimes sharp, it yokes the trivial and the serious together.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "bathos",
+      "term": "Bathos",
+      "category": "figures-of-speech",
+      "aliases": [
+        "anticlimax"
+      ],
+      "short": "A sudden drop from the lofty to the ridiculous.",
+      "definition": "Building something grand and then deflating it with the trivial. Done by accident it's a failure of tone; done on purpose, it's one of the oldest comic tricks and a way to puncture pomposity.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "pathetic-fallacy",
+      "term": "Pathetic fallacy",
+      "category": "figures-of-speech",
+      "aliases": [
+        "weather as mood"
+      ],
+      "short": "Nature seems to share the characters' feelings.",
+      "definition": "Giving the weather, landscape or objects human emotions: the storm at the tragic moment, the sun at the wedding. John Ruskin coined the term in 1856 as a criticism; writers use it constantly anyway.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "defamiliarization",
+      "term": "Defamiliarization",
+      "category": "theory-effect",
+      "aliases": [
+        "ostranenie",
+        "estrangement"
+      ],
+      "short": "Making the familiar strange so it's seen again.",
+      "definition": "Viktor Shklovsky's idea (\"Art as Device\", 1917) that habit makes us stop perceiving things, and art's job is to make them perceptible again: describe something as if seen for the first time, slow it down, name it oddly.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "iceberg-theory",
+      "term": "Iceberg theory",
+      "category": "theory-effect",
+      "aliases": [
+        "theory of omission"
+      ],
+      "short": "Leave most of it out; the reader feels what's underwater.",
+      "definition": "Hemingway's principle that a writer who knows their subject can omit most of it, and the omission will still be felt. Plain sentences, little explanation, and the weight carried by what isn't said.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "metafiction",
+      "term": "Metafiction",
+      "category": "theory-effect",
+      "aliases": [
+        "self-aware fiction"
+      ],
+      "short": "Fiction that knows it's fiction, and says so.",
+      "definition": "Writing that draws attention to its own making: narrators who address the reader about the book, authors who appear as characters, stories about the act of writing stories. It asks the reader to think about how fiction works while still being moved by it.",
       "added": "2026-12-05"
     }
   ]
