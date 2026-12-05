@@ -2186,6 +2186,19 @@
       "short": "Shortcuts taken now that make future changes slower and riskier.",
       "definition": "Like financial debt, a quick hack buys speed today but charges interest: every later change around it takes longer. Some debt is a sensible trade, such as before a deadline, as long as it is known and paid back. Untracked debt is what makes a codebase feel impossible to change.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "byzantine-generals-problem",
+      "term": "Byzantine generals problem",
+      "category": "systems-correctness",
+      "aliases": [
+        "Byzantine fault",
+        "Byzantine fault tolerance",
+        "BFT"
+      ],
+      "short": "Agreeing on a plan when some participants may lie.",
+      "definition": "The challenge of getting parts of a distributed system to agree when some of them can fail in arbitrary ways: crashing, sending wrong data, or telling different peers different things. A system that still reaches correct agreement despite such faulty or malicious nodes is called Byzantine fault tolerant. It matters for peer-to-peer games and blockchains, where you can't trust every client.",
+      "added": "2026-12-05"
     }
   ]
 }
