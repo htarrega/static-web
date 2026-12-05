@@ -38,7 +38,10 @@ createServer(async (req, res) => {
       if (Date.now() - (lastHit.get(ip) || 0) < 5000) return send(res, 429, { error: 'slow down' });
       lastHit.set(ip, Date.now());
       const b = await readBody(req);
-      if (b.website) return send(res, 200, { ok: true }); // honeypot: pretend it worked
+      if (b.website) { // honeypot: pretend it worked, store nothing
+        console.log(`[propose] honeypot hit, dropped: ${JSON.stringify(b)}`);
+        return send(res, 200, { ok: true });
+      }
       const term = String(b.term || '').trim().slice(0, 80);
       if (!term) return send(res, 400, { error: 'term required' });
       await addPending({
@@ -47,6 +50,7 @@ createServer(async (req, res) => {
         category: String(b.category || '').trim().slice(0, 40),
         name: String(b.name || '').trim().slice(0, 60),
       });
+      console.log(`[propose] stored: "${term}"`);
       return send(res, 201, { ok: true });
     }
     let path = url.pathname === '/' ? '/index.html' : normalize(decodeURIComponent(url.pathname));
