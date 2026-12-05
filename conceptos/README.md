@@ -25,19 +25,19 @@ not work from `file://`.
 | `server.mjs` | Local preview server (static files only) |
 | `lib.mjs` | Load, validate and save, shared by the two above |
 
-`server.mjs` only serves the page files (allow-list), never the tooling.
+`server.mjs` only serves the page files (allow-list). The live site serves the whole folder (GitHub Pages), which is fine: the repo is public.
 
 ## A concept
 
 ```jsonc
 {
-  "id": "low-angle-shot",             // unique slug; used in the URL: #c/low-angle-shot
-  "term": "Low-angle shot",
-  "category": "camera",               // id of an existing category
-  "aliases": ["contrapicado"],        // optional; also searched
-  "short": "The camera looks up from below.",   // ≤ 90 chars, shown on the concept page above the definition (tiles show only the word)
+  "id": "unreliable-narrator",             // unique slug; used in the URL: #c/unreliable-narrator
+  "term": "Unreliable narrator",
+  "category": "narrator-voice",       // id of an existing category
+  "aliases": ["untrustworthy narrator"], // optional; also searched
+  "short": "The one telling the story can't be trusted.",   // ≤ 90 chars; searched, not shown
   "definition": "Two or three sentences.",
-  "doodle": "low-angle-shot.svg",       // optional, in doodles/
+  "doodle": "unreliable-narrator.svg",       // optional, in doodles/
   "added": "2026-12-05"
 }
 ```
@@ -46,10 +46,10 @@ Each category has a `slot` (1–4): which of the four category colours (`--cat1`
 
 ## Adding a word (you or an agent)
 
-    node conceptos/concepts.mjs add --term "Overhead shot" --category camera \
-      --short "The camera looks straight down." \
-      --definition "A shot taken vertically, from directly above…" \
-      --aliases "top shot, bird's-eye view, plano cenital"
+    node conceptos/concepts.mjs add --term "Free indirect speech" --category narrator-voice \
+      --short "The narrator slips into a character's voice." \
+      --definition "Third-person narration that takes on a character's thoughts and words without quotes…" \
+      --aliases "free indirect discourse"
 
 Or edit `concepts.json` by hand and run:
 
@@ -121,7 +121,8 @@ put it in `conceptos/.env.analytics` (gitignored):
 
     CF_API_TOKEN=…
     CF_ACCOUNT_ID=d29e9375031f8a9ac1a7cd64eb2abee0
-    CF_SITE_TAG=…     (Web Analytics › htarrega.me › Manage site)
+    # site tag: Web Analytics › htarrega.me › Manage site
+    CF_SITE_TAG=…
 
 Then you, or an agent, can ask:
 

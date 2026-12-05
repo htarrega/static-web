@@ -76,7 +76,8 @@ const day = (d) => d.toISOString().slice(0, 10);
 
 await loadEnv();
 const { cmd, opt } = parse(process.argv.slice(2));
-const days = Number(opt.days) || 7, limit = Number(opt.limit) || 20;
+const days = Number(opt.days) || 7;
+const limit = Math.max(Number(opt.limit) || 20, cmd === 'summary' ? days : 0); // summary: one row per day, never cut
 
 if (!DIM[cmd] && cmd !== 'schema') {
   console.log(HELP);

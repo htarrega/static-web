@@ -186,14 +186,18 @@
   // Doodles are inlined (not <img>) so their strokes and fills follow the CSS variables.
   var svgCache = {};
   function showDoodle(fig, c) {
-    (svgCache[c.doodle] = svgCache[c.doodle] || fetch('doodles/' + c.doodle).then(function (r) { return r.text(); }))
+    (svgCache[c.doodle] = svgCache[c.doodle] || fetch('doodles/' + c.doodle).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }))
       .then(function (txt) {
         if (!fig.isConnected) return; // the user moved on meanwhile
         fig.innerHTML = txt; // local, trusted files from doodles/
         var svg = fig.querySelector('svg');
+        if (!svg) { fig.innerHTML = ''; return; }
         svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', 'Drawing: ' + c.term);
         fig.hidden = false;
-      });
+      }, function () { delete svgCache[c.doodle]; }); // missing doodle: no figure, retry next time
   }
 
   function az(params) {
@@ -219,7 +223,8 @@
       list.textContent = ''; letters.textContent = '';
       if (!items.length) {
         var p = el('p', 'empty');
-        p.append('Nothing matches “' + state.q + '”. ', link('#/suggest?term=' + encodeURIComponent(state.q), null, 'Suggest it?'));
+        if (state.q) p.append('Nothing matches “' + state.q + '”. ', link('#/suggest?term=' + encodeURIComponent(state.q), null, 'Suggest it?'));
+        else p.append('No concepts in this category yet. ', link('#/suggest', null, 'Suggest one?'));
         list.append(p); return;
       }
       var groups = {};
@@ -268,8 +273,11 @@
 
   // ---------- router ----------
   function route() {
-    var h = location.hash.replace(/^#\/?/, ''), qi = h.indexOf('?');
-    var path = (qi < 0 ? h : h.slice(0, qi)).split('/').map(decodeURIComponent);
+    // In-page anchors such as the skip link (#view) are not routes: leave the page as it is.
+    if (/^#[^/]/.test(location.hash) && view.childNodes.length) return;
+    var h = location.hash.replace(/^#\/?/, ''), qi = h.indexOf('?'), path;
+    try { path = (qi < 0 ? h : h.slice(0, qi)).split('/').map(decodeURIComponent); }
+    catch (e) { return notFound(); } // malformed %-escape in a shared link
     var params = new URLSearchParams(qi < 0 ? '' : h.slice(qi + 1));
     switch (path[0]) {
       case '': return home();
@@ -315,7 +323,7 @@
   }
 
   // ---------- boot ----------
-  fetch('concepts.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
+  fetch('concepts.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     data = d;
     d.categories.forEach(function (c) { cats[c.id] = c; });
     d.concepts.forEach(function (c) { byId[c.id] = c; });
@@ -339,7 +347,7 @@
       var box = view.querySelector('input[type=search]');
       if (e.key === '/' && box && tag !== 'INPUT' && tag !== 'TEXTAREA') { e.preventDefault(); box.focus(); }
     });
-  }).catch(function () {
+  }, function () {
     view.textContent = 'Could not load the concepts. If you opened the file directly, start the server: node conceptos/server.mjs';
   });
 })();
