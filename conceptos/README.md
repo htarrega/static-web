@@ -129,9 +129,10 @@ Then you, or an agent, can ask:
     node conceptos/analytics.mjs pages               # most viewed paths
     node conceptos/analytics.mjs referrers | countries | devices
 
-Caveats, unverified until there is an API token:
-- The GraphQL field names in `analytics.mjs` were written from memory. If a
-  query errors, run `node conceptos/analytics.mjs schema` and fix them.
+`summary`, `pages` and `referrers` were checked against the live API on
+2026-12-05. If a query ever errors, run `node conceptos/analytics.mjs schema`.
+
+Caveat:
 - Pages are hash routes (`#/c/kerning`). Cloudflare most likely records only
   the path (`/conceptos/`), so per-concept counts probably won't show up. If
   they're wanted, the fix is either path-based URLs or our own small Worker +
