@@ -250,7 +250,7 @@
         body: JSON.stringify({ term: term, definition: form.definition.value.trim(), category: form.category.value, name: form.name.value.trim(), website: form.website.value })
       }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
-        form.reset(); toast('Got it! We\'ll review it before publishing.');
+        form.reset(); toast('Got it! I\'ll read it myself before anything goes up.');
       }).catch(function () {
         toast('Couldn\'t send it right now. Please try again later.', true);
       }).then(function () { btn.disabled = false; });
@@ -283,6 +283,32 @@
     location.hash = '/c/' + pool[Math.floor(Math.random() * pool.length)];
   }
 
+  // ---------- "human-curated" stamp ----------
+  // Disruptive on purpose but temporary: shown once, then not again for CURATED_EVERY.
+  // The footer link brings it back on demand.
+  var CURATED_KEY = 'conceptos-curated-seen', CURATED_EVERY = 7 * 864e5, CURATED_LIFE = 9000;
+  function curated(force) {
+    var box = $('#curated'), last = 0;
+    try { last = +localStorage.getItem(CURATED_KEY) || 0; } catch (e) {}
+    if (!force && Date.now() - last < CURATED_EVERY) return;
+    try { localStorage.setItem(CURATED_KEY, String(Date.now())); } catch (e) {}
+    var timer;
+    function hide() {
+      clearTimeout(timer); box.classList.add('out');
+      setTimeout(function () { box.hidden = true; box.classList.remove('out'); }, 350);
+      document.removeEventListener('keydown', onKey);
+    }
+    function onKey(e) { if (e.key === 'Escape') hide(); }
+    setTimeout(function () { // let the page land first, then slam
+      box.style.setProperty('--life', CURATED_LIFE / 1000 + 's');
+      box.hidden = false;
+      document.body.classList.remove('thud'); void document.body.offsetWidth; document.body.classList.add('thud');
+      box.onclick = function (e) { if (!e.target.closest('.stamp-note') || e.target.closest('[data-close]')) hide(); };
+      document.addEventListener('keydown', onKey);
+      timer = setTimeout(hide, CURATED_LIFE + 800);
+    }, force ? 0 : 900);
+  }
+
   // ---------- boot ----------
   fetch('concepts.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     data = d;
@@ -296,9 +322,13 @@
     });
     window.addEventListener('hashchange', route);
     route();
+    curated(false);
 
     // random buttons live both in the header and inside pages
-    document.addEventListener('click', function (e) { if (e.target.closest('[data-random]')) random(); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-random]')) random();
+      if (e.target.closest('[data-curated]')) curated(true);
+    });
     $('#daily-form').onsubmit = function (e) {
       e.preventDefault();
       toast('Thanks! This doesn\'t work yet: you\'ll be able to sign up soon.');

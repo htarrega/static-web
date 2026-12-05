@@ -41,6 +41,7 @@
 
 <footer><div class="in">
   <span>[conceptos]</span>
+  <button type="button" class="linkish" data-curated>human-curated by Hugo Tárrega</button>
   <a href="#/categories">Categories</a>
   <a href="#/az">A–Z</a>
   <a href="#/suggest">Suggest a word</a>
@@ -48,6 +49,17 @@
 </div></footer>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- "Human-curated" stamp: slams onto the page on a first visit, then stays away for a week. -->
+<div class="curated" id="curated" hidden>
+  <div class="stamp" aria-hidden="true"><span>Human</span><span>curated</span><small>by hand · no bots</small></div>
+  <div class="stamp-note" role="status">
+    <b>Every word here was picked by a human.</b>
+    <p>I'm Hugo Tárrega. I choose each concept by hand, and I cut the ones that don't earn their place.</p>
+    <button type="button" class="press btn alt" data-close>Got it</button>
+    <i class="bar" aria-hidden="true"></i>
+  </div>
+</div>
 
 <!-- ========== Page templates (static copy lives here; lists come from concepts.json) ========== -->
 
@@ -137,7 +149,7 @@
 <template id="t-suggest">
   <div class="page-head">
     <h1>Suggest a word</h1>
-    <p class="lead">Missing a concept? Tell us. Every suggestion is reviewed by hand before it goes up, so it won't appear straight away.</p>
+    <p class="lead">Missing a concept? Tell me. This glossary is human-curated: I read every suggestion myself and decide what goes in, so it won't appear straight away.</p>
   </div>
   <form class="panel" id="propose-form" novalidate>
     <div class="field">
