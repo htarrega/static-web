@@ -55,5 +55,436 @@
       "slot": 1
     }
   ],
-  "concepts": []
+  "concepts": [
+    {
+      "id": "coyote-time",
+      "term": "Coyote time",
+      "category": "game-feel",
+      "aliases": [
+        "jump grace period"
+      ],
+      "short": "You can still jump for a moment after running off a ledge.",
+      "definition": "A short window, usually around a tenth of a second, during which the game still accepts a jump after the character has left solid ground. Players press jump a hair too late all the time; coyote time forgives that, so the player never feels cheated by a jump that \"should have worked\". Named after the cartoon coyote who runs off cliffs and only falls when he looks down.",
+      "doodle": "coyote-time.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "jump-buffering",
+      "term": "Jump buffering",
+      "category": "game-feel",
+      "aliases": [
+        "jump buffer"
+      ],
+      "short": "A jump pressed just before landing still happens on landing.",
+      "definition": "If the player presses jump a few frames before touching the ground, the game remembers the press and fires the jump the instant the character lands. Without it, early presses are silently ignored and the controls feel unresponsive. It is a specific case of input buffering.",
+      "doodle": "jump-buffering.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "input-buffering",
+      "term": "Input buffering",
+      "category": "game-feel",
+      "aliases": [
+        "input buffer"
+      ],
+      "short": "The game remembers a button press briefly so it can act on it when allowed.",
+      "definition": "A small queue that holds recent inputs for a few frames and executes them as soon as the character is able to act. In a fighting game, pressing the next attack slightly before the current one finishes still chains the combo. It turns \"too early\" into \"on time\" without making the game play itself.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "hitstop",
+      "term": "Hitstop",
+      "category": "game-feel",
+      "aliases": [
+        "hit pause",
+        "hit freeze",
+        "hitlag"
+      ],
+      "short": "The game freezes for a few frames when a hit lands, to make it feel heavy.",
+      "definition": "When an attack connects, both the attacker and the target (sometimes the whole game) pause for a handful of frames before continuing. That tiny stall sells the force of the blow, the way a punch in a film seems to stop for an instant. Bigger hits usually get longer pauses.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "impact-frame",
+      "term": "Impact frame",
+      "category": "game-feel",
+      "short": "One striking frame, often high-contrast, drawn at the moment of a hit.",
+      "definition": "A single frame or very short flash shown at the instant of impact: inverted colours, a white silhouette, speed lines or a stylised burst. It comes from anime and is often combined with hitstop and screen shake. Because it lasts so little, the eye registers it as \"that hit was big\" rather than as an image.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "screen-shake",
+      "term": "Screen shake",
+      "category": "game-feel",
+      "aliases": [
+        "camera shake",
+        "trauma",
+        "trauma-based shake"
+      ],
+      "short": "The camera jolts to make explosions and hits feel powerful.",
+      "definition": "Briefly offsetting or rotating the camera to convey force. A popular approach is \"trauma\": each event adds to a trauma value that decays over time, and the shake amount is trauma squared, driven by smooth noise rather than pure randomness. That way small events barely register, big ones stack, and the shake always settles down cleanly.",
+      "doodle": "screen-shake.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "camera-look-ahead",
+      "term": "Camera look-ahead",
+      "category": "game-feel",
+      "aliases": [
+        "camera lead",
+        "camera leading"
+      ],
+      "short": "The camera shifts ahead of the player so they see where they are going.",
+      "definition": "Instead of keeping the character dead centre, the camera moves toward the direction of travel or aim. A side-scroller running right shows more screen to the right, giving the player time to react to what is coming. The shift is usually smoothed so it does not jerk when the player turns around.",
+      "doodle": "camera-look-ahead.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "camera-damping",
+      "term": "Camera damping",
+      "category": "game-feel",
+      "aliases": [
+        "camera smoothing",
+        "camera lag",
+        "camera follow"
+      ],
+      "short": "The camera follows with a slight delay so movement looks smooth.",
+      "definition": "Rather than snapping to the target every frame, the camera eases toward it, often with a spring or exponential smoothing. This hides small jitters and makes motion feel cinematic. Too much damping makes the camera feel drunk or lets the player run off screen, so it is tuned per axis and per situation.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "acceleration-curve",
+      "term": "Acceleration curve",
+      "category": "game-feel",
+      "aliases": [
+        "ramp-up"
+      ],
+      "short": "How quickly a character goes from standing still to full speed.",
+      "definition": "The shape of the speed increase when the player starts moving. Instant full speed feels snappy but weightless; a slow ramp feels heavy but can feel sluggish. Designers often use a fast initial push and a softer approach to top speed, and plot it as speed over time to tune it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "deceleration-curve",
+      "term": "Deceleration curve",
+      "category": "game-feel",
+      "aliases": [
+        "friction curve",
+        "braking",
+        "stopping distance"
+      ],
+      "short": "How quickly a character slows down and stops when you let go.",
+      "definition": "The counterpart of acceleration: how speed drops once input is released or reversed. High friction means precise, tight stops; low friction means sliding, as on ice. Many platformers decelerate faster than they accelerate, and turn around faster still, because overshooting a ledge feels unfair.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "air-control",
+      "term": "Air control",
+      "category": "game-feel",
+      "aliases": [
+        "aerial control"
+      ],
+      "short": "How much you can steer a character while it is in the air.",
+      "definition": "The amount of horizontal influence the player keeps mid-jump. Realistic physics would give none, but most games allow a lot because it lets players correct mistakes. Lower air control makes jumps more committed and skill-based; higher makes them forgiving.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "variable-jump-height",
+      "term": "Variable jump height",
+      "category": "game-feel",
+      "aliases": [
+        "short hop",
+        "jump cut"
+      ],
+      "short": "Tap jump for a small hop, hold it for a full jump.",
+      "definition": "The jump height depends on how long the button is held. A common trick is to cut upward velocity (or raise gravity) as soon as the button is released. It gives the player fine control with one button, which is why it appears in almost every precise platformer.",
+      "doodle": "variable-jump-height.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "apex-hang",
+      "term": "Apex hang",
+      "category": "game-feel",
+      "aliases": [
+        "gravity modulation",
+        "hang time",
+        "floaty apex"
+      ],
+      "short": "Gravity eases off at the top of a jump so you float for a moment.",
+      "definition": "Changing gravity during a jump: lighter near the peak, heavier on the way down. The brief float at the top gives the player time to aim the landing, and the faster fall stops jumps feeling floaty. Real physics uses the same gravity throughout; games rarely do.",
+      "doodle": "apex-hang.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "fast-fall",
+      "term": "Fast fall",
+      "category": "game-feel",
+      "short": "Pressing down mid-air makes the character drop faster.",
+      "definition": "An input that increases fall speed, usually by holding or tapping down while airborne. It lets skilled players cut a jump short and land sooner, adding control and expression. Fighting games like Smash Bros. made it a staple.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "corner-correction",
+      "term": "Corner correction",
+      "category": "game-feel",
+      "aliases": [
+        "ledge nudge",
+        "corner nudge"
+      ],
+      "short": "A jump that clips a ceiling corner gets nudged past it instead of stopping.",
+      "definition": "When the character's head hits the very edge of a ceiling by a few pixels, the game slides them sideways so the jump continues. Without it, near-misses feel like the level is sticky. Celeste is a well-known example that applies it to dashes and ledges too.",
+      "doodle": "corner-correction.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ledge-forgiveness",
+      "term": "Ledge forgiveness",
+      "category": "game-feel",
+      "aliases": [
+        "ledge grab assist",
+        "ledge magnetism"
+      ],
+      "short": "The game helps you catch or land on an edge you nearly missed.",
+      "definition": "A family of small assists around edges: auto-grabbing a ledge within reach, extending the landing area of a platform a little, or snapping the character up when they arrive just below. Players judge edges by eye, which is imprecise; forgiveness makes their judgement count.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "step-offset",
+      "term": "Step offset",
+      "category": "game-feel",
+      "aliases": [
+        "step-up",
+        "step height"
+      ],
+      "short": "Characters walk over small bumps and stairs without having to jump.",
+      "definition": "The maximum height a character controller climbs automatically when it hits an obstacle. A step offset of 30 cm lets a character walk up stairs and kerbs smoothly but still blocks a waist-high wall. Set too low, characters get stuck on pebbles; too high, they climb things they should not.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "slope-handling",
+      "term": "Slope handling",
+      "category": "game-feel",
+      "short": "Rules for how characters walk up, down and slide on inclined ground.",
+      "definition": "Decides what happens on slopes: the maximum angle you can walk up, whether speed changes uphill and downhill, whether you slide on steep ground, and how to stay glued to the floor when running down so the character does not bounce off. Small mistakes here are very visible, like a character briefly flying off every downhill.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "animation-cancelling",
+      "term": "Animation cancelling",
+      "category": "game-feel",
+      "aliases": [
+        "animation cancel",
+        "cancel window"
+      ],
+      "short": "Cutting an animation short by starting another action.",
+      "definition": "Letting certain inputs interrupt an animation before it finishes, for example dodging out of the end of an attack. Designers choose which frames can be cancelled and into what. Generous cancel windows feel responsive; strict ones make every commitment matter.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "animation-principles",
+      "term": "Animation principles",
+      "category": "game-feel",
+      "aliases": [
+        "anticipation",
+        "follow-through",
+        "overshoot",
+        "12 principles of animation"
+      ],
+      "short": "Classic rules like anticipation and follow-through that make motion feel alive.",
+      "definition": "Guidelines from Disney animators, still used in games. Anticipation is a small move before the main one (crouching before a jump); follow-through is parts that keep moving after the body stops (hair, a cape); overshoot is going slightly past the target and settling back. In games, anticipation has to be short or it delays the response to input.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "squash-and-stretch",
+      "term": "Squash and stretch",
+      "category": "game-feel",
+      "short": "Objects squash on impact and stretch when moving fast, to feel elastic.",
+      "definition": "Deforming a shape to show speed and impact while keeping its volume roughly the same: a ball flattens when it hits the floor and elongates as it flies. It is the most important of the animation principles and can be applied in code by scaling a sprite on landing.",
+      "doodle": "squash-and-stretch.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "easing-curve",
+      "term": "Easing curve",
+      "category": "game-feel",
+      "aliases": [
+        "easing",
+        "ease in",
+        "ease out",
+        "tween curve"
+      ],
+      "short": "How a value speeds up or slows down on its way from A to B.",
+      "definition": "A function that maps time to progress for an animation. Linear moves at constant speed and looks mechanical; ease-out starts fast and slows down, ease-in does the opposite, ease-in-out does both. Picking the right ease is often what makes a menu or a door feel good instead of robotic.",
+      "doodle": "easing-curve.svg",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "root-motion",
+      "term": "Root motion",
+      "category": "game-feel",
+      "short": "The animation itself moves the character, instead of code pushing it.",
+      "definition": "Movement baked into an animation clip (the root bone travels forward during a walk) is applied to the character in the world. Feet stop sliding because the motion matches the animation exactly. The trade-off is less direct control, so many games mix root motion for attacks with code-driven movement for running.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "motion-matching",
+      "term": "Motion matching",
+      "category": "game-feel",
+      "short": "Picking the best animation frame from a big library, many times per second.",
+      "definition": "Instead of hand-building a state machine of animations, the game searches a large set of motion-capture data for the frame that best matches the character's current pose and desired trajectory, and plays from there. The result is very natural movement with fewer hand-made transitions, at the cost of lots of data and a search every few frames.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "inverse-kinematics",
+      "term": "Inverse kinematics",
+      "category": "game-feel",
+      "aliases": [
+        "IK",
+        "foot planting"
+      ],
+      "short": "Working out joint angles so a hand or foot reaches a target point.",
+      "definition": "Normally animation sets joint angles and the hand ends up wherever it ends up. IK works backwards: you say where the hand or foot should be, and it solves the elbow and shoulder angles. Foot planting uses IK to put feet exactly on uneven ground, so characters do not float above steps or sink into slopes.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "procedural-animation",
+      "term": "Procedural animation",
+      "category": "game-feel",
+      "short": "Motion generated by code and rules at runtime, not hand-animated.",
+      "definition": "Animation computed on the fly from physics, maths or simple rules: a spider placing each leg where there is ground, a tail that sways with springs, a head that turns to look at things. It adapts to any situation, which hand-made clips cannot, and is often layered on top of authored animation.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ragdoll",
+      "term": "Ragdoll",
+      "category": "game-feel",
+      "aliases": [
+        "active ragdoll",
+        "physics-based animation"
+      ],
+      "short": "A character whose body is handed over to physics, like a floppy doll.",
+      "definition": "The skeleton becomes a set of physical bodies joined by limits, so the character falls and tumbles realistically, typically on death. An active ragdoll adds motors that try to follow an animation while still reacting to physics, so the character can stumble, brace and recover instead of just collapsing.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "juice",
+      "term": "Juice",
+      "category": "game-feel",
+      "aliases": [
+        "game juice",
+        "polish"
+      ],
+      "short": "Extra feedback that makes simple actions feel satisfying.",
+      "definition": "All the small extras that respond to the player: particles, sounds, screen shake, squash and stretch, flashes, little bounces. None of it changes the rules, but it turns \"the number went down\" into \"I hit it hard\". Too much juice becomes noise and hides the information the player needs.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "feedback-layering",
+      "term": "Feedback layering",
+      "category": "game-feel",
+      "aliases": [
+        "multi-sensory feedback"
+      ],
+      "short": "Confirming one event through several channels at once: sound, visuals, touch.",
+      "definition": "An important event is signalled by several cues together, such as a hit spark, a crunch sound, a brief rumble and a health bar flash. Each channel covers for the others when the player is not looking or the sound is off. The layers should be timed to the same frame or the event feels smeared.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "haptics",
+      "term": "Haptics",
+      "category": "game-feel",
+      "aliases": [
+        "rumble",
+        "force feedback",
+        "vibration"
+      ],
+      "short": "Vibration and touch feedback through the controller or phone.",
+      "definition": "Using the controller's motors to communicate through touch: a heavy thud for a landing, a fine buzz for rain, a pulse when low on health. Modern \"HD\" haptics can produce detailed textures rather than just on/off shaking. Good haptics are short and specific; constant rumble just numbs the hands.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "adaptive-triggers",
+      "term": "Adaptive triggers",
+      "category": "game-feel",
+      "short": "Controller triggers that push back with variable resistance.",
+      "definition": "Triggers with motors that change how hard they are to press, as on the PlayStation DualSense. A bow string can tighten as you draw it, a gun trigger can have a click point, a jammed weapon can lock the trigger. It turns an analogue input into a feedback channel as well.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "aim-assist",
+      "term": "Aim assist",
+      "category": "game-feel",
+      "aliases": [
+        "magnetism",
+        "aim slowdown",
+        "sticky aim",
+        "bullet magnetism"
+      ],
+      "short": "The game quietly helps your crosshair onto targets.",
+      "definition": "A set of helpers for imprecise inputs like thumbsticks: slowing the crosshair when it passes over an enemy, gently pulling it toward targets, or bending shots that nearly hit. Done well, players feel accurate rather than assisted. It is often tuned differently per input device and controversial in mixed competitive play.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "dead-zone",
+      "term": "Dead zone",
+      "category": "game-feel",
+      "aliases": [
+        "input dead zone",
+        "response curve",
+        "stick curve"
+      ],
+      "short": "Ignoring tiny stick movements, then shaping how the rest maps to speed.",
+      "definition": "Thumbsticks never rest exactly at zero, so a dead zone ignores small deflections to avoid drift. A response curve then maps the remaining range to output, for example making small tilts very fine and large tilts fast. The dead zone shape (round, square, axial) matters too: a bad one makes diagonals feel sticky.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "sensitivity-curve",
+      "term": "Sensitivity curve",
+      "category": "game-feel",
+      "aliases": [
+        "turn rate",
+        "look sensitivity",
+        "acceleration ramp"
+      ],
+      "short": "How fast the camera turns for a given stick or mouse movement.",
+      "definition": "Defines turn speed as a function of input: a stick held fully might turn 180 degrees per second, and some games add a ramp so holding it longer turns faster. Mice usually map movement directly, sticks need curves. Exposing these as settings is one of the easiest accessibility and comfort wins.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "telegraphing",
+      "term": "Telegraphing",
+      "category": "game-feel",
+      "aliases": [
+        "readability",
+        "tell",
+        "wind-up"
+      ],
+      "short": "Showing clearly what is about to happen so players can react.",
+      "definition": "An enemy rears back before a big swing, a floor glows before it explodes, a boss roars before charging. The warning gives the player a fair chance, and reading it becomes the skill. Readability more broadly means the player can tell at a glance what things are, what state they are in and what they will do.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "weight",
+      "term": "Weight",
+      "category": "game-feel",
+      "aliases": [
+        "heft",
+        "sense of mass"
+      ],
+      "short": "The feeling that a character or object has real mass.",
+      "definition": "Not a single setting but the sum of many: acceleration and deceleration, anticipation in animations, landing impact, camera response, sound. A heavy knight that starts slowly, lands with a thud and shakes the camera feels weighty; the same knight with instant movement feels like cardboard. Weight always trades against responsiveness.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "momentum-preservation",
+      "term": "Momentum preservation",
+      "category": "game-feel",
+      "aliases": [
+        "momentum conservation",
+        "speed carry-over"
+      ],
+      "short": "Speed you build up carries into the next move instead of resetting.",
+      "definition": "Keeping velocity across actions: jumping out of a slide keeps the slide's speed, a wall jump keeps some of the run, landing does not stop you dead. It rewards players for chaining moves well and creates a skill ceiling, as in bunny-hopping in old shooters.",
+      "added": "2026-12-05"
+    }
+  ]
 }
