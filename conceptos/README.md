@@ -140,4 +140,3 @@ Caveats, unverified until there is a token:
 - **Proposals in production**: GitHub Pages does not run `server.mjs`. Before
   publishing, move `POST /api/propose` to a Worker and point
   `window.CONCEPTOS_API` at it.
-- **Content**: the 12 current concepts are placeholders until the real list arrives.
