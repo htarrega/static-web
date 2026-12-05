@@ -2,12 +2,12 @@
   "categories": [
     {
       "id": "game-feel",
-      "name": "Game feel",
+      "name": "Feel & feedback",
       "slot": 1
     },
     {
       "id": "fun-motivation",
-      "name": "Fun & motivation",
+      "name": "Experience design",
       "slot": 2
     },
     {
@@ -22,7 +22,7 @@
     },
     {
       "id": "multiplayer",
-      "name": "Multiplayer & netcode",
+      "name": "Networked state",
       "slot": 1
     },
     {
@@ -54,8 +54,8 @@
       "aliases": [
         "jump grace period"
       ],
-      "short": "You can still jump for a moment after running off a ledge.",
-      "definition": "A short window, usually around a tenth of a second, during which the game still accepts a jump after the character has left solid ground. Players press jump a hair too late all the time; coyote time forgives that, so the player never feels cheated by a jump that \"should have worked\". Named after the cartoon coyote who runs off cliffs and only falls when he looks down.",
+      "short": "A short grace period after a condition stops being true.",
+      "definition": "A brief window in which something is still accepted after it should have expired. In a platformer, you can still jump for about a tenth of a second after running off a ledge, because players press a hair too late and should not feel cheated. In general: a small tolerance for \"just missed it\", like a login token that is still honoured for a few seconds after expiry to absorb clock differences. Named after the cartoon coyote who only falls once he looks down.",
       "doodle": "coyote-time.svg",
       "added": "2026-12-05"
     },
@@ -66,20 +66,9 @@
       "aliases": [
         "jump buffer"
       ],
-      "short": "A jump pressed just before landing still happens on landing.",
-      "definition": "If the player presses jump a few frames before touching the ground, the game remembers the press and fires the jump the instant the character lands. Without it, early presses are silently ignored and the controls feel unresponsive. It is a specific case of input buffering.",
+      "short": "An early request is remembered and carried out when it becomes possible.",
+      "definition": "In a platformer, pressing jump a few frames before landing makes the jump fire the instant the character touches down, instead of being silently ignored. In general: instead of rejecting a request that arrives slightly too early, hold it and run it once its precondition is true, like a click made while a page is still loading that is applied when the page is ready. It is the mirror of coyote time: one forgives being early, the other being late.",
       "doodle": "jump-buffering.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "input-buffering",
-      "term": "Input buffering",
-      "category": "game-feel",
-      "aliases": [
-        "input buffer"
-      ],
-      "short": "The game remembers a button press briefly so it can act on it when allowed.",
-      "definition": "A small queue that holds recent inputs for a few frames and executes them as soon as the character is able to act. In a fighting game, pressing the next attack slightly before the current one finishes still chains the combo. It turns \"too early\" into \"on time\" without making the game play itself.",
       "added": "2026-12-05"
     },
     {
@@ -91,16 +80,16 @@
         "hit freeze",
         "hitlag"
       ],
-      "short": "The game freezes for a few frames when a hit lands, to make it feel heavy.",
-      "definition": "When an attack connects, both the attacker and the target (sometimes the whole game) pause for a handful of frames before continuing. That tiny stall sells the force of the blow, the way a punch in a film seems to stop for an instant. Bigger hits usually get longer pauses.",
+      "short": "A deliberate micro-pause at a moment of impact, to give it weight.",
+      "definition": "In a fighting game, both fighters freeze for a few frames when a hit lands, and the stall sells the force of the blow, as a punch in a film seems to stop for an instant. In general: briefly holding still at the moment something important happens makes it register as significant, whether that is a hit, a purchase going through or a file landing in a folder. Bigger events usually earn longer pauses.",
       "added": "2026-12-05"
     },
     {
       "id": "impact-frame",
       "term": "Impact frame",
       "category": "game-feel",
-      "short": "One striking frame, often high-contrast, drawn at the moment of a hit.",
-      "definition": "A single frame or very short flash shown at the instant of impact: inverted colours, a white silhouette, speed lines or a stylised burst. It comes from anime and is often combined with hitstop and screen shake. Because it lasts so little, the eye registers it as \"that hit was big\" rather than as an image.",
+      "short": "One striking, high-contrast frame shown at the moment of a big event.",
+      "definition": "In anime and action games, a single frame or very short flash (inverted colours, a white silhouette, speed lines) appears at the instant of a hit and is often combined with hitstop and screen shake. In general: a very brief, unmistakable visual cue marks a peak moment. Because it lasts so little, the eye registers \"that was big\" rather than seeing an image.",
       "added": "2026-12-05"
     },
     {
@@ -112,70 +101,9 @@
         "trauma",
         "trauma-based shake"
       ],
-      "short": "The camera jolts to make explosions and hits feel powerful.",
-      "definition": "Briefly offsetting or rotating the camera to convey force. A popular approach is \"trauma\": each event adds to a trauma value that decays over time, and the shake amount is trauma squared, driven by smooth noise rather than pure randomness. That way small events barely register, big ones stack, and the shake always settles down cleanly.",
+      "short": "A transient jolt whose size grows with the event and then decays.",
+      "definition": "In games, the camera briefly shakes to convey force. A popular approach is \"trauma\": each event adds to a value that decays over time, and the shake amount is trauma squared, driven by smooth noise. In general: feedback that accumulates when events pile up and fades by itself, much like a leaky bucket. Small events barely register, big ones stack, and it always settles back to calm. The same idea works for a vibrating phone, a flashing dashboard or an alert level.",
       "doodle": "screen-shake.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "camera-look-ahead",
-      "term": "Camera look-ahead",
-      "category": "game-feel",
-      "aliases": [
-        "camera lead",
-        "camera leading"
-      ],
-      "short": "The camera shifts ahead of the player so they see where they are going.",
-      "definition": "Instead of keeping the character dead centre, the camera moves toward the direction of travel or aim. A side-scroller running right shows more screen to the right, giving the player time to react to what is coming. The shift is usually smoothed so it does not jerk when the player turns around.",
-      "doodle": "camera-look-ahead.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "camera-damping",
-      "term": "Camera damping",
-      "category": "game-feel",
-      "aliases": [
-        "camera smoothing",
-        "camera lag",
-        "camera follow"
-      ],
-      "short": "The camera follows with a slight delay so movement looks smooth.",
-      "definition": "Rather than snapping to the target every frame, the camera eases toward it, often with a spring or exponential smoothing. This hides small jitters and makes motion feel cinematic. Too much damping makes the camera feel drunk or lets the player run off screen, so it is tuned per axis and per situation.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "acceleration-curve",
-      "term": "Acceleration curve",
-      "category": "game-feel",
-      "aliases": [
-        "ramp-up"
-      ],
-      "short": "How quickly a character goes from standing still to full speed.",
-      "definition": "The shape of the speed increase when the player starts moving. Instant full speed feels snappy but weightless; a slow ramp feels heavy but can feel sluggish. Designers often use a fast initial push and a softer approach to top speed, and plot it as speed over time to tune it.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "deceleration-curve",
-      "term": "Deceleration curve",
-      "category": "game-feel",
-      "aliases": [
-        "friction curve",
-        "braking",
-        "stopping distance"
-      ],
-      "short": "How quickly a character slows down and stops when you let go.",
-      "definition": "The counterpart of acceleration: how speed drops once input is released or reversed. High friction means precise, tight stops; low friction means sliding, as on ice. Many platformers decelerate faster than they accelerate, and turn around faster still, because overshooting a ledge feels unfair.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "air-control",
-      "term": "Air control",
-      "category": "game-feel",
-      "aliases": [
-        "aerial control"
-      ],
-      "short": "How much you can steer a character while it is in the air.",
-      "definition": "The amount of horizontal influence the player keeps mid-jump. Realistic physics would give none, but most games allow a lot because it lets players correct mistakes. Lower air control makes jumps more committed and skill-based; higher makes them forgiving.",
       "added": "2026-12-05"
     },
     {
@@ -186,8 +114,8 @@
         "short hop",
         "jump cut"
       ],
-      "short": "Tap jump for a small hop, hold it for a full jump.",
-      "definition": "The jump height depends on how long the button is held. A common trick is to cut upward velocity (or raise gravity) as soon as the button is released. It gives the player fine control with one button, which is why it appears in almost every precise platformer.",
+      "short": "Let how long an input is held control how much happens.",
+      "definition": "In a platformer, tapping jump gives a small hop and holding it gives a full jump, usually by cutting upward speed as soon as the button is released. In general: the duration or pressure of an input scales the result, so one control gives fine-grained control, like holding a volume key to go further or a long press to scroll faster. It is why one button is enough in almost every precise platformer.",
       "doodle": "variable-jump-height.svg",
       "added": "2026-12-05"
     },
@@ -200,17 +128,9 @@
         "hang time",
         "floaty apex"
       ],
-      "short": "Gravity eases off at the top of a jump so you float for a moment.",
-      "definition": "Changing gravity during a jump: lighter near the peak, heavier on the way down. The brief float at the top gives the player time to aim the landing, and the faster fall stops jumps feeling floaty. Real physics uses the same gravity throughout; games rarely do.",
+      "short": "Bend the rules of a motion at the moment the user most needs control.",
+      "definition": "In a platformer, gravity is eased near the peak of a jump and made heavier on the way down, so the character floats briefly at the top to let the player aim the landing, yet does not feel floaty overall. Real physics uses one gravity throughout. In general: feel is tuned by making a curve asymmetric on purpose, such as an interface that opens quickly and closes slowly, or an audio compressor with a fast attack and a slow release.",
       "doodle": "apex-hang.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "fast-fall",
-      "term": "Fast fall",
-      "category": "game-feel",
-      "short": "Pressing down mid-air makes the character drop faster.",
-      "definition": "An input that increases fall speed, usually by holding or tapping down while airborne. It lets skilled players cut a jump short and land sooner, adding control and expression. Fighting games like Smash Bros. made it a staple.",
       "added": "2026-12-05"
     },
     {
@@ -221,8 +141,8 @@
         "ledge nudge",
         "corner nudge"
       ],
-      "short": "A jump that clips a ceiling corner gets nudged past it instead of stopping.",
-      "definition": "When the character's head hits the very edge of a ceiling by a few pixels, the game slides them sideways so the jump continues. Without it, near-misses feel like the level is sticky. Celeste is a well-known example that applies it to dashes and ledges too.",
+      "short": "When an input just barely fails, nudge it into success.",
+      "definition": "In a platformer, if the character's head clips the very edge of a ceiling by a few pixels, the game slides them sideways so the jump continues. In general: when the player's intent was clear but the input was a few pixels off, the system corrects it rather than punishing it, like a drag that snaps to a grid, a tap on a small link that triggers the nearest target, or a form that trims stray spaces. Celeste applies it to dashes and ledges too.",
       "doodle": "corner-correction.svg",
       "added": "2026-12-05"
     },
@@ -234,8 +154,8 @@
         "ledge grab assist",
         "ledge magnetism"
       ],
-      "short": "The game helps you catch or land on an edge you nearly missed.",
-      "definition": "A family of small assists around edges: auto-grabbing a ledge within reach, extending the landing area of a platform a little, or snapping the character up when they arrive just below. Players judge edges by eye, which is imprecise; forgiveness makes their judgement count.",
+      "short": "Generous tolerance around edges and boundaries, so near-misses count.",
+      "definition": "In a game, a family of assists around edges: auto-grabbing a ledge within reach, extending a platform's landing area a little, or snapping the character up when they arrive just below. In general: people judge boundaries by eye, which is imprecise, so the real hit area is made larger than the visible one. A touch button with an invisible margin around it, or a drop zone that accepts anything near it, are the same idea.",
       "added": "2026-12-05"
     },
     {
@@ -246,50 +166,24 @@
         "step-up",
         "step height"
       ],
-      "short": "Characters walk over small bumps and stairs without having to jump.",
-      "definition": "The maximum height a character controller climbs automatically when it hits an obstacle. A step offset of 30 cm lets a character walk up stairs and kerbs smoothly but still blocks a waist-high wall. Set too low, characters get stuck on pebbles; too high, they climb things they should not.",
+      "short": "A threshold below which small obstacles are simply ignored.",
+      "definition": "A character controller climbs automatically over anything lower than a set height, so a 30 cm step offset lets it walk up stairs and kerbs smoothly but still blocks a waist-high wall. Too low and it gets stuck on pebbles; too high and it climbs what it should not. In general: any system that moves through an irregular world, such as a robot vacuum or a wheelchair-friendly route, needs a tolerance below which bumps do not count as obstacles.",
       "added": "2026-12-05"
     },
     {
       "id": "slope-handling",
       "term": "Slope handling",
       "category": "game-feel",
-      "short": "Rules for how characters walk up, down and slide on inclined ground.",
-      "definition": "Decides what happens on slopes: the maximum angle you can walk up, whether speed changes uphill and downhill, whether you slide on steep ground, and how to stay glued to the floor when running down so the character does not bounce off. Small mistakes here are very visible, like a character briefly flying off every downhill.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "animation-cancelling",
-      "term": "Animation cancelling",
-      "category": "game-feel",
-      "aliases": [
-        "animation cancel",
-        "cancel window"
-      ],
-      "short": "Cutting an animation short by starting another action.",
-      "definition": "Letting certain inputs interrupt an animation before it finishes, for example dodging out of the end of an attack. Designers choose which frames can be cancelled and into what. Generous cancel windows feel responsive; strict ones make every commitment matter.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "animation-principles",
-      "term": "Animation principles",
-      "category": "game-feel",
-      "aliases": [
-        "anticipation",
-        "follow-through",
-        "overshoot",
-        "12 principles of animation"
-      ],
-      "short": "Classic rules like anticipation and follow-through that make motion feel alive.",
-      "definition": "Guidelines from Disney animators, still used in games. Anticipation is a small move before the main one (crouching before a jump); follow-through is parts that keep moving after the body stops (hair, a cape); overshoot is going slightly past the target and settling back. In games, anticipation has to be short or it delays the response to input.",
+      "short": "Rules for how a moving thing behaves on inclined ground.",
+      "definition": "In a game, this decides the maximum angle a character can walk up, whether speed changes uphill and downhill, whether it slides on steep ground, and how it stays glued to the floor when running downhill instead of bouncing off. In general: whenever something moves across uneven terrain (a game character, a robot, a vehicle), small mistakes in these rules are very visible, like a character briefly flying off every downhill.",
       "added": "2026-12-05"
     },
     {
       "id": "squash-and-stretch",
       "term": "Squash and stretch",
       "category": "game-feel",
-      "short": "Objects squash on impact and stretch when moving fast, to feel elastic.",
-      "definition": "Deforming a shape to show speed and impact while keeping its volume roughly the same: a ball flattens when it hits the floor and elongates as it flies. It is the most important of the animation principles and can be applied in code by scaling a sprite on landing.",
+      "short": "Exaggerate deformation to convey speed, impact and elasticity.",
+      "definition": "A ball flattens when it hits the floor and elongates as it flies, while keeping its volume roughly constant. It is a classic principle of hand-drawn animation and can be done in code by scaling a sprite on landing. In general: a button that shrinks slightly when pressed, a card that stretches as you drag it, or a notification that overshoots and settles all use the same trick to make interface elements feel physical.",
       "doodle": "squash-and-stretch.svg",
       "added": "2026-12-05"
     },
@@ -304,44 +198,16 @@
         "tween curve"
       ],
       "short": "How a value speeds up or slows down on its way from A to B.",
-      "definition": "A function that maps time to progress for an animation. Linear moves at constant speed and looks mechanical; ease-out starts fast and slows down, ease-in does the opposite, ease-in-out does both. Picking the right ease is often what makes a menu or a door feel good instead of robotic.",
+      "definition": "A function that maps time to progress. Linear moves at constant speed and looks mechanical; ease-out starts fast and slows down, ease-in does the opposite, ease-in-out does both. In general: it applies to anything that changes over time, such as a menu sliding in, a door opening, a camera moving or a number counting up, and picking the right ease is often what makes it feel natural instead of robotic.",
       "doodle": "easing-curve.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "root-motion",
-      "term": "Root motion",
-      "category": "game-feel",
-      "short": "The animation itself moves the character, instead of code pushing it.",
-      "definition": "Movement baked into an animation clip (the root bone travels forward during a walk) is applied to the character in the world. Feet stop sliding because the motion matches the animation exactly. The trade-off is less direct control, so many games mix root motion for attacks with code-driven movement for running.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "motion-matching",
-      "term": "Motion matching",
-      "category": "game-feel",
-      "short": "Picking the best animation frame from a big library, many times per second.",
-      "definition": "Instead of hand-building a state machine of animations, the game searches a large set of motion-capture data for the frame that best matches the character's current pose and desired trajectory, and plays from there. The result is very natural movement with fewer hand-made transitions, at the cost of lots of data and a search every few frames.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "inverse-kinematics",
-      "term": "Inverse kinematics",
-      "category": "game-feel",
-      "aliases": [
-        "IK",
-        "foot planting"
-      ],
-      "short": "Working out joint angles so a hand or foot reaches a target point.",
-      "definition": "Normally animation sets joint angles and the hand ends up wherever it ends up. IK works backwards: you say where the hand or foot should be, and it solves the elbow and shoulder angles. Foot planting uses IK to put feet exactly on uneven ground, so characters do not float above steps or sink into slopes.",
       "added": "2026-12-05"
     },
     {
       "id": "procedural-animation",
       "term": "Procedural animation",
       "category": "game-feel",
-      "short": "Motion generated by code and rules at runtime, not hand-animated.",
-      "definition": "Animation computed on the fly from physics, maths or simple rules: a spider placing each leg where there is ground, a tail that sways with springs, a head that turns to look at things. It adapts to any situation, which hand-made clips cannot, and is often layered on top of authored animation.",
+      "short": "Motion or content generated by code and rules instead of made by hand.",
+      "definition": "In games, a spider places each leg where there is ground, a tail sways with springs, a head turns to look at things. In general: the output is computed on the fly from rules, physics or maths, so it adapts to any situation, which a fixed hand-made clip cannot. The same idea underlies procedural generation of levels, textures and music, and it is often layered on top of hand-authored material.",
       "added": "2026-12-05"
     },
     {
@@ -352,8 +218,8 @@
         "active ragdoll",
         "physics-based animation"
       ],
-      "short": "A character whose body is handed over to physics, like a floppy doll.",
-      "definition": "The skeleton becomes a set of physical bodies joined by limits, so the character falls and tumbles realistically, typically on death. An active ragdoll adds motors that try to follow an animation while still reacting to physics, so the character can stumble, brace and recover instead of just collapsing.",
+      "short": "Handing something over from scripted control to physical simulation.",
+      "definition": "A game character's skeleton becomes a set of physical bodies joined by limits, so on death it falls and tumbles realistically instead of playing a canned animation. An active ragdoll adds motors that try to follow an animation while still reacting to physics, so the character can stumble, brace and recover. In general: switching between controlled motion and simulated motion is a common pattern in games, film and robotics.",
       "added": "2026-12-05"
     },
     {
@@ -365,18 +231,7 @@
         "polish"
       ],
       "short": "Extra feedback that makes simple actions feel satisfying.",
-      "definition": "All the small extras that respond to the player: particles, sounds, screen shake, squash and stretch, flashes, little bounces. None of it changes the rules, but it turns \"the number went down\" into \"I hit it hard\". Too much juice becomes noise and hides the information the player needs.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "feedback-layering",
-      "term": "Feedback layering",
-      "category": "game-feel",
-      "aliases": [
-        "multi-sensory feedback"
-      ],
-      "short": "Confirming one event through several channels at once: sound, visuals, touch.",
-      "definition": "An important event is signalled by several cues together, such as a hit spark, a crunch sound, a brief rumble and a health bar flash. Each channel covers for the others when the player is not looking or the sound is off. The layers should be timed to the same frame or the event feels smeared.",
+      "definition": "All the small extras that respond to the user: particles, sounds, shakes, squashes, flashes, little bounces. In a game they turn \"the number went down\" into \"I hit it hard\"; in an app they are the micro-interactions that make a tap or a swipe feel good. None of it changes the rules. Too much becomes noise and hides the information the user needs.",
       "added": "2026-12-05"
     },
     {
@@ -388,16 +243,8 @@
         "force feedback",
         "vibration"
       ],
-      "short": "Vibration and touch feedback through the controller or phone.",
-      "definition": "Using the controller's motors to communicate through touch: a heavy thud for a landing, a fine buzz for rain, a pulse when low on health. Modern \"HD\" haptics can produce detailed textures rather than just on/off shaking. Good haptics are short and specific; constant rumble just numbs the hands.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "adaptive-triggers",
-      "term": "Adaptive triggers",
-      "category": "game-feel",
-      "short": "Controller triggers that push back with variable resistance.",
-      "definition": "Triggers with motors that change how hard they are to press, as on the PlayStation DualSense. A bow string can tighten as you draw it, a gun trigger can have a click point, a jammed weapon can lock the trigger. It turns an analogue input into a feedback channel as well.",
+      "short": "Touch feedback through vibration or force.",
+      "definition": "Using motors in a controller, phone or watch to communicate through touch: a heavy thud for a landing, a fine buzz for rain, a tick when a picker snaps into place. Modern haptics can produce detailed textures rather than on/off shaking. Good haptics are short and specific; constant vibration just numbs the hand and gets switched off.",
       "added": "2026-12-05"
     },
     {
@@ -410,8 +257,8 @@
         "sticky aim",
         "bullet magnetism"
       ],
-      "short": "The game quietly helps your crosshair onto targets.",
-      "definition": "A set of helpers for imprecise inputs like thumbsticks: slowing the crosshair when it passes over an enemy, gently pulling it toward targets, or bending shots that nearly hit. Done well, players feel accurate rather than assisted. It is often tuned differently per input device and controversial in mixed competitive play.",
+      "short": "The system quietly corrects an imprecise input toward the likely intent.",
+      "definition": "In shooters, a thumbstick is imprecise, so the game slows the crosshair when it passes over an enemy or gently pulls it toward targets. In general: any input device that is clumsy for the task gets help guessing what you meant, like a touch screen snapping to the nearest button, text autocorrect or a drawing tool that straightens lines. Done well, people feel accurate rather than assisted; it can be controversial when it changes who wins.",
       "added": "2026-12-05"
     },
     {
@@ -423,21 +270,8 @@
         "response curve",
         "stick curve"
       ],
-      "short": "Ignoring tiny stick movements, then shaping how the rest maps to speed.",
-      "definition": "Thumbsticks never rest exactly at zero, so a dead zone ignores small deflections to avoid drift. A response curve then maps the remaining range to output, for example making small tilts very fine and large tilts fast. The dead zone shape (round, square, axial) matters too: a bad one makes diagonals feel sticky.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "sensitivity-curve",
-      "term": "Sensitivity curve",
-      "category": "game-feel",
-      "aliases": [
-        "turn rate",
-        "look sensitivity",
-        "acceleration ramp"
-      ],
-      "short": "How fast the camera turns for a given stick or mouse movement.",
-      "definition": "Defines turn speed as a function of input: a stick held fully might turn 180 degrees per second, and some games add a ramp so holding it longer turns faster. Mice usually map movement directly, sticks need curves. Exposing these as settings is one of the easiest accessibility and comfort wins.",
+      "short": "Ignore tiny input changes, then shape how the rest maps to output.",
+      "definition": "A thumbstick never rests exactly at zero, so a dead zone ignores small deflections to avoid drift, and a response curve maps the remaining range to output, for example making small tilts very fine and large tilts fast. In general: any noisy sensor or analogue input (a trackpad, a slider, a temperature reading) needs a threshold below which changes are ignored, otherwise the system jitters or drifts. The shape of the zone also matters: a bad one makes diagonals feel sticky.",
       "added": "2026-12-05"
     },
     {
@@ -449,69 +283,8 @@
         "tell",
         "wind-up"
       ],
-      "short": "Showing clearly what is about to happen so players can react.",
-      "definition": "An enemy rears back before a big swing, a floor glows before it explodes, a boss roars before charging. The warning gives the player a fair chance, and reading it becomes the skill. Readability more broadly means the player can tell at a glance what things are, what state they are in and what they will do.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "weight",
-      "term": "Weight",
-      "category": "game-feel",
-      "aliases": [
-        "heft",
-        "sense of mass"
-      ],
-      "short": "The feeling that a character or object has real mass.",
-      "definition": "Not a single setting but the sum of many: acceleration and deceleration, anticipation in animations, landing impact, camera response, sound. A heavy knight that starts slowly, lands with a thud and shakes the camera feels weighty; the same knight with instant movement feels like cardboard. Weight always trades against responsiveness.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "momentum-preservation",
-      "term": "Momentum preservation",
-      "category": "game-feel",
-      "aliases": [
-        "momentum conservation",
-        "speed carry-over"
-      ],
-      "short": "Speed you build up carries into the next move instead of resetting.",
-      "definition": "Keeping velocity across actions: jumping out of a slide keeps the slide's speed, a wall jump keeps some of the run, landing does not stop you dead. It rewards players for chaining moves well and creates a skill ceiling, as in bunny-hopping in old shooters.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "core-loop",
-      "term": "Core loop",
-      "category": "fun-motivation",
-      "aliases": [
-        "gameplay loop",
-        "core gameplay loop"
-      ],
-      "short": "The handful of actions players repeat over and over, minute to minute.",
-      "definition": "The basic cycle at the heart of a game, such as explore, fight, loot, upgrade, explore again. If the core loop is not enjoyable on its own, no amount of content on top will save it. Designers often draw it as a circle of three or four verbs.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "meta-loop",
-      "term": "Meta loop",
-      "category": "fun-motivation",
-      "aliases": [
-        "meta game",
-        "outer loop",
-        "progression loop"
-      ],
-      "short": "The longer cycle around the core loop that gives sessions a purpose.",
-      "definition": "The slower loop that the core loop feeds into: unlocking characters, upgrading a base, climbing a rank, finishing a season. A single roguelike run is the core loop; the permanent upgrades you carry between runs are the meta loop. It answers \"why play another session?\".",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "flow",
-      "term": "Flow",
-      "category": "fun-motivation",
-      "aliases": [
-        "flow state",
-        "in the zone"
-      ],
-      "short": "Total absorption that happens when challenge matches skill.",
-      "definition": "A mental state described by psychologist Mihaly Csikszentmihalyi: you lose track of time because the task is hard enough to need all your attention but not so hard it frustrates you. Too easy leads to boredom, too hard to anxiety. Games aim for flow by raising difficulty as the player improves.",
+      "short": "Show clearly what is about to happen so people can react.",
+      "definition": "In a game, an enemy rears back before a big swing, a floor glows before it explodes. The warning gives the player a fair chance, and reading it becomes the skill. In general: signal intent before an action lands, like a button that turns red and asks for confirmation before something destructive, a progress bar before a restart, or a deprecation notice before an API is removed. Readability more broadly means people can tell at a glance what things are, what state they are in and what they will do.",
       "added": "2026-12-05"
     },
     {
@@ -521,8 +294,8 @@
       "aliases": [
         "emergent gameplay"
       ],
-      "short": "Complex, surprising situations arising from simple rules interacting.",
-      "definition": "When a few simple systems combine to produce outcomes nobody scripted. Fire spreads on grass, wind pushes fire, a player sets a field alight to herd enemies: no designer wrote that scenario. Emergence makes players feel clever and makes every playthrough different, but it is harder to test.",
+      "short": "Complex, surprising outcomes arising from simple rules interacting.",
+      "definition": "A few simple systems combine to produce results nobody scripted. In a game, fire spreads on grass, wind pushes fire, and a player sets a field alight to herd enemies, though no designer wrote that scenario. In general: ant colonies, traffic jams, markets and cities all show behaviour that exists at the level of the whole but not in any single part. Emergence makes things richer and more varied, but harder to predict and test.",
       "added": "2026-12-05"
     },
     {
@@ -533,8 +306,8 @@
         "systemic game",
         "immersive sim"
       ],
-      "short": "Building games from interacting rules instead of one-off scripted events.",
-      "definition": "Objects follow general rules (things that burn, things that conduct electricity, guards that react to noise) rather than special cases. Because the rules apply everywhere, players can invent their own solutions. It is the approach behind immersive sims and games like Breath of the Wild, and the usual source of emergence.",
+      "short": "Build from general interacting rules instead of one-off special cases.",
+      "definition": "Objects follow general rules (things that burn, things that conduct electricity, guards that react to noise) rather than special cases, as in Breath of the Wild and immersive sims. In general: a few composable building blocks that work everywhere, like small Unix tools piped together, let users invent solutions the designer never imagined. It is the usual source of emergence.",
       "added": "2026-12-05"
     },
     {
@@ -542,79 +315,7 @@
       "term": "Affordance",
       "category": "fun-motivation",
       "short": "What an object lets you do, as suggested by how it looks.",
-      "definition": "A term from design psychology: a handle affords pulling, a button affords pressing. In games, a ledge with a lip affords grabbing and a cracked wall affords breaking. When an object's look matches what it actually does, players need fewer instructions.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "signifier",
-      "term": "Signifier",
-      "category": "fun-motivation",
-      "short": "A visible cue that tells you where and how to act.",
-      "definition": "An affordance is the action that is possible; a signifier is the mark that communicates it: a \"push\" sign on a door, yellow paint on climbable ledges, a glowing outline on items you can pick up. Don Norman introduced the distinction because many design failures come from missing signifiers, not missing affordances.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "discoverability",
-      "term": "Discoverability",
-      "category": "fun-motivation",
-      "aliases": [
-        "secrets",
-        "hidden content"
-      ],
-      "short": "How easily players find features, paths and secrets on their own.",
-      "definition": "In interfaces, discoverability means users can find what the software can do without reading a manual. In games it also covers the deliberate design of secrets: hidden rooms, optional areas and easter eggs placed so that curious players are rewarded. Good secrets are hinted at, not random.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "variable-reward",
-      "term": "Variable reward",
-      "category": "fun-motivation",
-      "aliases": [
-        "variable ratio reinforcement",
-        "random reward",
-        "loot table"
-      ],
-      "short": "Rewards that come unpredictably, which makes people keep trying.",
-      "definition": "When rewards arrive after an unpredictable number of actions, as with random loot drops, people repeat the action more persistently than with fixed rewards. Behavioural psychology has studied this for decades. It is powerful and easy to abuse, which is why loot boxes and gambling-like mechanics are regulated in several countries.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "intrinsic-vs-extrinsic-motivation",
-      "term": "Intrinsic vs extrinsic motivation",
-      "category": "fun-motivation",
-      "aliases": [
-        "intrinsic motivation",
-        "extrinsic motivation",
-        "overjustification effect"
-      ],
-      "short": "Doing something because it is fun, versus doing it for a reward.",
-      "definition": "Intrinsic motivation comes from the activity itself: exploring, mastering, expressing yourself. Extrinsic motivation comes from outside: points, unlocks, daily login bonuses. Extrinsic rewards can boost engagement in the short term, but research shows they can also crowd out the intrinsic kind, so players stop the moment the rewards dry up.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "mastery-curve",
-      "term": "Mastery curve",
-      "category": "fun-motivation",
-      "aliases": [
-        "skill curve",
-        "learning curve",
-        "skill ceiling"
-      ],
-      "short": "How a player's skill grows over time, and how high it can go.",
-      "definition": "Describes how quickly players get better and where they plateau. A low skill floor means it is easy to start; a high skill ceiling means experts keep finding depth. \"Easy to learn, hard to master\" games like chess or Tetris have both.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "difficulty-curve",
-      "term": "Difficulty curve",
-      "category": "fun-motivation",
-      "aliases": [
-        "pacing",
-        "difficulty ramp",
-        "intensity curve"
-      ],
-      "short": "How challenge and intensity rise and fall over the course of a game.",
-      "definition": "The planned shape of challenge over time. Rarely a straight climb: good pacing alternates tension and rest, with spikes for bosses and quiet stretches after them. A curve that rises too fast loses new players; one that stays flat loses experienced ones.",
+      "definition": "A term from design psychology: a handle affords pulling, a button affords pressing, a flat plate affords pushing. In a game, a ledge with a lip affords grabbing and a cracked wall affords breaking; on a web page, a raised, shadowed rectangle affords clicking. In general: when an object's look matches what it actually does, people need fewer instructions.",
       "added": "2026-12-05"
     },
     {
@@ -627,19 +328,8 @@
         "dynamic difficulty adjustment",
         "DDA"
       ],
-      "short": "The game quietly helps whoever is behind and slows whoever is ahead.",
-      "definition": "Adjusting difficulty on the fly to keep a contest close. In racing games, AI cars speed up when you lead and slow down when you trail, as if tied to you by an elastic band. It keeps races exciting, but players notice when it is heavy-handed and feel their skill does not matter.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "risk-vs-reward",
-      "term": "Risk vs reward",
-      "category": "fun-motivation",
-      "aliases": [
-        "risk-reward"
-      ],
-      "short": "Bigger payoffs for choices that are more dangerous.",
-      "definition": "A design principle where the safer option gives less and the risky option gives more: a shortcut past enemies, a combo that leaves you open, a chest guarded by a tough monster. It turns routine play into decisions and lets players choose their own level of tension.",
+      "short": "Quietly help whoever is behind and slow whoever is ahead.",
+      "definition": "Adjusting difficulty on the fly to keep a contest close. In racing games, AI cars speed up when you trail and slow down when you lead, as if tied to you by an elastic band. In general: handicaps in golf, adaptive tests that get harder when you answer correctly, and catch-up bonuses in board games all do the same. It keeps the contest exciting, but people notice when it is heavy-handed and feel their skill does not matter.",
       "added": "2026-12-05"
     },
     {
@@ -649,8 +339,8 @@
       "aliases": [
         "interesting decisions"
       ],
-      "short": "A decision where the options are different and the outcome matters.",
-      "definition": "Sid Meier described games as \"a series of interesting decisions\". A choice is meaningful when no option is obviously best, the trade-offs are understandable, and the result changes something the player cares about. Picking between a +1% and +2% damage upgrade is not a meaningful choice.",
+      "short": "A decision where the options differ and the outcome matters.",
+      "definition": "Sid Meier described games as \"a series of interesting decisions\". A choice is meaningful when no option is obviously best, the trade-offs are understandable, and the result changes something the person cares about. In general: this applies to any product or process that asks people to decide. Choosing between a +1% and a +2% upgrade, or between two identical subscription plans, is not a meaningful choice.",
       "added": "2026-12-05"
     },
     {
@@ -661,19 +351,7 @@
         "agency"
       ],
       "short": "The feeling that your actions shape what happens.",
-      "definition": "The sense that the player is the cause of events, not a spectator. It comes from responsive systems, choices with consequences and outcomes that follow from what the player did. Heavy scripting, unskippable cutscenes and fake choices all reduce agency.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "player-expression",
-      "term": "Player expression",
-      "category": "fun-motivation",
-      "aliases": [
-        "self-expression",
-        "playstyle expression"
-      ],
-      "short": "Room for players to play in their own style and show who they are.",
-      "definition": "The degree to which a game lets players do things their own way: different builds, stealth or combat, custom characters, creative constructions, flashy movement. Two players should be able to tackle the same challenge differently and both feel it was their solution.",
+      "definition": "The sense of being the cause of events, not a spectator. In a game it comes from responsive systems, choices with consequences and outcomes that follow from what you did; unskippable cutscenes and fake choices reduce it. In general: the same holds for users of any software or members of any team. People feel agency when their actions visibly matter, and lose it when the system decides everything for them.",
       "added": "2026-12-05"
     },
     {
@@ -684,24 +362,16 @@
         "toybox",
         "open-ended play"
       ],
-      "short": "A space with tools and few goals, where players set their own.",
-      "definition": "A game or mode that gives players a set of toys and freedom rather than a fixed path, like Minecraft's creative mode or Garry's Mod. A \"toybox\" design focuses on objects that are fun to play with on their own. Sandboxes depend on strong systems because the player, not the designer, creates the fun.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "environmental-storytelling",
-      "term": "Environmental storytelling",
-      "category": "fun-motivation",
-      "short": "Telling a story through the places and objects players find.",
-      "definition": "Using the world itself to convey what happened: a barricaded door with scratch marks, a table set for two with one chair knocked over, a skeleton holding a note. Players piece the story together by observing, which feels more personal than being told. It works best when details are consistent and reward attention.",
+      "short": "An open-ended space with tools and few goals, where you set your own.",
+      "definition": "In games, a mode that gives players a set of toys and freedom rather than a fixed path, like Minecraft's creative mode. A \"toybox\" design focuses on objects that are fun to play with on their own. In software, a sandbox is also a safe, isolated environment where you can experiment, such as a test account or a container, without risking anything real. In both senses, it works because the user, not the designer, drives what happens.",
       "added": "2026-12-05"
     },
     {
       "id": "ambient-life",
       "term": "Ambient life",
       "category": "fun-motivation",
-      "short": "Background creatures and people that make a world feel inhabited.",
-      "definition": "Birds that scatter when you approach, townsfolk going about their errands, fish in a river. None of it is essential to the goals, but without it worlds feel like empty stages. It is usually cheap, low-detail and simulated only near the player.",
+      "short": "Background activity that makes a place feel inhabited.",
+      "definition": "In a game world, birds scatter when you approach, townsfolk go about their errands, fish swim in a river. None of it is essential to the goals, but without it the world feels like an empty stage. In general: signs of other activity make any space feel alive, from a shop with people in it to an app showing \"3 people are viewing this\". It is usually cheap, low-detail and only simulated where someone is looking.",
       "added": "2026-12-05"
     },
     {
@@ -712,8 +382,8 @@
         "POI density",
         "content density"
       ],
-      "short": "How often something interesting appears as you move through a world.",
-      "definition": "The spacing of things worth stopping for in an open world: a ruin, a camp, a view, a puzzle. Too sparse and travel is boring; too dense and everything blurs into noise. Designers often aim for something new to notice every few seconds of travel.",
+      "short": "How often something interesting appears as you move through a space.",
+      "definition": "The spacing of things worth stopping for. In an open-world game, that is a ruin, a camp, a view or a puzzle; on a city walk, a shop, a square or a mural; in a feed, a post that catches your eye. Too sparse and the journey is boring; too dense and everything blurs into noise. Designers often aim for something new to notice every few seconds of travel.",
       "added": "2026-12-05"
     },
     {
@@ -725,8 +395,8 @@
         "navigation magnet",
         "visual anchor"
       ],
-      "short": "A big, visible landmark that pulls players toward it.",
-      "definition": "Walt Disney's term for tall attractions, like the castle at the end of Main Street, that draw visitors forward. In games it is the distant tower, volcano or glowing light that players naturally head toward. Weenies guide navigation without arrows and help players orient themselves.",
+      "short": "A big, visible landmark that pulls people toward it.",
+      "definition": "Walt Disney's term for tall attractions, like the castle at the end of Main Street, that draw visitors forward. In a game it is the distant tower, volcano or glowing light that players naturally head toward. In general: a strong visual anchor guides navigation without arrows and helps people orient themselves, in a building, a city, a website or an app.",
       "added": "2026-12-05"
     },
     {
@@ -738,8 +408,8 @@
         "happy path",
         "main path"
       ],
-      "short": "The intended main route through a game or level.",
-      "definition": "The path most players are expected to take to finish the content, the one designers polish first and test most. Optional areas branch off it. In software, the same idea (often \"happy path\") means the expected flow with no errors.",
+      "short": "The intended main route that most people are expected to take.",
+      "definition": "In a game, the path most players follow to finish the content, which designers polish first and test most, with optional areas branching off. In software, the same idea appears as the \"happy path\", the expected flow with no errors, and in platform engineering as a paved road: the supported, well-documented way to do something, so that most teams never need another.",
       "added": "2026-12-05"
     },
     {
@@ -750,34 +420,8 @@
         "breadcrumbs",
         "leading lines"
       ],
-      "short": "A trail of small items or cues that guides players along a path.",
-      "definition": "Placing a line of coins, lit torches, footprints or debris that quietly leads the eye where the player should go. It feels like the player's own idea to follow it. Mario's coin trails and the yellow paint in many action games are classic examples.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "onboarding",
-      "term": "Onboarding",
-      "category": "fun-motivation",
-      "aliases": [
-        "first-time user experience",
-        "FTUE",
-        "new user experience",
-        "tutorial"
-      ],
-      "short": "The first minutes of a game or app, where people learn it and decide to stay.",
-      "definition": "Everything a newcomer meets before they are comfortable: the first level, the first menus, the first decisions. Many players drop out in this window, so studios measure it closely. Good onboarding introduces one idea at a time and lets people do things early instead of reading.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "teach-by-doing",
-      "term": "Teach by doing",
-      "category": "fun-motivation",
-      "aliases": [
-        "learning by doing",
-        "show don't tell"
-      ],
-      "short": "Teaching mechanics through play instead of text and pop-ups.",
-      "definition": "Designing situations where the player discovers a rule by trying it safely. The first level of Super Mario Bros. teaches jumping, enemies and power-ups without a single word. It works because people remember what they do far better than what they read.",
+      "short": "A trail of small cues that guides people along a path.",
+      "definition": "In a game, a line of coins, lit torches, footprints or debris quietly leads the eye where the player should go, and it feels like their own idea to follow it. In general: any sequence of small cues, such as the arrows on a hospital floor, a progress wizard, or a trail of links, leads people toward the next step without telling them what to do.",
       "added": "2026-12-05"
     },
     {
@@ -788,16 +432,8 @@
         "diegetic interface",
         "in-world UI"
       ],
-      "short": "Interface that exists inside the game world, not overlaid on the screen.",
-      "definition": "Information shown through objects the character could also see: a health meter on the character's back as in Dead Space, a map the character holds, ammo counts on the gun itself. It increases immersion but can be harder to read than a classic overlay.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "social-presence",
-      "term": "Social presence",
-      "category": "fun-motivation",
-      "short": "The sense that other real people are with you.",
-      "definition": "Feeling that others are around and aware of you, even without direct interaction: seeing other players in a hub, messages left by strangers as in Dark Souls, ghosts of friends' times in a racing game. Even light social presence makes worlds feel alive and motivates players.",
+      "short": "Show information through objects that belong to the scene itself.",
+      "definition": "In a game, a health meter on the character's back as in Dead Space, a map the character holds, ammo counts on the gun. In general: information is carried by the thing it concerns, instead of an overlay on top, like a fuel gauge on the dashboard rather than a separate screen, or a battery indicator on a device itself. It increases immersion and context but can be harder to read than a classic overlay.",
       "added": "2026-12-05"
     },
     {
@@ -809,40 +445,8 @@
         "collectibles",
         "100% completion"
       ],
-      "short": "The drive to collect everything and fill every checklist.",
-      "definition": "Some players feel strong satisfaction from finishing sets: every collectible, every achievement, every map marker cleared. Collections with visible gaps tap into this. Used well it extends play for those who enjoy it; used badly it turns games into chores.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "daily-rhythm",
-      "term": "Daily rhythm",
-      "category": "fun-motivation",
-      "aliases": [
-        "day-night cycle",
-        "daily routine",
-        "NPC schedules"
-      ],
-      "short": "A world that changes with the time of day and follows routines.",
-      "definition": "Characters who open shops in the morning and sleep at night, creatures that appear only after dark, lighting that shifts from dawn to dusk. Routines make a world feel real and give players reasons to return at different times. Animal Crossing even ties its rhythm to the real clock.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "photo-mode",
-      "term": "Photo mode",
-      "category": "fun-motivation",
-      "short": "A mode that pauses the game and lets players frame and capture shots.",
-      "definition": "A free camera with controls for angle, focus, filters and lighting, available at almost any moment. It turns players into photographers, encourages them to notice the art, and spreads the game through shared screenshots. It is a cheap feature with a large reach.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "replayability",
-      "term": "Replayability",
-      "category": "fun-motivation",
-      "aliases": [
-        "replay value"
-      ],
-      "short": "How much a game rewards playing it again.",
-      "definition": "What makes a second or tenth playthrough worthwhile: randomised content, branching choices, different builds or characters, higher difficulties, competitive play. Roguelikes build their whole design around it, while linear story games often rely on new game plus or hidden endings.",
+      "short": "The drive to finish every set and clear every checklist.",
+      "definition": "Some people feel strong satisfaction from completing sets: every collectible, every achievement, every item ticked off. In a game that is a 100% completion screen; in an app, a profile that is \"80% complete\" or a checklist with visible gaps. Used well, it extends engagement for those who enjoy it; used badly, it turns an experience into a chore.",
       "added": "2026-12-05"
     },
     {
@@ -854,7 +458,7 @@
         "perceived speed"
       ],
       "short": "How slow something feels, which is not always how slow it is.",
-      "definition": "The delay a person experiences, as opposed to the delay a stopwatch measures. A two-second load with a progress animation can feel faster than a one-second freeze. Many responsiveness techniques do not make the work faster at all; they make waiting feel shorter or hide it.",
+      "definition": "The delay a person experiences, as opposed to the delay a stopwatch measures. A two-second load with a progress animation can feel faster than a one-second freeze. Many responsiveness techniques do not make the work faster at all: they make waiting feel shorter or hide it. This applies to any system with a person in the loop.",
       "added": "2026-12-05"
     },
     {
@@ -873,7 +477,7 @@
       "term": "Graceful degradation",
       "category": "responsiveness",
       "short": "When something fails or is missing, keep working with less.",
-      "definition": "Designing so that the loss of a feature, a service or hardware capability reduces quality instead of breaking everything. A game on a weak GPU drops shadows rather than crashing; an app that cannot reach the server still shows cached data. The opposite is a single failure taking the whole experience down.",
+      "definition": "Designing so that the loss of a feature, a service or a capability reduces quality instead of breaking everything. An app that cannot reach the server still shows cached data; a game on a weak GPU drops shadows rather than crashing. The opposite is a single failure taking the whole experience down.",
       "added": "2026-12-05"
     },
     {
@@ -885,19 +489,6 @@
       "added": "2026-12-05"
     },
     {
-      "id": "skeleton-screen",
-      "term": "Skeleton screen",
-      "category": "responsiveness",
-      "aliases": [
-        "placeholder",
-        "skeleton loader",
-        "content placeholder"
-      ],
-      "short": "Grey blocks shaped like the content, shown while it loads.",
-      "definition": "Instead of a spinner, the page shows the layout it is about to display, with grey boxes where text and images will go. The content then fills in. People perceive this as faster because they can see structure and progress, and nothing jumps around when the real content arrives.",
-      "added": "2026-12-05"
-    },
-    {
       "id": "instant-feedback",
       "term": "Instant feedback",
       "category": "responsiveness",
@@ -906,7 +497,7 @@
         "acknowledgement"
       ],
       "short": "Acknowledge every action right away, even if the result takes longer.",
-      "definition": "A button should visibly react on press within about 100 milliseconds, the threshold at which things feel instantaneous. The actual work can take longer, but the user knows the input was received. Without it, people press again, and double submissions follow.",
+      "definition": "A button should visibly react on press within about 100 milliseconds, the threshold at which things feel instantaneous. The actual work can take longer, but the person knows the input was received. Without it, people press again, and double submissions follow, which is why it pairs well with idempotency.",
       "added": "2026-12-05"
     },
     {
@@ -945,8 +536,8 @@
         "squeeze-through",
         "hidden loading screen"
       ],
-      "short": "Hiding loading behind something to do or see: corridors, lifts, fades.",
-      "definition": "Games disguise streaming of the next area as part of play: a slow lift ride, a narrow gap the character squeezes through, a long corridor, a fade to black. The player sees a moment of the world instead of a loading screen. When the disk is slow these moments get longer, which is how players spot them.",
+      "short": "Hide a wait behind something to do, see or pass through.",
+      "definition": "Games disguise the streaming of the next area as part of play: a slow lift ride, a narrow gap the character squeezes through, a long corridor, a fade to black. In general: any wait can be absorbed into the experience, as with a skeleton screen, a short animation or a checklist the user fills in while an account is created. When the underlying work is slow these moments get longer, which is how people spot them.",
       "added": "2026-12-05"
     },
     {
@@ -958,19 +549,11 @@
       "added": "2026-12-05"
     },
     {
-      "id": "information-scent",
-      "term": "Information scent",
-      "category": "interface",
-      "short": "Cues that tell people whether a path will lead to what they want.",
-      "definition": "Like animals following a smell, users follow labels, icons and previews that seem to point toward their goal. A menu item called \"Controls\" has strong scent for someone wanting to remap a button; one called \"Misc\" has almost none. Weak scent makes people wander and give up.",
-      "added": "2026-12-05"
-    },
-    {
       "id": "visual-hierarchy",
       "term": "Visual hierarchy",
       "category": "interface",
-      "short": "Arranging elements so the most important one is seen first.",
-      "definition": "Using size, contrast, colour, position and spacing to guide the eye in a deliberate order. On a game-over screen, \"Retry\" should be bigger and brighter than \"Quit to desktop\". If everything is emphasised, nothing is.",
+      "short": "Arrange elements so the most important one is seen first.",
+      "definition": "Using size, contrast, colour, position and spacing to guide the eye in a deliberate order. On a confirmation dialog, \"Delete\" and \"Cancel\" should not look equally weighty; on a game-over screen, \"Retry\" should be bigger and brighter than \"Quit to desktop\". If everything is emphasised, nothing is.",
       "doodle": "visual-hierarchy.svg",
       "added": "2026-12-05"
     },
@@ -985,7 +568,7 @@
         "common region"
       ],
       "short": "How the eye groups things: by closeness, similarity, enclosure and more.",
-      "definition": "Rules from early 20th-century psychology about how people perceive groups. Items close together look related (proximity), items that look alike seem to belong together (similarity), and items in a shared box form a unit (common region). Layouts that respect these need fewer labels and dividers.",
+      "definition": "Rules from early 20th-century psychology about how people perceive groups. Items close together look related (proximity), items that look alike seem to belong together (similarity), and items in a shared box form a unit (common region). In general: layouts, charts, diagrams and slides that respect these need fewer labels and dividers.",
       "doodle": "gestalt-principles.svg",
       "added": "2026-12-05"
     },
@@ -1009,19 +592,8 @@
         "Hick-Hyman law"
       ],
       "short": "More choices take longer to decide between.",
-      "definition": "Decision time grows with the number of options, roughly logarithmically. A pause menu with four entries is quicker to use than one with fifteen. Grouping options and hiding rare ones keeps choices fast.",
+      "definition": "Decision time grows with the number of options, roughly logarithmically. A menu with four entries is quicker to use than one with fifteen, whether it is a pause menu in a game or a navigation bar on a website. Grouping options and hiding rare ones keeps choices fast.",
       "doodle": "hicks-law.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "recognition-over-recall",
-      "term": "Recognition over recall",
-      "category": "interface",
-      "aliases": [
-        "recognition rather than recall"
-      ],
-      "short": "Let people pick from what they see instead of remembering it.",
-      "definition": "Recognising something is much easier than recalling it from memory. Showing recent files, button prompts on screen and icons with labels all rely on recognition; making players memorise a combo list relies on recall. It is one of Jakob Nielsen's classic usability heuristics.",
       "added": "2026-12-05"
     },
     {
@@ -1038,38 +610,6 @@
       "added": "2026-12-05"
     },
     {
-      "id": "mental-model",
-      "term": "Mental model",
-      "category": "interface",
-      "short": "What a person believes about how a system works.",
-      "definition": "Users build an internal picture of how something behaves and act on it, whether it is right or not. Problems appear when that model differs from how the system really works, for example expecting a save point to save the whole world when it only saves your inventory. Good design matches or deliberately teaches the model.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "wayfinding",
-      "term": "Wayfinding",
-      "category": "interface",
-      "aliases": [
-        "navigation"
-      ],
-      "short": "How people work out where they are and how to get where they want.",
-      "definition": "A term from architecture and urban design for the cues that let people navigate: landmarks, signs, distinctive districts, paths. In games it includes level layout, lighting, colour coding and the UI aids built on top. A level with good wayfinding needs few arrows.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "minimap",
-      "term": "Minimap",
-      "category": "interface",
-      "aliases": [
-        "compass",
-        "compass bar",
-        "radar"
-      ],
-      "short": "A small map or compass strip on screen showing your surroundings.",
-      "definition": "A corner map or a compass bar along the top that shows direction, nearby objectives and threats. It is convenient but strong: players may end up staring at the minimap instead of the world. Some games deliberately use a plain compass to keep eyes on the scenery.",
-      "added": "2026-12-05"
-    },
-    {
       "id": "waypoint",
       "term": "Waypoint",
       "category": "interface",
@@ -1078,48 +618,8 @@
         "objective marker",
         "map pin"
       ],
-      "short": "A marker showing where to go next, on the map or in the world.",
-      "definition": "An icon placed on the map, compass or directly in the 3D view that points to a destination, often with the distance. Waypoints reduce frustration but can turn exploration into following dots. Many games let players place their own or turn them off.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "contextual-prompt",
-      "term": "Contextual prompt",
-      "category": "interface",
-      "aliases": [
-        "context-sensitive prompt",
-        "interaction prompt",
-        "button prompt"
-      ],
-      "short": "A hint that appears only when an action is available, like \"Press E to open\".",
-      "definition": "A small on-screen prompt shown near the relevant object at the moment the player can act on it. It teaches controls exactly when they matter and keeps the screen clear the rest of the time. Prompts should show the right glyph for the player's current device.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "focus-state",
-      "term": "Focus state",
-      "category": "interface",
-      "aliases": [
-        "controller navigation",
-        "focus ring",
-        "gamepad navigation",
-        "keyboard navigation"
-      ],
-      "short": "A clear highlight showing which element a controller or keyboard will act on.",
-      "definition": "Without a mouse, users move between elements with a stick, D-pad or Tab key, so the interface must always show what is selected. Focus should move predictably (up goes up), never get lost or trapped, and be visible on every background. Menus designed only for the mouse often fail this badly.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "legibility",
-      "term": "Legibility",
-      "category": "interface",
-      "aliases": [
-        "readable text at distance",
-        "10-foot UI",
-        "readability"
-      ],
-      "short": "Text and icons that can be read easily, even from a sofa.",
-      "definition": "How easily characters can be told apart, affected by size, font, contrast and background. Console games are played from across a room on a TV, so text that looks fine on a monitor becomes unreadable; this is known as designing a \"10-foot UI\". Small text is one of the most common accessibility complaints.",
+      "short": "A marker showing where to go next.",
+      "definition": "An icon placed on a map, a compass or directly in the view that points to a destination, often with the distance. Games use them for objectives; navigation apps and wayfinding signs in airports use them too. Waypoints reduce frustration but can turn exploration into following dots, so many products let people turn them off.",
       "added": "2026-12-05"
     },
     {
@@ -1131,8 +631,8 @@
         "title safe",
         "action safe"
       ],
-      "short": "The inner part of the screen where UI is guaranteed to be visible.",
-      "definition": "Some TVs crop the edges of the image (overscan), and phones have notches and rounded corners. The safe area is the margin-adjusted region where important UI should live so it is never cut off. Consoles require games to respect it, and many offer a calibration screen.",
+      "short": "The inner region of a display where important content is guaranteed visible.",
+      "definition": "Some TVs crop the edges of the image (overscan), and phones have notches and rounded corners. The safe area is the region where important elements should live so they are never cut off. In general: leave a margin for the parts of the medium you do not control, as in print bleed. Consoles require games to respect it, and many offer a calibration screen.",
       "doodle": "safe-area.svg",
       "added": "2026-12-05"
     },
@@ -1147,22 +647,8 @@
         "colour-blind modes",
         "motion comfort"
       ],
-      "short": "Making a game or app usable by people with different abilities.",
-      "definition": "Options and design choices that remove barriers: remappable controls, subtitles with speaker names, colour-blind friendly palettes, toggles instead of holds, reduced camera shake and motion blur for people prone to motion sickness. Many accessibility features end up used by far more players than expected.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "localization",
-      "term": "Localization",
-      "category": "interface",
-      "aliases": [
-        "l10n",
-        "internationalization",
-        "i18n",
-        "translation"
-      ],
-      "short": "Adapting a product to other languages and cultures.",
-      "definition": "More than translation: adapting text, dates, numbers, fonts, voice and sometimes content for each market. Internationalization (i18n) is the preparatory engineering work, such as keeping strings out of code and leaving room for German words that are 30% longer. Retrofitting it late is expensive.",
+      "short": "Making a product usable by people with different abilities.",
+      "definition": "Options and design choices that remove barriers: remappable controls, captions with speaker names, colour-blind friendly palettes, toggles instead of holds, reduced motion for people prone to motion sickness, readable contrast. Many accessibility features end up used by far more people than expected, such as captions in a noisy room.",
       "added": "2026-12-05"
     },
     {
@@ -1172,8 +658,8 @@
       "aliases": [
         "prediction"
       ],
-      "short": "Your game moves you immediately instead of waiting for the server.",
-      "definition": "In an online game, a round trip to the server can take 100 ms or more. With prediction, your own client applies your input right away, guessing what the server will decide, so your character responds instantly. The server's answer arrives later and is used to check the guess.",
+      "short": "Show the result of an action immediately, before the server confirms it.",
+      "definition": "A round trip to a server can take 100 ms or more. With prediction, your own client applies your action right away, guessing what the server will decide, so the interface responds instantly. The server's answer arrives later and is used to check the guess. In a multiplayer game your character moves at once; in a chat or a collaborative document, your message or keystroke appears instantly, and the shared state catches up in the background.",
       "doodle": "client-side-prediction.svg",
       "added": "2026-12-05"
     },
@@ -1184,8 +670,8 @@
       "aliases": [
         "reconciliation"
       ],
-      "short": "Fixing a wrong prediction by replaying your recent inputs on the server's state.",
-      "definition": "When the authoritative state arrives from the server, the client rewinds to it and re-applies every input the server has not processed yet. If the prediction was right, nothing visible changes; if not, the character is corrected, ideally smoothly. Prediction and reconciliation always go together.",
+      "short": "Fix a wrong prediction by replaying your pending actions on the server's state.",
+      "definition": "When the authoritative state arrives from the server, the client rewinds to it and re-applies every action the server has not processed yet. If the prediction was right, nothing visible changes; if not, the view is corrected, ideally smoothly. In a game that is the character's position; in an offline-first app, it is your unsent edits being applied on top of the latest server version. Prediction and reconciliation always go together.",
       "added": "2026-12-05"
     },
     {
@@ -1196,59 +682,8 @@
         "warping",
         "snapping back"
       ],
-      "short": "Your character gets yanked back to where the server says you are.",
-      "definition": "A visible symptom of lag or packet loss: you move forward, then snap back to an earlier spot, as if on an elastic band. It happens when the client's prediction drifts too far from the server's state and reconciliation forces it back. Occasional small corrections are normal; constant rubber-banding means a bad connection.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "entity-interpolation",
-      "term": "Entity interpolation",
-      "category": "multiplayer",
-      "aliases": [
-        "interpolation",
-        "snapshot interpolation"
-      ],
-      "short": "Showing other players slightly in the past, smoothly between known positions.",
-      "definition": "Updates about other players arrive only a few times per second. Instead of jumping them from update to update, the client renders them a little behind real time and slides them smoothly between the two latest known positions. Movement looks fluid at the cost of seeing others about 100 ms late.",
-      "doodle": "entity-interpolation.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "dead-reckoning",
-      "term": "Dead reckoning",
-      "category": "multiplayer",
-      "aliases": [
-        "extrapolation"
-      ],
-      "short": "Guessing where something is now from its last known speed and direction.",
-      "definition": "When no fresh update has arrived, the client extrapolates: a car last seen moving north at 20 m/s is drawn further north. It avoids the delay of interpolation but guesses wrong whenever things turn or stop, and then has to correct. The name comes from ship navigation without landmarks.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "lag-compensation",
-      "term": "Lag compensation",
-      "category": "multiplayer",
-      "aliases": [
-        "rewind",
-        "server-side rewind",
-        "backward reconciliation",
-        "favour the shooter"
-      ],
-      "short": "The server rewinds time to check a shot against what the shooter saw.",
-      "definition": "Because each player sees others slightly in the past, a shot that looked perfect on screen would miss on the server. With lag compensation, the server keeps a short history of positions and rewinds targets to where they were when the shot was fired. The side effect is occasionally being hit after you thought you reached cover.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "rollback-netcode",
-      "term": "Rollback netcode",
-      "category": "multiplayer",
-      "aliases": [
-        "rollback",
-        "GGPO"
-      ],
-      "short": "Predict the other player's input, and rewind and replay if the guess was wrong.",
-      "definition": "Used mostly in fighting games. Each game runs locally with no input delay, assuming the remote player keeps doing what they did last. When their real input arrives and differs, the game rolls back to that frame, re-simulates the frames since with the correct input and shows the result. It requires a deterministic simulation that can re-run several frames in one.",
-      "doodle": "rollback-netcode.svg",
+      "short": "A visible snap back to the state the server says is real.",
+      "definition": "A symptom of lag or packet loss: your character moves forward, then jumps back to an earlier spot, as if on an elastic band. In general: whenever a locally predicted state drifts too far from the true one, reconciliation forces it back, as when a \"sent\" message turns out to have failed and reverts. Occasional small corrections are normal; constant snapping means a bad connection.",
       "added": "2026-12-05"
     },
     {
@@ -1259,8 +694,8 @@
         "server authority",
         "dedicated server"
       ],
-      "short": "The server has the final word on what happens; clients only send inputs.",
-      "definition": "Clients send what the player wants to do, and the server simulates the game and decides the true state. A client cannot simply declare \"I have 999 health\". It is the basis of cheat resistance and of most competitive online games, at the cost of running servers.",
+      "short": "One side has the final word on what is true; the others only make requests.",
+      "definition": "Clients send what the user wants to do, and the server decides the true state. A game client cannot simply declare \"I have 999 health\", and a shopping page cannot declare \"the price is 1 euro\". In general: never trust values that the client computes about itself. It is the basis of cheat resistance in competitive games and of every secure web application, at the cost of running the server.",
       "added": "2026-12-05"
     },
     {
@@ -1272,20 +707,8 @@
         "update rate",
         "simulation rate"
       ],
-      "short": "How many times per second the server updates the game.",
-      "definition": "A server running at 64 ticks per second processes inputs and advances the world every 15.6 ms. Higher tick rates mean more precise hit registration and fresher updates, but cost more CPU and bandwidth. It is independent of the frame rate each player renders at.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "delta-encoding",
-      "term": "Delta encoding",
-      "category": "multiplayer",
-      "aliases": [
-        "delta compression",
-        "snapshot compression"
-      ],
-      "short": "Sending only what changed since the last update the client received.",
-      "definition": "Instead of sending the full world state every tick, the server compares it to the last state the client confirmed and sends only the differences. Combined with quantization (fewer bits for positions and angles), it can cut bandwidth by an order of magnitude.",
+      "short": "How many times per second the shared state is updated.",
+      "definition": "A game server at 64 ticks per second processes inputs and advances the world every 15.6 ms. Higher rates mean fresher updates and more precise results, but cost more CPU and bandwidth. In general: any system that updates in discrete steps (a simulation, a stream processor, a polling client) trades freshness against cost, and the step rate is independent of how often each client draws its screen.",
       "added": "2026-12-05"
     },
     {
@@ -1297,20 +720,8 @@
         "area of interest",
         "network culling"
       ],
-      "short": "Each player only receives updates about things that matter to them.",
-      "definition": "In a large world, a player does not need to know about a fight two kilometres away. The server decides what is relevant to each client, by distance, visibility or team, and sends only that. It saves bandwidth and also limits what cheaters can see.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "jitter-buffer",
-      "term": "Jitter buffer",
-      "category": "multiplayer",
-      "aliases": [
-        "playout buffer",
-        "de-jitter buffer"
-      ],
-      "short": "A short queue that smooths out packets arriving at uneven intervals.",
-      "definition": "Packets sent every 50 ms may arrive after 40, 70 and 45 ms. A jitter buffer holds a few of them and releases them at a steady pace, trading a small fixed delay for smoothness. Voice chat and video calls rely on it, as does interpolation in games.",
+      "short": "Each client only receives updates about the things that matter to it.",
+      "definition": "In a large world, a player does not need to know about a fight two kilometres away. The server decides what is relevant to each client, by distance, visibility or team, and sends only that. In general: a stock ticker sends you only the symbols you follow, a collaborative document only what is on your screen. It saves bandwidth, and it also limits what a cheater or attacker can see.",
       "added": "2026-12-05"
     },
     {
@@ -1322,45 +733,8 @@
         "time sync",
         "NTP"
       ],
-      "short": "Getting client and server to agree on what time it is.",
-      "definition": "Each machine's clock is slightly different and drifts. Netcode estimates the offset between client and server, usually by timing round trips, so both can talk about \"tick 1200\" and mean the same moment. Without it, prediction, interpolation and lag compensation all go wrong.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "input-to-photon-latency",
-      "term": "Input-to-photon latency",
-      "category": "multiplayer",
-      "aliases": [
-        "input lag",
-        "end-to-end latency",
-        "motion-to-photon latency",
-        "click-to-photon"
-      ],
-      "short": "Total time from pressing a button to seeing the result on screen.",
-      "definition": "The full chain: controller polling, game simulation, rendering, frame queuing, display processing and the panel itself. Network delay is only part of it in online games, and a TV in non-game mode can add more than the network. Measuring it end to end, often with a high-speed camera, is the only honest way.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "bandwidth-budget",
-      "term": "Bandwidth budget",
-      "category": "multiplayer",
-      "aliases": [
-        "network budget"
-      ],
-      "short": "A cap on how much data per second the game may send to each player.",
-      "definition": "Teams set a target, for example 64 kbit/s per client, and fit every update inside it. When too much is happening, lower-priority updates are delayed or sent less often. A budget keeps the game playable on poor connections and keeps server costs predictable.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "cheat-resistance",
-      "term": "Cheat resistance",
-      "category": "multiplayer",
-      "aliases": [
-        "anti-cheat",
-        "never trust the client"
-      ],
-      "short": "Designing so that a modified client cannot easily gain an advantage.",
-      "definition": "The core rule is never trust the client: validate inputs on the server, do not send information the player should not have (enemy positions behind walls), and keep important logic server-side. Anti-cheat software helps, but architecture decides how much damage a cheater can do.",
+      "short": "Getting separate machines to agree on what time it is.",
+      "definition": "Each machine's clock is slightly different and drifts. Systems estimate the offset between them, usually by timing round trips (NTP does this), so both can talk about \"tick 1200\" or \"10:03:07\" and mean the same moment. Without it, prediction, interpolation, log correlation and expiring tokens all go wrong, which is why some systems use logical clocks instead of wall time.",
       "added": "2026-12-05"
     },
     {
@@ -1372,7 +746,7 @@
         "progress guarantee"
       ],
       "short": "A guarantee that something good eventually happens.",
-      "definition": "In formal reasoning about systems, a liveness property says the system keeps making progress: every request eventually gets an answer, every player eventually gets a turn. It is the partner of a safety property, which says something bad never happens. A system that does nothing at all is perfectly safe but not live.",
+      "definition": "In formal reasoning about systems, a liveness property says the system keeps making progress: every request eventually gets an answer, every client eventually gets a turn. It is the partner of a safety property, which says something bad never happens. A system that does nothing at all is perfectly safe but not live.",
       "added": "2026-12-05"
     },
     {
@@ -1458,7 +832,8 @@
       ],
       "short": "Doing it twice has the same effect as doing it once.",
       "definition": "An operation is idempotent if repeating it changes nothing after the first time. \"Set volume to 50\" is idempotent; \"raise volume by 10\" is not. It matters because networks retry: if a purchase request carries a unique ID, the server can safely ignore a duplicate instead of charging twice.",
-      "added": "2026-12-05"
+      "added": "2026-12-05",
+      "doodle": "idempotency.svg"
     },
     {
       "id": "atomicity",
@@ -1469,8 +844,9 @@
         "all or nothing"
       ],
       "short": "An operation happens completely or not at all, never halfway.",
-      "definition": "If a trade moves an item from one player to another, atomicity guarantees there is no moment, even after a crash, where both or neither have it. Databases provide it with transactions; CPUs provide small atomic instructions for shared memory. It is the A in ACID.",
-      "added": "2026-12-05"
+      "definition": "If a transfer moves 50 euros from account A to account B, atomicity guarantees there is no moment, even after a crash, where the money has left A but not reached B. The same holds for moving an item between two players' inventories. Databases provide it with transactions; CPUs provide small atomic instructions for shared memory. It is the A in ACID.",
+      "added": "2026-12-05",
+      "doodle": "atomicity.svg"
     },
     {
       "id": "determinism",
@@ -1480,20 +856,9 @@
         "deterministic simulation"
       ],
       "short": "Same inputs, same outputs, every time.",
-      "definition": "A deterministic program given the same starting state and inputs always produces exactly the same result. It is what makes replays, lockstep multiplayer and rollback netcode possible, and makes bugs reproducible. Hidden sources of difference include random seeds, timing, thread scheduling, iteration order of hash maps and floating-point maths.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "fixed-timestep",
-      "term": "Fixed timestep",
-      "category": "systems-correctness",
-      "aliases": [
-        "fixed update",
-        "fixed delta time"
-      ],
-      "short": "Advancing the simulation in equal steps regardless of frame rate.",
-      "definition": "Physics and game logic run in constant increments, for example exactly 1/60 s, while rendering runs as fast as it can and interpolates between steps. Variable steps make physics behave differently on fast and slow machines: jumps go higher, objects tunnel through walls. A fixed step makes results stable and is a prerequisite for determinism.",
-      "added": "2026-12-05"
+      "definition": "A deterministic program given the same starting state and inputs always produces exactly the same result. It makes tests reliable, bugs reproducible and builds identical, and it is what makes replays, lockstep multiplayer and rollback netcode possible. Hidden sources of difference include random seeds, timing, thread scheduling, the iteration order of hash maps, the current date and floating-point maths.",
+      "added": "2026-12-05",
+      "doodle": "determinism.svg"
     },
     {
       "id": "floating-point-determinism",
@@ -1503,21 +868,8 @@
         "cross-platform determinism",
         "float determinism"
       ],
-      "short": "Getting bit-identical float results on different machines and builds.",
-      "definition": "Floating-point maths is deterministic on one machine, but different compilers, CPU instructions (fused multiply-add, SIMD), optimisation flags or library functions can change the last bits of a result. In a lockstep game, those tiny differences grow until two players see different worlds. Teams fix compiler settings, avoid some functions, or use fixed-point maths instead.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "origin-rebasing",
-      "term": "Origin rebasing",
-      "category": "systems-correctness",
-      "aliases": [
-        "large-world coordinates",
-        "floating origin",
-        "origin shifting"
-      ],
-      "short": "Keeping coordinates small by moving the world's origin with the player.",
-      "definition": "A 32-bit float has about seven significant digits, so far from the origin positions get coarse and objects start to jitter. Origin rebasing periodically shifts everything so the player is back near zero. The alternative, large-world coordinates, stores positions in 64-bit doubles, as Unreal Engine 5 does.",
+      "short": "Getting bit-identical decimal results on different machines and builds.",
+      "definition": "Floating-point maths is deterministic on one machine, but different compilers, CPU instructions (fused multiply-add, SIMD), optimisation flags or library functions can change the last bits of a result. In a lockstep game, or a distributed computation that must agree, those tiny differences grow until two machines see different worlds. Teams fix compiler settings, avoid some functions, or use fixed-point or integer maths instead.",
       "added": "2026-12-05"
     },
     {
@@ -1529,7 +881,7 @@
         "loop invariant"
       ],
       "short": "A condition that must always be true while the program runs.",
-      "definition": "A rule the code promises to keep, such as \"health is between 0 and max\" or \"every item has exactly one owner\". Writing invariants down, and checking them with asserts, catches bugs at the moment they break the rule instead of far later. They are also the backbone of formal proofs.",
+      "definition": "A rule the code promises to keep, such as \"an account balance is never negative\", \"health is between 0 and max\" or \"every order has exactly one customer\". Writing invariants down, and checking them with asserts, catches bugs at the moment they break the rule instead of far later. They are also the backbone of formal proofs.",
       "added": "2026-12-05"
     },
     {
@@ -1540,7 +892,7 @@
         "vacuous truth"
       ],
       "short": "A statement about all members of an empty set is automatically true.",
-      "definition": "\"All dragons in this room are purple\" is true if there are no dragons. In code, a check like \"every enemy is dead\" returns true on an empty list, which may or may not be what you meant. It is a common source of tests that pass because they checked nothing.",
+      "definition": "\"All dragons in this room are purple\" is true if there are no dragons. In code, a check like \"every test passed\" or \"every item is valid\" returns true on an empty list, which may or may not be what you meant. It is a common source of tests and validations that pass because they checked nothing.",
       "added": "2026-12-05"
     },
     {
@@ -1551,8 +903,8 @@
         "fuzz testing",
         "fuzzer"
       ],
-      "short": "Throwing huge amounts of random or malformed input at a program to find crashes.",
-      "definition": "A fuzzer generates inputs automatically, often mutating valid examples, and watches for crashes, hangs or failed checks. Modern fuzzers track which code each input reaches and focus on new paths. It is very effective at finding bugs in parsers, save-file loaders and network code.",
+      "short": "Throw huge amounts of random or malformed input at a program to find failures.",
+      "definition": "A fuzzer generates inputs automatically, often mutating valid examples, and watches for crashes, hangs or failed checks. Modern fuzzers track which code each input reaches and focus on new paths. It is very effective at finding bugs in parsers, file loaders, network protocols and anything else that reads data from outside.",
       "added": "2026-12-05"
     },
     {
@@ -1569,20 +921,6 @@
       "added": "2026-12-05"
     },
     {
-      "id": "snapshot-test",
-      "term": "Snapshot test",
-      "category": "systems-correctness",
-      "aliases": [
-        "golden test",
-        "golden master",
-        "approval test",
-        "golden file"
-      ],
-      "short": "Comparing output with a saved, approved copy to catch unintended changes.",
-      "definition": "The test records the output once (a rendered image, a JSON file, a log) and later runs compare against that \"golden\" copy. Any difference fails the test until someone reviews it and approves the new version. It is cheap to write for complex outputs, but easy to approve blindly.",
-      "added": "2026-12-05"
-    },
-    {
       "id": "regression-gate",
       "term": "Regression gate",
       "category": "systems-correctness",
@@ -1592,7 +930,7 @@
         "regression test"
       ],
       "short": "An automated check that blocks changes which make things worse.",
-      "definition": "A step in the build or merge process that fails when a metric gets worse than a set threshold: tests that used to pass, a frame time over budget, memory over a limit, load time up by 10%. Because it runs on every change, regressions are caught when they are introduced, not weeks later.",
+      "definition": "A step in the build or merge process that fails when a metric gets worse than a set threshold: tests that used to pass, response time over budget, memory over a limit, load time up by 10%. Because it runs on every change, regressions are caught when they are introduced, not weeks later.",
       "added": "2026-12-05"
     },
     {
@@ -1604,7 +942,7 @@
         "choke point"
       ],
       "short": "The one slowest part that limits the speed of the whole.",
-      "definition": "Like the neck of a bottle, it is the narrowest point that everything has to pass through. If the GPU takes 20 ms per frame and everything else takes 5, speeding up the rest does nothing; only the GPU work matters. Finding the real bottleneck before optimising is the first rule of performance work.",
+      "definition": "Like the neck of a bottle, it is the narrowest point that everything has to pass through. If a database query takes 200 ms and everything else in a request takes 20, speeding up the rest does nothing; only the query matters. The same holds for a game frame limited by the GPU or a factory line limited by one machine. Finding the real bottleneck before optimising is the first rule of performance work.",
       "doodle": "bottleneck.svg",
       "added": "2026-12-05"
     },
@@ -1616,35 +954,8 @@
         "frame time budget",
         "ms budget"
       ],
-      "short": "The time available to produce one frame: 16.6 ms at 60 fps.",
-      "definition": "Every frame must finish in a fixed time: about 33.3 ms at 30 fps, 16.6 at 60, 8.3 at 120. Teams split this budget between systems, for example 4 ms for animation, 2 for physics, and hold each to it. Thinking in milliseconds per frame is clearer than thinking in frames per second.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "frame-pacing",
-      "term": "Frame pacing",
-      "category": "performance",
-      "aliases": [
-        "frame time consistency",
-        "judder"
-      ],
-      "short": "Delivering frames at even intervals, not just at a high average rate.",
-      "definition": "A game can average 30 fps yet feel choppy if frames arrive at 16, 50, 16, 50 ms instead of a steady 33. Good frame pacing means each frame is shown for the same length of time, matching the display's refresh. It is why a locked 30 can feel smoother than an unlocked 40.",
-      "doodle": "frame-pacing.svg",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "percentile-frame-times",
-      "term": "Percentile frame times",
-      "category": "performance",
-      "aliases": [
-        "p99",
-        "1% lows",
-        "0.1% lows",
-        "frame time percentiles"
-      ],
-      "short": "Measuring the slowest frames, not just the average.",
-      "definition": "Average fps hides the frames people actually notice. The 99th percentile (p99) frame time is the value that 99% of frames beat; \"1% lows\" is the frame rate of the slowest 1% of frames. A game with 60 fps average but 1% lows of 20 fps will feel worse than one that holds a steady 50.",
+      "short": "The time available for one cycle of work, split among its parts.",
+      "definition": "In a game, every frame must finish in a fixed time: about 16.6 ms at 60 fps and 8.3 at 120. Teams split this between systems, for example 4 ms for animation, 2 for physics, and hold each to it. In general: any latency target, such as a web page that should respond in 200 ms, is better managed as a budget divided among components than as a vague goal. Thinking in milliseconds is clearer than thinking in rates.",
       "added": "2026-12-05"
     },
     {
@@ -1657,8 +968,8 @@
         "frame spike",
         "hiccup"
       ],
-      "short": "A single frame or brief burst that takes far longer than the rest.",
-      "definition": "A sudden, visible pause caused by something expensive happening at once: compiling a shader, loading an asset, a garbage-collection pass, spawning many objects. Players notice a single 100 ms hitch more than a constant lower frame rate. Hitches are hunted with frame-time graphs rather than averages.",
+      "short": "A single moment that takes far longer than the rest.",
+      "definition": "A sudden, visible pause caused by something expensive happening at once: in a game, compiling a shader, loading an asset or a garbage-collection pass; in a service, a cold cache or a slow disk read. People notice one 100 ms spike more than a constantly slower average. In general: it is tail latency, and it is hunted with timelines and percentiles rather than averages.",
       "added": "2026-12-05"
     },
     {
@@ -1671,8 +982,8 @@
         "CPU bottleneck",
         "GPU bottleneck"
       ],
-      "short": "Whether the frame is waiting on the processor or on the graphics card.",
-      "definition": "CPU and GPU work in parallel, so the slower of the two sets the frame rate. If lowering the resolution does not raise fps, you are probably CPU-bound (game logic, draw call submission); if it does, you are GPU-bound. The fix is completely different in each case, so this is the first question to answer.",
+      "short": "Whether the work is limited by one resource or another.",
+      "definition": "CPU and GPU work in parallel, so the slower of the two sets the frame rate. If lowering the resolution does not raise fps, you are probably CPU-bound (game logic, draw call submission); if it does, you are GPU-bound. In general: any system is limited by compute, memory, disk or network, and the fix is completely different in each case, so identifying which one it is comes first.",
       "added": "2026-12-05"
     },
     {
@@ -1685,40 +996,7 @@
         "fill rate"
       ],
       "short": "Limited by how fast data moves, not by how fast it is computed.",
-      "definition": "The GPU may have plenty of maths power but be starved waiting for memory reads and writes. Fill-rate-bound is a related case: too many pixels written per frame, often from high resolution, transparency or large render targets. Smaller texture formats, fewer full-screen passes and lower resolution help; faster shaders do not.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "draw-call",
-      "term": "Draw call",
-      "category": "performance",
-      "short": "One command from the CPU telling the GPU to draw a batch of geometry.",
-      "definition": "Each draw call has CPU overhead for validation and state setup, so thousands of small ones can make a game CPU-bound even when the GPU is idle. A scene with 5,000 separate rocks may need 5,000 draw calls unless they are combined. Reducing draw calls is a classic optimisation, much less critical with modern APIs but still relevant.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "state-change",
-      "term": "State change",
-      "category": "performance",
-      "aliases": [
-        "render state change",
-        "pipeline state change"
-      ],
-      "short": "Switching shader, texture or settings on the GPU between draws.",
-      "definition": "Before drawing, the GPU must be configured: which shader, textures, blend mode, buffers. Changing these between draws costs time, and some changes cost far more than others. Renderers sort draws to group those that share state, for example drawing everything with the same material together.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "instancing",
-      "term": "Instancing",
-      "category": "performance",
-      "aliases": [
-        "batching",
-        "GPU instancing",
-        "draw call batching"
-      ],
-      "short": "Drawing many copies of the same thing in one call.",
-      "definition": "Instead of one draw call per tree, the CPU sends the tree mesh once along with a list of positions, and the GPU draws all of them together. Batching is the broader idea of merging many small draws into fewer large ones, for example combining static meshes that share a material. Both cut CPU overhead dramatically.",
+      "definition": "A processor may have plenty of maths power but sit idle waiting for memory reads and writes. On a GPU, too many pixels written per frame is a related case, called fill-rate bound. In general: databases waiting on disk, services waiting on the network and programs waiting on RAM are all bandwidth-bound. Moving less data, or smaller data, helps; faster computation does not.",
       "added": "2026-12-05"
     },
     {
@@ -1728,22 +1006,8 @@
       "aliases": [
         "GPU-driven pipeline"
       ],
-      "short": "The GPU decides what to draw, instead of waiting for the CPU to tell it.",
-      "definition": "Traditionally the CPU culls objects and issues draw calls one by one. In a GPU-driven renderer, the scene data lives on the GPU, compute shaders do the culling and build the draw list, and the GPU then draws it. This removes the CPU bottleneck for huge scenes and is how engines like Unreal's Nanite handle millions of objects.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "indirect-draw",
-      "term": "Indirect draw",
-      "category": "performance",
-      "aliases": [
-        "indirect drawing",
-        "draw indirect",
-        "multi-draw indirect",
-        "MDI"
-      ],
-      "short": "A draw call whose parameters are read from GPU memory, not set by the CPU.",
-      "definition": "The CPU issues a command that says \"draw whatever is described in this buffer\". The buffer can be filled by a compute shader on the GPU, for example with only the objects that survived culling. Multi-draw indirect issues many such draws in one command. It is the building block of GPU-driven rendering.",
+      "short": "Let the component that holds the data decide what to do with it.",
+      "definition": "Traditionally the CPU decides which objects to draw and tells the GPU one by one. In a GPU-driven renderer the scene data lives on the GPU, which does the culling and builds its own draw list, removing the CPU bottleneck for huge scenes; Unreal's Nanite works this way. In general: it is the same principle as pushing a computation to where the data already is, instead of shuttling data back and forth to a coordinator.",
       "added": "2026-12-05"
     },
     {
@@ -1754,8 +1018,8 @@
         "level of detail",
         "mesh LOD"
       ],
-      "short": "Using simpler versions of a model the further away it is.",
-      "definition": "A character might have a 50,000-triangle model up close, 10,000 at medium distance and 1,000 far away, where the difference is invisible. Switching between versions saves GPU time without hurting the image. Poorly tuned LOD shows up as \"popping\" when a model visibly changes.",
+      "short": "Use cheaper versions of something when the difference would not be noticed.",
+      "definition": "A character might have a 50,000-triangle model up close, 10,000 at medium distance and 1,000 far away, where the difference is invisible. In general: show less detail when it cannot be perceived, as a map does when zoomed out, an image does as a thumbnail, or a video stream does when bandwidth drops. Poorly tuned versions show up as \"popping\" when the change becomes visible.",
       "doodle": "lod.svg",
       "added": "2026-12-05"
     },
@@ -1767,21 +1031,8 @@
         "hierarchical level of detail",
         "hierarchical LOD"
       ],
-      "short": "Merging whole groups of distant objects into one simplified model.",
-      "definition": "Normal LOD simplifies each object separately, but a distant city of 2,000 buildings is still 2,000 draws. HLOD replaces a whole cluster with a single combined, simplified mesh and texture when far away. It reduces draw calls and memory for big open worlds.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "impostor",
-      "term": "Impostor",
-      "category": "performance",
-      "aliases": [
-        "billboard",
-        "sprite impostor",
-        "octahedral impostor"
-      ],
-      "short": "A flat picture standing in for a 3D object far away.",
-      "definition": "Distant trees, buildings or crowds are replaced with a textured quad that always faces the camera, rendered in advance from many angles. From far away it looks the same as the model at a tiny fraction of the cost. Impostors are usually the last step of an LOD chain.",
+      "short": "Merge whole groups of distant things into one simplified stand-in.",
+      "definition": "Normal LOD simplifies each object separately, but a distant city of 2,000 buildings is still 2,000 draws. HLOD replaces the whole cluster with a single combined, simplified mesh and texture when far away. In general: it is the same idea as a map that shows one dot for \"50 restaurants\" when zoomed out, or a dashboard that shows a summary of a thousand rows.",
       "added": "2026-12-05"
     },
     {
@@ -1794,8 +1045,8 @@
         "distance culling",
         "small-object culling"
       ],
-      "short": "Skipping things that would not be visible anyway.",
-      "definition": "The cheapest object to draw is the one you do not draw. Frustum culling skips what is outside the camera's view, occlusion culling skips what is hidden behind other objects, distance culling skips what is too far away, and small-object culling skips what would cover only a few pixels. Together they often remove most of a scene each frame.",
+      "short": "Skip work whose result would not be seen or used anyway.",
+      "definition": "The cheapest thing to do is the thing you do not do. In graphics, frustum culling skips what is outside the camera's view, occlusion culling what is hidden behind other objects, distance culling what is too far, and small-object culling what would cover only a few pixels. In general: a list that renders only the rows on screen, or a database that skips partitions that cannot match a query, uses the same idea. Together they often remove most of the work.",
       "doodle": "culling.svg",
       "added": "2026-12-05"
     },
@@ -1808,9 +1059,10 @@
         "Hi-Z",
         "depth pyramid"
       ],
-      "short": "A pyramid of depth images used to test quickly whether things are hidden.",
-      "definition": "The depth buffer is downsampled into a chain of smaller images, each pixel keeping the farthest depth of the area it covers. To test if an object is hidden, the GPU checks its bounding box against one coarse pixel instead of thousands of fine ones. It is the standard technique for GPU occlusion culling.",
-      "added": "2026-12-05"
+      "short": "A pyramid of coarse summaries used to quickly rule out hidden things.",
+      "definition": "The depth buffer is downsampled into a chain of smaller images, each pixel keeping the farthest depth of the area it covers. To test whether an object is hidden, the GPU checks its bounding box against one coarse pixel instead of thousands of fine ones. In general: a hierarchy of summaries lets you answer \"is anything here?\" cheaply and only look closer when the answer is yes, as in mipmaps, quadtrees and indexes. It is the standard technique for GPU occlusion culling.",
+      "added": "2026-12-05",
+      "doodle": "hierarchical-z-buffer.svg"
     },
     {
       "id": "streaming",
@@ -1822,8 +1074,8 @@
         "level streaming",
         "world streaming"
       ],
-      "short": "Loading parts of the world and assets in the background as they become needed.",
-      "definition": "Instead of loading everything up front, the game keeps only what is near the player in memory and loads the rest while you play. Textures might stream in high resolution only when you get close. It makes huge seamless worlds possible, but slow storage shows up as blurry textures or pop-in.",
+      "short": "Load parts of a large thing in the background as they are needed.",
+      "definition": "Instead of loading everything up front, keep only what is near the user in memory and load the rest while they go. In games, textures stream in at high resolution only when you get close; in video and maps, the next seconds or the next tiles arrive just in time. It makes huge seamless experiences possible, but slow storage or network shows up as blur or pop-in.",
       "added": "2026-12-05"
     },
     {
@@ -1836,8 +1088,8 @@
         "BCn",
         "ASTC"
       ],
-      "short": "Storing textures and meshes in compact formats to save memory and bandwidth.",
-      "definition": "GPU texture formats like BC7 or ASTC store images at a fraction of their raw size and are decoded by the hardware on the fly, saving memory and bandwidth. Meshes are compressed by quantizing positions and reordering data. On disk, extra general-purpose compression speeds up loading.",
+      "short": "Store data in compact formats to save memory, space and bandwidth.",
+      "definition": "GPU texture formats like BC7 or ASTC store images at a fraction of their raw size and are decoded by hardware on the fly. Meshes are compressed by quantizing positions, and on disk an extra general-purpose layer speeds up loading. In general: every compression scheme trades computing time (to decode) against bytes saved, as with images, audio, video and web assets, so the choice depends on which is scarcer.",
       "added": "2026-12-05"
     },
     {
@@ -1850,8 +1102,8 @@
         "shader cache",
         "PSO precompilation"
       ],
-      "short": "Compiling shaders ahead of time so the game does not stutter while playing.",
-      "definition": "Modern graphics APIs need each combination of shader and render state compiled into a pipeline before use. If that happens the first time an effect appears, the game hitches. Precompiling during loading, and caching the results on disk, removes those hitches; skipping it is behind many stuttering PC releases.",
+      "short": "Do expensive preparation ahead of time so it does not hit the user later.",
+      "definition": "Modern graphics APIs need each combination of shader and render state compiled into a pipeline before use. If that happens the first time an effect appears, the game hitches. Precompiling during loading, and caching the results on disk, removes those hitches. In general: it is cache warming and ahead-of-time compilation, the same idea as warming up a service before sending it traffic.",
       "added": "2026-12-05"
     },
     {
@@ -1863,45 +1115,8 @@
         "uber shader",
         "permutation explosion"
       ],
-      "short": "The many compiled variants of one shader for different feature combinations.",
-      "definition": "A material shader with ten on/off features (fog, skinning, normal map…) can produce over a thousand compiled variants. Each costs compile time, memory and possibly a hitch. Teams fight the \"permutation explosion\" by limiting features, using branches inside one \"uber shader\", or compiling only the variants actually used.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "occupancy",
-      "term": "Occupancy",
-      "category": "performance",
-      "aliases": [
-        "register pressure",
-        "GPU occupancy",
-        "VGPR pressure"
-      ],
-      "short": "How many threads a GPU can keep in flight, limited by registers each one needs.",
-      "definition": "GPUs hide memory delays by switching between many groups of threads. If a shader needs many registers (high register pressure), fewer groups fit at once, occupancy drops, and the GPU sits idle while waiting for memory. Simplifying a shader can sometimes make it faster for this reason alone.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "async-compute",
-      "term": "Async compute",
-      "category": "performance",
-      "aliases": [
-        "asynchronous compute"
-      ],
-      "short": "Running compute work on the GPU at the same time as graphics work.",
-      "definition": "Some graphics passes leave parts of the GPU idle, for example shadow rendering which is limited by geometry processing. Async compute submits independent work, like particle simulation or post-processing, on a separate queue that fills those gaps. The gain depends on pairing workloads that use different resources.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "time-slicing",
-      "term": "Time slicing",
-      "category": "performance",
-      "aliases": [
-        "amortization",
-        "amortized work",
-        "spreading work over frames"
-      ],
-      "short": "Spreading expensive work over several frames instead of doing it all at once.",
-      "definition": "Updating AI for 1,000 characters every frame may be too costly, but updating 100 per frame means each one updates every 10 frames, which is usually unnoticeable. The same trick applies to pathfinding, lighting probes and reflections. It turns a hitch into a small, steady cost.",
+      "short": "The many compiled variants one piece of code needs for different feature combinations.",
+      "definition": "A material shader with ten on/off features (fog, skinning, normal map and so on) can produce over a thousand compiled variants. Each costs compile time, memory and possibly a hitch. In general: any set of independent options multiplies the number of variants, as with build flags, browser/OS combinations or test matrices. Teams fight the \"permutation explosion\" by limiting features, using branches inside one \"uber shader\", or building only the variants actually used.",
       "added": "2026-12-05"
     },
     {
@@ -1914,8 +1129,8 @@
         "work stealing",
         "fibers"
       ],
-      "short": "Splitting frame work into small tasks that run across all CPU cores.",
-      "definition": "Instead of one thread per system, work is cut into many small jobs (animate these 64 characters, cull this chunk) that a pool of worker threads picks up. Dependencies between jobs define the order. It is how modern engines use 8 or more cores without each system managing its own threads.",
+      "short": "Split work into small tasks that a pool of workers runs in parallel.",
+      "definition": "Instead of one thread per system, work is cut into many small jobs (animate these 64 characters, cull this chunk) that a pool of worker threads picks up, with dependencies defining the order. In general: it is a task queue with a thread pool, the same shape as a web server's worker pool or a build system. It is how modern software uses 8 or more cores without each part managing its own threads.",
       "added": "2026-12-05"
     },
     {
@@ -1929,8 +1144,8 @@
         "structure of arrays",
         "SoA"
       ],
-      "short": "Organising data around how it is processed, so the CPU cache stays full.",
-      "definition": "Reading from main memory is roughly a hundred times slower than reading from the CPU cache. Data-oriented design lays data out so that what is processed together sits together, for example all positions in one array rather than scattered inside objects. Loops over such arrays can be many times faster than over a tree of objects.",
+      "short": "Organise data around how it is processed, so the CPU cache stays full.",
+      "definition": "Reading from main memory is roughly a hundred times slower than reading from the CPU cache. Data-oriented design lays data out so that what is processed together sits together, for example all positions in one array rather than scattered inside objects. In general: how data is laid out in memory can matter more than the algorithm itself, and loops over such arrays can be many times faster than over a tree of objects.",
       "added": "2026-12-05"
     },
     {
@@ -1943,35 +1158,8 @@
         "arena allocator",
         "zero-allocation"
       ],
-      "short": "Reusing pre-allocated memory instead of allocating during gameplay.",
-      "definition": "Allocating and freeing memory is slow and unpredictable, and in managed languages it triggers garbage collection pauses. Pools grab memory up front and recycle it, for example 500 bullet objects reused over and over. Aiming for zero allocations per frame removes a whole class of hitches.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "dynamic-resolution",
-      "term": "Dynamic resolution",
-      "category": "performance",
-      "aliases": [
-        "upscaling",
-        "DLSS",
-        "FSR",
-        "resolution scaling",
-        "temporal upscaling"
-      ],
-      "short": "Lowering render resolution when busy and upscaling to keep the frame rate steady.",
-      "definition": "When a scene gets heavy, the game renders fewer pixels and scales the image up to the screen size, then raises resolution again when things calm down. Modern upscalers like DLSS, FSR and XeSS use information from previous frames to reconstruct detail, so a 1080p render can look close to 4K.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "variable-rate-shading",
-      "term": "Variable rate shading",
-      "category": "performance",
-      "aliases": [
-        "VRS",
-        "coarse shading"
-      ],
-      "short": "Shading some screen areas at lower detail, where nobody will notice.",
-      "definition": "Normally every pixel runs the pixel shader. With VRS, the GPU can shade one value for a 2×2 or 4×4 block in areas that are dark, blurred by motion, or at the edge of vision. It saves GPU time with little visible loss, and is especially useful in VR with eye tracking.",
+      "short": "Reuse pre-allocated memory instead of allocating while running.",
+      "definition": "Allocating and freeing memory is slow and unpredictable, and in managed languages it triggers garbage-collection pauses. Pools grab memory up front and recycle it, for example 500 bullet objects reused over and over in a game, or database connections reused by a server. Aiming for zero allocations in the hot path removes a whole class of hitches.",
       "added": "2026-12-05"
     },
     {
@@ -1989,14 +1177,6 @@
       "added": "2026-12-05"
     },
     {
-      "id": "overdraw",
-      "term": "Overdraw",
-      "category": "performance",
-      "short": "Shading the same pixel several times in one frame.",
-      "definition": "When objects overlap, a pixel can be shaded once for each layer, but only the front one is seen. Transparent effects like smoke and particles are the worst case because they cannot be skipped. Drawing opaque objects front to back, a depth pre-pass and smaller particles all reduce wasted work.",
-      "added": "2026-12-05"
-    },
-    {
       "id": "thermal-throttling",
       "term": "Thermal throttling",
       "category": "performance",
@@ -2004,8 +1184,8 @@
         "thermal limits",
         "throttling"
       ],
-      "short": "A device slowing itself down because it is getting too hot.",
-      "definition": "Phones, handhelds and laptops reduce CPU and GPU clock speeds when they heat up, so a game that runs at 60 fps for the first five minutes may drop to 40 after twenty. Mobile developers test over long sessions and often cap the frame rate to leave thermal headroom.",
+      "short": "A system slowing itself down to protect itself from overheating.",
+      "definition": "Phones, handhelds, laptops and servers reduce clock speeds when they heat up, so a game that runs at 60 fps for the first five minutes may drop to 40 after twenty. In general: any resource with a hidden limit (heat, burst credits on a cloud instance, API quotas) gives good results at first and worse ones under sustained load, so performance should be tested over long sessions, not only short ones.",
       "added": "2026-12-05"
     },
     {
@@ -2017,8 +1197,8 @@
         "physically based shading",
         "PBS"
       ],
-      "short": "Shading materials by approximating how real light behaves on real surfaces.",
-      "definition": "Materials are described with physical properties such as base colour, roughness and metalness, and the renderer uses equations based on real optics to light them. Because the rules are consistent, the same material looks right in a dark cave and in bright sunlight. It replaced the older approach of hand-tuning shiny highlights per scene.",
+      "short": "Describe materials by real physical properties, not by per-scene hacks.",
+      "definition": "Materials are described with properties such as base colour, roughness and metalness, and the renderer uses equations based on real optics to light them. Because the rules are consistent, the same material looks right in a dark cave and in bright sunlight. In general: modelling with real measurable quantities, instead of hand-tuning each case, makes results predictable and reusable. It replaced the older approach of tuning shiny highlights per scene.",
       "added": "2026-12-05"
     },
     {
@@ -2031,8 +1211,8 @@
         "gamma correction",
         "sRGB"
       ],
-      "short": "Doing lighting maths on true light intensities, not on display-encoded values.",
-      "definition": "Image files and screens store colours with a gamma curve (sRGB) that spends more precision on dark tones. Adding or averaging those encoded values gives wrong results, like overly dark blends and harsh falloff. A linear workflow converts colours to linear light before lighting and back to sRGB only for display.",
+      "short": "Do the maths on true quantities, not on values encoded for storage.",
+      "definition": "Image files and screens store colours with a gamma curve (sRGB) that spends more precision on dark tones. Adding or averaging those encoded values gives wrong results, like overly dark blends and harsh falloff. A linear workflow converts to linear light for the maths and back to sRGB only for display. In general: convert to a representation where arithmetic is meaningful before computing, the way you convert time zones to UTC before comparing times.",
       "added": "2026-12-05"
     },
     {
@@ -2044,21 +1224,8 @@
         "tone mapping",
         "HDR"
       ],
-      "short": "Computing light with a huge brightness range, then mapping it to the screen.",
-      "definition": "Real scenes span enormous brightness differences: the sun is millions of times brighter than a shadow. HDR rendering keeps those real values in high-precision buffers, then a tone mapping step compresses them into what the display can show, much as a camera exposes a photo. It enables believable bloom, eye adaptation and HDR displays.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "global-illumination",
-      "term": "Global illumination",
-      "category": "light",
-      "aliases": [
-        "GI",
-        "indirect lighting",
-        "bounce lighting"
-      ],
-      "short": "Light that bounces off surfaces and lights other surfaces, not just direct light.",
-      "definition": "Direct lighting only accounts for light travelling straight from a lamp to a surface. Global illumination adds the light that bounces: a red wall tinting a white floor pink, sunlight through a window brightening the whole room. It used to be precomputed into lightmaps; modern games increasingly compute it in real time with techniques like ray tracing or Lumen.",
+      "short": "Keep a huge range internally, then compress it for the output at the end.",
+      "definition": "Real scenes span enormous brightness differences: the sun is millions of times brighter than a shadow. HDR rendering keeps those real values in high-precision buffers, then a tone-mapping step compresses them into what the display can show, much as a camera exposes a photo. In general: work with more range than the final medium offers and compress last, as audio engineers do when mastering. It enables believable bloom, eye adaptation and HDR displays.",
       "added": "2026-12-05"
     },
     {
@@ -2068,8 +1235,8 @@
       "aliases": [
         "SoC"
       ],
-      "short": "Each part of the code handles one job and knows little about the others.",
-      "definition": "Splitting a program so that, for example, game rules, rendering, input and saving live in different places. A change to how health bars look should not touch combat maths. It is the idea underneath most other architecture principles.",
+      "short": "Each part handles one job and knows little about the others.",
+      "definition": "Splitting a program so that, for example, business rules, display, input and storage live in different places. A change to how a screen looks should not touch the rules behind it. It is the idea underneath most other architecture principles, from layered systems to microservices.",
       "added": "2026-12-05"
     },
     {
@@ -2095,7 +1262,7 @@
         "source of truth"
       ],
       "short": "Every piece of data lives in exactly one place; everything else reads from it.",
-      "definition": "If the player's gold is stored both in the save data and in a UI variable, sooner or later they disagree. Keeping one authoritative copy, with other views derived from it, removes a whole class of synchronisation bugs. It applies to data, configuration and documentation alike.",
+      "definition": "If a customer's address is stored both in a billing record and in a profile, sooner or later they disagree; the same happens with a player's gold stored in both the save data and a UI variable. Keeping one authoritative copy, with other views derived from it, removes a whole class of synchronisation bugs. It applies to data, configuration and documentation alike.",
       "added": "2026-12-05"
     },
     {
@@ -2108,34 +1275,7 @@
         "inversion of control"
       ],
       "short": "High-level code depends on interfaces, not on specific implementations.",
-      "definition": "Instead of the game logic calling a specific audio library directly, it talks to an \"audio\" interface, and the concrete implementation is plugged in from outside. That makes it easy to swap the implementation, run on another platform or use a fake one in tests. Dependency injection is the usual technique: pass dependencies in rather than creating them inside.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "entity-component-system",
-      "term": "Entity component system",
-      "category": "software-architecture",
-      "aliases": [
-        "ECS",
-        "composition over inheritance"
-      ],
-      "short": "Things are IDs, data lives in components, and systems process them in bulk.",
-      "definition": "An entity is just an ID; components are plain data attached to it (Position, Health, Sprite); systems run over every entity that has the components they need, such as a movement system updating all Position and Velocity pairs. It favours composition over deep inheritance trees and lays data out in a cache-friendly way. Unity DOTS, Bevy and many custom engines use it.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "observer-pattern",
-      "term": "Observer pattern",
-      "category": "software-architecture",
-      "aliases": [
-        "event-driven architecture",
-        "events",
-        "publish-subscribe",
-        "pub/sub",
-        "signals"
-      ],
-      "short": "Objects announce events, and whoever is interested listens, without direct links.",
-      "definition": "When an enemy dies, it emits an \"enemy died\" event; the score, the sound system and the quest tracker each react without the enemy knowing they exist. This keeps systems decoupled and makes it easy to add new reactions. The cost is that the flow of control is harder to follow and debug.",
+      "definition": "Instead of business logic calling a specific email library or audio engine directly, it talks to an interface, and the concrete implementation is plugged in from outside. That makes it easy to swap the implementation, run on another platform or use a fake one in tests. Dependency injection is the usual technique: pass dependencies in rather than creating them inside.",
       "added": "2026-12-05"
     },
     {
@@ -2149,31 +1289,7 @@
         "hierarchical state machine"
       ],
       "short": "A thing is in exactly one state at a time, with defined transitions between them.",
-      "definition": "A character might be Idle, Running, Jumping or Attacking, with clear rules such as \"from Jumping you can only go to Falling or Landing\". Making states explicit removes tangles of boolean flags like isJumping && !isAttacking. State machines drive AI, animation, menus and network connection logic.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "command-pattern",
-      "term": "Command pattern",
-      "category": "software-architecture",
-      "aliases": [
-        "command",
-        "action object"
-      ],
-      "short": "Turning an action into an object that can be stored, queued, undone or sent.",
-      "definition": "Instead of calling move(player, left) directly, you create a MoveCommand and execute it. Because commands are data, they can be recorded for replays, undone in an editor, queued for turn-based play or sent over the network. Input remapping also becomes simple: buttons map to commands.",
-      "added": "2026-12-05"
-    },
-    {
-      "id": "data-driven-design",
-      "term": "Data-driven design",
-      "category": "software-architecture",
-      "aliases": [
-        "data-driven",
-        "configuration over code"
-      ],
-      "short": "Behaviour defined in data files that designers edit, not hard-coded.",
-      "definition": "Enemy stats, weapon damage, dialogue and level layouts live in spreadsheets, JSON or editor assets, and the code reads them. Designers can tune and add content without waiting for a programmer or a recompile. The code becomes more generic, and validation of that data becomes important.",
+      "definition": "An order can be Placed, Paid, Shipped or Cancelled, with clear rules such as \"from Shipped you can only go to Delivered or Returned\"; a game character can be Idle, Running or Jumping. Making states explicit removes tangles of boolean flags like isPaid && !isCancelled. State machines drive workflows, UI screens, protocols, AI and network connection logic.",
       "added": "2026-12-05"
     },
     {

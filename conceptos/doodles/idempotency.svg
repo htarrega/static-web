@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>The same request sent three times with the same ID produces a single result.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<rect class="f1" x="12" y="30" width="56" height="22"/><rect class="f1" x="12" y="68" width="56" height="22"/><rect class="f1" x="12" y="106" width="56" height="22"/>
+<text x="24" y="45" stroke="none" fill="currentColor" font-family="monospace" font-size="11">#42</text>
+<text x="24" y="83" stroke="none" fill="currentColor" font-family="monospace" font-size="11">#42</text>
+<text x="24" y="121" stroke="none" fill="currentColor" font-family="monospace" font-size="11">#42</text>
+<path d="M72 41 L120 76 M72 79 L120 79 M72 117 L120 82"/><rect class="f0" x="120" y="60" width="44" height="40"/>
+<path d="M168 80 H196"/><circle class="f4" cx="214" cy="80" r="16"/><path d="M206 80 l6 6 l10 -12"/>
+<text x="136" y="122" stroke="none" fill="currentColor" font-family="monospace" font-size="11">charged once</text>
+<text x="14" y="150" stroke="none" fill="currentColor" font-family="monospace" font-size="11">x3 = x1</text>
+</svg>

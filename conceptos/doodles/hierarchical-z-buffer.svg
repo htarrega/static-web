@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<title>A depth image shrinks into smaller and smaller grids, each cell keeping the farthest value, so one coarse cell can rule out many fine ones.</title>
+<style>.f0{fill:var(--d0,#fff)}.f1{fill:var(--d1,#C9BEFF)}.f2{fill:var(--d2,#FF5B1F)}.f3{fill:var(--d3,#2B3BFF)}.f4{fill:var(--d4,#3CCB7F)}.s3{stroke:var(--d3,#2B3BFF)}.s4{stroke:var(--d4,#3CCB7F)}</style>
+<rect class="f0" x="10" y="40" width="80" height="80"/><path d="M30 40 V120 M50 40 V120 M70 40 V120 M10 60 H90 M10 80 H90 M10 100 H90"/>
+<rect class="f2" x="30" y="60" width="40" height="40" stroke="none" opacity=".7"/>
+<rect class="f0" x="112" y="60" width="44" height="44"/><path d="M134 60 V104 M112 82 H156"/><rect class="f2" x="112" y="60" width="22" height="22" stroke="none" opacity=".7"/>
+<rect class="f2" x="180" y="72" width="22" height="22"/>
+<path d="M92 80 H108 M158 82 H176"/>
+<text x="14" y="30" stroke="none" fill="currentColor" font-family="monospace" font-size="11">fine</text>
+<text x="112" y="50" stroke="none" fill="currentColor" font-family="monospace" font-size="11">coarser</text>
+<text x="176" y="62" stroke="none" fill="currentColor" font-family="monospace" font-size="11">one cell</text>
+<text x="20" y="140" stroke="none" fill="currentColor" font-family="monospace" font-size="11">one check, many hidden</text>
+</svg>
