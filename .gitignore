@@ -6,3 +6,4 @@ ai-and-narrative/qr-*.png
 ai-and-narrative/access.local.json
 ai-and-narrative/stats*.sql
 conceptos/inbox/
+conceptos/.env.analytics

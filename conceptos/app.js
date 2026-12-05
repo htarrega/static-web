@@ -13,6 +13,9 @@
 (function () {
   'use strict';
   var API = window.CONCEPTOS_API || './api'; // POST {API}/propose, handled by server.mjs locally
+  // Cloudflare Web Analytics: paste the site token here when the site is published
+  // (README "Analytics"). Empty = off. It never loads on localhost.
+  var CF_BEACON_TOKEN = '';
   var view = document.getElementById('view');
   var data, byId = {}, cats = {}, order = [];
 
@@ -308,6 +311,16 @@
     }, force ? 0 : 900);
   }
 
+  // ---------- analytics (Cloudflare Web Analytics, cookie-free) ----------
+  function analytics() {
+    if (!CF_BEACON_TOKEN || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    s.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN, spa: true }));
+    document.head.append(s);
+  }
+
   // ---------- boot ----------
   fetch('concepts.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
     data = d;
@@ -322,6 +335,7 @@
     window.addEventListener('hashchange', route);
     route();
     curated(new URLSearchParams(location.search).has('stamp')); // ?stamp forces it (for previewing)
+    analytics();
 
     // random buttons live both in the header and inside pages
     document.addEventListener('click', function (e) {

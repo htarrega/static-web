@@ -103,6 +103,36 @@ mint, chosen 2026-12-05) as semantic roles: every fill has its own text colour
 (≥ 4.5:1). Doodles are inlined by `app.js`, so their strokes (`--ink`) and fills
 (`--d0`…`--d4`) follow the tokens.
 
+## Analytics (Cloudflare Web Analytics, ready but off)
+
+Cookie-free page-view counting, queried from the terminal: no dashboard needed.
+Off until the site is published. To switch it on:
+
+1. Cloudflare dashboard › Web Analytics › add the site (htarrega.me). Copy the
+   **site token** (for the beacon) and the **site tag**.
+2. Paste the token into `CF_BEACON_TOKEN` at the top of `app.js`. The beacon
+   never loads on localhost.
+3. Create an API token with *Account › Account Analytics › Read*, and put it in
+   `conceptos/.env.analytics` (gitignored):
+
+       CF_API_TOKEN=…
+       CF_ACCOUNT_ID=…
+       CF_SITE_TAG=…
+
+Then you, or an agent, can ask:
+
+    node conceptos/analytics.mjs summary --days 30   # views and visits per day
+    node conceptos/analytics.mjs pages               # most viewed paths
+    node conceptos/analytics.mjs referrers | countries | devices
+
+Caveats, unverified until there is a token:
+- The GraphQL field names in `analytics.mjs` were written from memory. If a
+  query errors, run `node conceptos/analytics.mjs schema` and fix them.
+- Pages are hash routes (`#/c/kerning`). Cloudflare most likely records only
+  the path (`/conceptos/`), so per-concept counts probably won't show up. If
+  they're wanted, the fix is either path-based URLs or our own small Worker +
+  D1 counter.
+
 ## Not done yet
 
 - **Daily concept by email**: the form exists but stores and sends nothing.
