@@ -485,6 +485,478 @@
       "short": "Speed you build up carries into the next move instead of resetting.",
       "definition": "Keeping velocity across actions: jumping out of a slide keeps the slide's speed, a wall jump keeps some of the run, landing does not stop you dead. It rewards players for chaining moves well and creates a skill ceiling, as in bunny-hopping in old shooters.",
       "added": "2026-12-05"
+    },
+    {
+      "id": "core-loop",
+      "term": "Core loop",
+      "category": "fun-motivation",
+      "aliases": [
+        "gameplay loop",
+        "core gameplay loop"
+      ],
+      "short": "The handful of actions players repeat over and over, minute to minute.",
+      "definition": "The basic cycle at the heart of a game, such as explore, fight, loot, upgrade, explore again. If the core loop is not enjoyable on its own, no amount of content on top will save it. Designers often draw it as a circle of three or four verbs.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "meta-loop",
+      "term": "Meta loop",
+      "category": "fun-motivation",
+      "aliases": [
+        "meta game",
+        "outer loop",
+        "progression loop"
+      ],
+      "short": "The longer cycle around the core loop that gives sessions a purpose.",
+      "definition": "The slower loop that the core loop feeds into: unlocking characters, upgrading a base, climbing a rank, finishing a season. A single roguelike run is the core loop; the permanent upgrades you carry between runs are the meta loop. It answers \"why play another session?\".",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "flow",
+      "term": "Flow",
+      "category": "fun-motivation",
+      "aliases": [
+        "flow state",
+        "in the zone"
+      ],
+      "short": "Total absorption that happens when challenge matches skill.",
+      "definition": "A mental state described by psychologist Mihaly Csikszentmihalyi: you lose track of time because the task is hard enough to need all your attention but not so hard it frustrates you. Too easy leads to boredom, too hard to anxiety. Games aim for flow by raising difficulty as the player improves.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "emergence",
+      "term": "Emergence",
+      "category": "fun-motivation",
+      "aliases": [
+        "emergent gameplay"
+      ],
+      "short": "Complex, surprising situations arising from simple rules interacting.",
+      "definition": "When a few simple systems combine to produce outcomes nobody scripted. Fire spreads on grass, wind pushes fire, a player sets a field alight to herd enemies: no designer wrote that scenario. Emergence makes players feel clever and makes every playthrough different, but it is harder to test.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "systemic-design",
+      "term": "Systemic design",
+      "category": "fun-motivation",
+      "aliases": [
+        "systemic game",
+        "immersive sim"
+      ],
+      "short": "Building games from interacting rules instead of one-off scripted events.",
+      "definition": "Objects follow general rules (things that burn, things that conduct electricity, guards that react to noise) rather than special cases. Because the rules apply everywhere, players can invent their own solutions. It is the approach behind immersive sims and games like Breath of the Wild, and the usual source of emergence.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "affordance",
+      "term": "Affordance",
+      "category": "fun-motivation",
+      "short": "What an object lets you do, as suggested by how it looks.",
+      "definition": "A term from design psychology: a handle affords pulling, a button affords pressing. In games, a ledge with a lip affords grabbing and a cracked wall affords breaking. When an object's look matches what it actually does, players need fewer instructions.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "signifier",
+      "term": "Signifier",
+      "category": "fun-motivation",
+      "short": "A visible cue that tells you where and how to act.",
+      "definition": "An affordance is the action that is possible; a signifier is the mark that communicates it: a \"push\" sign on a door, yellow paint on climbable ledges, a glowing outline on items you can pick up. Don Norman introduced the distinction because many design failures come from missing signifiers, not missing affordances.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "discoverability",
+      "term": "Discoverability",
+      "category": "fun-motivation",
+      "aliases": [
+        "secrets",
+        "hidden content"
+      ],
+      "short": "How easily players find features, paths and secrets on their own.",
+      "definition": "In interfaces, discoverability means users can find what the software can do without reading a manual. In games it also covers the deliberate design of secrets: hidden rooms, optional areas and easter eggs placed so that curious players are rewarded. Good secrets are hinted at, not random.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "variable-reward",
+      "term": "Variable reward",
+      "category": "fun-motivation",
+      "aliases": [
+        "variable ratio reinforcement",
+        "random reward",
+        "loot table"
+      ],
+      "short": "Rewards that come unpredictably, which makes people keep trying.",
+      "definition": "When rewards arrive after an unpredictable number of actions, as with random loot drops, people repeat the action more persistently than with fixed rewards. Behavioural psychology has studied this for decades. It is powerful and easy to abuse, which is why loot boxes and gambling-like mechanics are regulated in several countries.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "intrinsic-vs-extrinsic-motivation",
+      "term": "Intrinsic vs extrinsic motivation",
+      "category": "fun-motivation",
+      "aliases": [
+        "intrinsic motivation",
+        "extrinsic motivation",
+        "overjustification effect"
+      ],
+      "short": "Doing something because it is fun, versus doing it for a reward.",
+      "definition": "Intrinsic motivation comes from the activity itself: exploring, mastering, expressing yourself. Extrinsic motivation comes from outside: points, unlocks, daily login bonuses. Extrinsic rewards can boost engagement in the short term, but research shows they can also crowd out the intrinsic kind, so players stop the moment the rewards dry up.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "mastery-curve",
+      "term": "Mastery curve",
+      "category": "fun-motivation",
+      "aliases": [
+        "skill curve",
+        "learning curve",
+        "skill ceiling"
+      ],
+      "short": "How a player's skill grows over time, and how high it can go.",
+      "definition": "Describes how quickly players get better and where they plateau. A low skill floor means it is easy to start; a high skill ceiling means experts keep finding depth. \"Easy to learn, hard to master\" games like chess or Tetris have both.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "difficulty-curve",
+      "term": "Difficulty curve",
+      "category": "fun-motivation",
+      "aliases": [
+        "pacing",
+        "difficulty ramp",
+        "intensity curve"
+      ],
+      "short": "How challenge and intensity rise and fall over the course of a game.",
+      "definition": "The planned shape of challenge over time. Rarely a straight climb: good pacing alternates tension and rest, with spikes for bosses and quiet stretches after them. A curve that rises too fast loses new players; one that stays flat loses experienced ones.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "rubber-banding-difficulty",
+      "term": "Rubber-banding (difficulty)",
+      "category": "fun-motivation",
+      "aliases": [
+        "catch-up mechanics",
+        "dynamic difficulty",
+        "dynamic difficulty adjustment",
+        "DDA"
+      ],
+      "short": "The game quietly helps whoever is behind and slows whoever is ahead.",
+      "definition": "Adjusting difficulty on the fly to keep a contest close. In racing games, AI cars speed up when you lead and slow down when you trail, as if tied to you by an elastic band. It keeps races exciting, but players notice when it is heavy-handed and feel their skill does not matter.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "risk-vs-reward",
+      "term": "Risk vs reward",
+      "category": "fun-motivation",
+      "aliases": [
+        "risk-reward"
+      ],
+      "short": "Bigger payoffs for choices that are more dangerous.",
+      "definition": "A design principle where the safer option gives less and the risky option gives more: a shortcut past enemies, a combo that leaves you open, a chest guarded by a tough monster. It turns routine play into decisions and lets players choose their own level of tension.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "meaningful-choice",
+      "term": "Meaningful choice",
+      "category": "fun-motivation",
+      "aliases": [
+        "interesting decisions"
+      ],
+      "short": "A decision where the options are different and the outcome matters.",
+      "definition": "Sid Meier described games as \"a series of interesting decisions\". A choice is meaningful when no option is obviously best, the trade-offs are understandable, and the result changes something the player cares about. Picking between a +1% and +2% damage upgrade is not a meaningful choice.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "player-agency",
+      "term": "Player agency",
+      "category": "fun-motivation",
+      "aliases": [
+        "agency"
+      ],
+      "short": "The feeling that your actions shape what happens.",
+      "definition": "The sense that the player is the cause of events, not a spectator. It comes from responsive systems, choices with consequences and outcomes that follow from what the player did. Heavy scripting, unskippable cutscenes and fake choices all reduce agency.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "player-expression",
+      "term": "Player expression",
+      "category": "fun-motivation",
+      "aliases": [
+        "self-expression",
+        "playstyle expression"
+      ],
+      "short": "Room for players to play in their own style and show who they are.",
+      "definition": "The degree to which a game lets players do things their own way: different builds, stealth or combat, custom characters, creative constructions, flashy movement. Two players should be able to tackle the same challenge differently and both feel it was their solution.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "sandbox",
+      "term": "Sandbox",
+      "category": "fun-motivation",
+      "aliases": [
+        "toybox",
+        "open-ended play"
+      ],
+      "short": "A space with tools and few goals, where players set their own.",
+      "definition": "A game or mode that gives players a set of toys and freedom rather than a fixed path, like Minecraft's creative mode or Garry's Mod. A \"toybox\" design focuses on objects that are fun to play with on their own. Sandboxes depend on strong systems because the player, not the designer, creates the fun.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "environmental-storytelling",
+      "term": "Environmental storytelling",
+      "category": "fun-motivation",
+      "short": "Telling a story through the places and objects players find.",
+      "definition": "Using the world itself to convey what happened: a barricaded door with scratch marks, a table set for two with one chair knocked over, a skeleton holding a note. Players piece the story together by observing, which feels more personal than being told. It works best when details are consistent and reward attention.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "ambient-life",
+      "term": "Ambient life",
+      "category": "fun-motivation",
+      "short": "Background creatures and people that make a world feel inhabited.",
+      "definition": "Birds that scatter when you approach, townsfolk going about their errands, fish in a river. None of it is essential to the goals, but without it worlds feel like empty stages. It is usually cheap, low-detail and simulated only near the player.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "points-of-interest-density",
+      "term": "Points of interest density",
+      "category": "fun-motivation",
+      "aliases": [
+        "POI density",
+        "content density"
+      ],
+      "short": "How often something interesting appears as you move through a world.",
+      "definition": "The spacing of things worth stopping for in an open world: a ruin, a camp, a view, a puzzle. Too sparse and travel is boring; too dense and everything blurs into noise. Designers often aim for something new to notice every few seconds of travel.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "weenie",
+      "term": "Weenie",
+      "category": "fun-motivation",
+      "aliases": [
+        "landmark",
+        "navigation magnet",
+        "visual anchor"
+      ],
+      "short": "A big, visible landmark that pulls players toward it.",
+      "definition": "Walt Disney's term for tall attractions, like the castle at the end of Main Street, that draw visitors forward. In games it is the distant tower, volcano or glowing light that players naturally head toward. Weenies guide navigation without arrows and help players orient themselves.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "golden-path",
+      "term": "Golden path",
+      "category": "fun-motivation",
+      "aliases": [
+        "critical path",
+        "happy path",
+        "main path"
+      ],
+      "short": "The intended main route through a game or level.",
+      "definition": "The path most players are expected to take to finish the content, the one designers polish first and test most. Optional areas branch off it. In software, the same idea (often \"happy path\") means the expected flow with no errors.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "breadcrumbing",
+      "term": "Breadcrumbing",
+      "category": "fun-motivation",
+      "aliases": [
+        "breadcrumbs",
+        "leading lines"
+      ],
+      "short": "A trail of small items or cues that guides players along a path.",
+      "definition": "Placing a line of coins, lit torches, footprints or debris that quietly leads the eye where the player should go. It feels like the player's own idea to follow it. Mario's coin trails and the yellow paint in many action games are classic examples.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "onboarding",
+      "term": "Onboarding",
+      "category": "fun-motivation",
+      "aliases": [
+        "first-time user experience",
+        "FTUE",
+        "new user experience",
+        "tutorial"
+      ],
+      "short": "The first minutes of a game or app, where people learn it and decide to stay.",
+      "definition": "Everything a newcomer meets before they are comfortable: the first level, the first menus, the first decisions. Many players drop out in this window, so studios measure it closely. Good onboarding introduces one idea at a time and lets people do things early instead of reading.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "teach-by-doing",
+      "term": "Teach by doing",
+      "category": "fun-motivation",
+      "aliases": [
+        "learning by doing",
+        "show don't tell"
+      ],
+      "short": "Teaching mechanics through play instead of text and pop-ups.",
+      "definition": "Designing situations where the player discovers a rule by trying it safely. The first level of Super Mario Bros. teaches jumping, enemies and power-ups without a single word. It works because people remember what they do far better than what they read.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "diegetic-ui",
+      "term": "Diegetic UI",
+      "category": "fun-motivation",
+      "aliases": [
+        "diegetic interface",
+        "in-world UI"
+      ],
+      "short": "Interface that exists inside the game world, not overlaid on the screen.",
+      "definition": "Information shown through objects the character could also see: a health meter on the character's back as in Dead Space, a map the character holds, ammo counts on the gun itself. It increases immersion but can be harder to read than a classic overlay.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "social-presence",
+      "term": "Social presence",
+      "category": "fun-motivation",
+      "short": "The sense that other real people are with you.",
+      "definition": "Feeling that others are around and aware of you, even without direct interaction: seeing other players in a hub, messages left by strangers as in Dark Souls, ghosts of friends' times in a racing game. Even light social presence makes worlds feel alive and motivates players.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "completionism",
+      "term": "Completionism",
+      "category": "fun-motivation",
+      "aliases": [
+        "collections",
+        "collectibles",
+        "100% completion"
+      ],
+      "short": "The drive to collect everything and fill every checklist.",
+      "definition": "Some players feel strong satisfaction from finishing sets: every collectible, every achievement, every map marker cleared. Collections with visible gaps tap into this. Used well it extends play for those who enjoy it; used badly it turns games into chores.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "daily-rhythm",
+      "term": "Daily rhythm",
+      "category": "fun-motivation",
+      "aliases": [
+        "day-night cycle",
+        "daily routine",
+        "NPC schedules"
+      ],
+      "short": "A world that changes with the time of day and follows routines.",
+      "definition": "Characters who open shops in the morning and sleep at night, creatures that appear only after dark, lighting that shifts from dawn to dusk. Routines make a world feel real and give players reasons to return at different times. Animal Crossing even ties its rhythm to the real clock.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "photo-mode",
+      "term": "Photo mode",
+      "category": "fun-motivation",
+      "short": "A mode that pauses the game and lets players frame and capture shots.",
+      "definition": "A free camera with controls for angle, focus, filters and lighting, available at almost any moment. It turns players into photographers, encourages them to notice the art, and spreads the game through shared screenshots. It is a cheap feature with a large reach.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "replayability",
+      "term": "Replayability",
+      "category": "fun-motivation",
+      "aliases": [
+        "replay value"
+      ],
+      "short": "How much a game rewards playing it again.",
+      "definition": "What makes a second or tenth playthrough worthwhile: randomised content, branching choices, different builds or characters, higher difficulties, competitive play. Roguelikes build their whole design around it, while linear story games often rely on new game plus or hidden endings.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "perceived-latency",
+      "term": "Perceived latency",
+      "category": "responsiveness",
+      "aliases": [
+        "perceived performance",
+        "perceived speed"
+      ],
+      "short": "How slow something feels, which is not always how slow it is.",
+      "definition": "The delay a person experiences, as opposed to the delay a stopwatch measures. A two-second load with a progress animation can feel faster than a one-second freeze. Many responsiveness techniques do not make the work faster at all; they make waiting feel shorter or hide it.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "optimistic-ui",
+      "term": "Optimistic UI",
+      "category": "responsiveness",
+      "aliases": [
+        "optimistic update"
+      ],
+      "short": "Show the result immediately and assume the server will agree.",
+      "definition": "When you press \"like\", the heart fills straight away while the request is still travelling to the server. If the server later fails, the interface rolls the change back and shows an error. It removes waiting for actions that almost always succeed.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "graceful-degradation",
+      "term": "Graceful degradation",
+      "category": "responsiveness",
+      "short": "When something fails or is missing, keep working with less.",
+      "definition": "Designing so that the loss of a feature, a service or hardware capability reduces quality instead of breaking everything. A game on a weak GPU drops shadows rather than crashing; an app that cannot reach the server still shows cached data. The opposite is a single failure taking the whole experience down.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "progressive-enhancement",
+      "term": "Progressive enhancement",
+      "category": "responsiveness",
+      "short": "Start with a basic version that works everywhere, then add extras where supported.",
+      "definition": "A web design strategy that builds from the bottom up: plain HTML that works in any browser, then CSS, then JavaScript on top for those who have it. It is the mirror of graceful degradation, which starts from the full version and plans for losses. Both aim for something usable in every situation.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "skeleton-screen",
+      "term": "Skeleton screen",
+      "category": "responsiveness",
+      "aliases": [
+        "placeholder",
+        "skeleton loader",
+        "content placeholder"
+      ],
+      "short": "Grey blocks shaped like the content, shown while it loads.",
+      "definition": "Instead of a spinner, the page shows the layout it is about to display, with grey boxes where text and images will go. The content then fills in. People perceive this as faster because they can see structure and progress, and nothing jumps around when the real content arrives.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "instant-feedback",
+      "term": "Instant feedback",
+      "category": "responsiveness",
+      "aliases": [
+        "immediate feedback",
+        "acknowledgement"
+      ],
+      "short": "Acknowledge every action right away, even if the result takes longer.",
+      "definition": "A button should visibly react on press within about 100 milliseconds, the threshold at which things feel instantaneous. The actual work can take longer, but the user knows the input was received. Without it, people press again, and double submissions follow.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "debounce-and-throttle",
+      "term": "Debounce and throttle",
+      "category": "responsiveness",
+      "aliases": [
+        "debounce",
+        "throttle",
+        "throttling",
+        "debouncing"
+      ],
+      "short": "Limiting how often a frequent event triggers work.",
+      "definition": "Two ways to tame events that fire many times a second, like typing or scrolling. Debounce waits until the events stop for a moment and then acts once: a search box queries only after you pause typing. Throttle acts at most once per interval no matter how many events arrive: a scroll handler that runs at most every 100 milliseconds.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "prefetching",
+      "term": "Prefetching",
+      "category": "responsiveness",
+      "aliases": [
+        "preloading",
+        "prefetch"
+      ],
+      "short": "Loading things before they are needed, based on what comes next.",
+      "definition": "Fetching data or assets in advance when the next step is predictable: the next page of results, the level after this one, the page a link points to when the user hovers over it. When the user gets there, it is already loaded. The cost is wasted bandwidth and memory when the guess is wrong.",
+      "added": "2026-12-05"
+    },
+    {
+      "id": "loading-masking",
+      "term": "Loading masking",
+      "category": "responsiveness",
+      "aliases": [
+        "loading corridor",
+        "elevator loading",
+        "squeeze-through",
+        "hidden loading screen"
+      ],
+      "short": "Hiding loading behind something to do or see: corridors, lifts, fades.",
+      "definition": "Games disguise streaming of the next area as part of play: a slow lift ride, a narrow gap the character squeezes through, a long corridor, a fade to black. The player sees a moment of the world instead of a loading screen. When the disk is slow these moments get longer, which is how players spot them.",
+      "added": "2026-12-05"
     }
   ]
 }
